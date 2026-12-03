@@ -165,7 +165,7 @@ smolagents & step memory loses all calls when one fails; duplicate call ids sile
 \end{tabularx}
 \end{table}
 
-\textbf{History.} Across 65 past releases (\histFirst{} to \histLast), counting only cases the framework executed identically in both releases (same emitted, executed and unexecuted calls and run outcome), completeness changed in three release transitions on three surfaces: \histReg{} case verdicts regressed and \histImp{} improved. \histExcl{} other changes coincided with execution changes.
+\textbf{History.} Across 65 past releases (\histFirst{} to \histLast), counting only cases the framework executed identically in both releases (same executed and never-executed calls and run outcome), completeness changed in three release transitions on three surfaces: \histReg{} case verdicts regressed and \histImp{} improved. \histExcl{} other changes coincided with execution changes.
 
 % =====================================================================
 \section{Learning to Validate Traces}
@@ -202,7 +202,7 @@ The tool-call record that agent evaluation, auditing and training depend on cann
 
 \section{Data and Code Availability}
 \label{sec:avail}
-The harness, adapters, scenarios, results, fixes, corpus, task splits and baselines are released at \codeurl{}. Every number in this letter is produced by released scripts from released result files, and the benchmark reruns in about \totalMinutes{} minutes without API keys or network access.
+The harness, adapters, scenarios, results, fixes, corpus, task splits and baselines are released at \codeurl{}. Every number in this letter is produced by released scripts from released result files (see \texttt{analysis/ailet}), and the benchmark reruns in about \totalMinutes{} minutes without API keys or network access.
 
 \section{Use of Generative AI}
 The benchmark software (harness, adapters, fixes and baselines), the experiment runs and drafts of this letter were produced with substantial assistance from Claude (Anthropic), working under the author's direction. The author designed the study, reviewed and verified all results, and takes full responsibility for the content.

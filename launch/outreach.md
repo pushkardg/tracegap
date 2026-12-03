@@ -10,11 +10,6 @@ The aim is genuine use: maintainers running it in CI, vendors citing it, researc
 4. **Hugging Face.** Create a dataset repo (`pushkardg/tracegap`) and upload `hf-dataset/` (`huggingface-cli upload pushkardg/tracegap hf-dataset . --repo-type dataset`). The dataset card is already written.
 5. **arXiv.** Post the paper with the repo, DOI and dataset links. Use cs.SE as primary category, with cs.AI and cs.LG cross-lists. You need an arXiv endorser for cs.SE if you haven't posted there before; a co-author or past collaborator can endorse.
 
-## Week 1–2: upstream (highest value)
-
-6. **Open the issues, then the PRs** (`issues.md`, `../upstream-fixes/README.md`), one project at a time. Respond quickly to review comments. A merged fix that names TraceGap in its description is the strongest evidence of use you can get.
-7. **OpenTelemetry GenAI SIG.** Post the cancellation note from `issues.md`. If the semantic conventions adopt guidance, TraceGap becomes the test for it.
-
 ## Week 2–3: people who would actually run it
 
 Send short, specific messages: one finding that concerns them, plus the one-line command to reproduce it. Don't send a generic announcement.

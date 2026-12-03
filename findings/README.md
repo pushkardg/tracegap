@@ -1,6 +1,6 @@
 # Findings: standalone reproductions
 
-Each script depends only on the framework itself, not on TraceGap, so it can be attached directly to an upstream issue. All three were confirmed on 3 October 2026 with the pinned versions in `../envs/` (`core.txt` for the OpenAI Agents SDK and AutoGen).
+Each script depends only on the framework itself, not on TraceGap, so it can be run on its own. All three were confirmed on 3 October 2026 with the pinned versions in `../envs/` (`core.txt` for the OpenAI Agents SDK and AutoGen).
 
 | Script | Framework | Behaviour |
 |---|---|---|

@@ -114,9 +114,9 @@ Some of these are deliberate design choices; redaction, for example, protects se
 | AutoGen | `run()` hangs after `CancellationToken` cancel during a tool; in-flight tool keeps running after task cancel; cancelled tool span unset | [`autogen-assistant-agent-tool-cancellation.patch`](upstream-fixes/) |
 | Semantic Kernel | cancelled function span unset | [`semantic-kernel-cancelled-function-span.patch`](upstream-fixes/) |
 | Google ADK | cancelled tool span unset (including cancelled parallel siblings) | [`google-adk-cancelled-tool-span.patch`](upstream-fixes/) |
-| smolagents | step memory loses all tool calls when one fails; duplicate call ids silently dropped (issue only) | [`smolagents-memory-failed-step-tool-calls.patch`](upstream-fixes/) |
+| smolagents | step memory loses all tool calls when one fails; duplicate call ids silently dropped (no patch) | [`smolagents-memory-failed-step-tool-calls.patch`](upstream-fixes/) |
 
-Each fix has a regression test that fails before and passes after. Standalone reproductions are in [`findings/`](findings/); issue and PR texts in [`upstream-fixes/README.md`](upstream-fixes/README.md).
+Each fix has a regression test that fails before and passes after. Standalone reproductions are in [`findings/`](findings/); how to apply the patches is in [`upstream-fixes/README.md`](upstream-fixes/README.md). They have not been submitted upstream.
 
 ## Add your framework
 

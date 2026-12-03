@@ -72,7 +72,7 @@ TraceGap found defects in five frameworks. For each, I wrote a minimal fix with 
 - **Google ADK:** cancelled tool spans, including cancelled parallel siblings, are marked as errors.
 - **smolagents:** a step's memory keeps its tool calls when one of them fails.
 
-*(Update with PR links and status once opened.)*
+The patches are in the repository for anyone who wants to apply them.
 
 ## It's also a history
 

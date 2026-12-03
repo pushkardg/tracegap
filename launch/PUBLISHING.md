@@ -38,15 +38,11 @@ huggingface-cli upload <hf-user>/tracegap hf-dataset . --repo-type dataset
 
 Then open the dataset page and check that both configurations (`default`, `tasks`) load in the viewer.
 
-## 6. Upstream issues and pull requests
-
-Follow `launch/issues.md` and `upstream-fixes/README.md`: open each issue, then the PR that links it. Link TraceGap in each. Once they are open, add a status column (open, acknowledged, merged) to Table `tab:upstream` in `paper/tmlr/tracegap_tmlr.tex`; add issue and PR links only in the preprint and camera-ready versions, never in the anonymous submission.
-
-## 7. Paper
+## 6. Paper
 
 1. **Anonymous mirror for the TMLR submission.** The repository names the author (README, CITATION.cff, pyproject.toml, DATASHEET.md, LICENSE, git history). Create an anonymized copy (for example with anonymous.4open.science, which can replace names) and put its URL in `\codeurl` in `paper/tmlr/tracegap_tmlr.tex`.
 2. **Preprint.** Regenerate `paper/tmlr/tracegap_preprint.tex` from the submission source (command in `paper/README.md`), replace `<owner>`, rebuild, and post it to arXiv (cs.LG or cs.SE, with the other as a cross-list). Submit the anonymous PDF to TMLR on OpenReview.
 
-## 8. Announce
+## 7. Announce
 
 Use `launch/blog-post.md` and `launch/social.md`, then the outreach plan in `launch/outreach.md`. Aim for the first three to five external users, and record who adopts it.

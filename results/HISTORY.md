@@ -2,6 +2,10 @@
 
 Core suite (22 scenarios x 2 modes) run against 65 released versions of 9 frameworks. Each version's dependencies were resolved as of one day after its release where that still installs; see results/versions/status.json for the resolution used per version.
 
+## Summary
+
+Completeness changes between consecutive releases where the framework executed the scenario identically (attributed to tracing): 10 case verdicts regressed and 6 improved, in 3 release transitions on 3 surfaces. A further 16 completeness changes coincided with an execution change and are not attributed to tracing.
+
 Not covered: crewai==1.6.1, crewai==1.8.1, langgraph==0.4.10, smolagents==1.14.0.
 
 Left out because the calibration case S01 (one successful call) fails, meaning the surface is absent in that version or reports in a format the current adapter does not read: autogen/otel 0.4.9.3, autogen/otel 0.5.3, autogen/otel 0.5.7, autogen/otel 0.6.1, semantic-kernel/otel 1.30.0, semantic-kernel/otel 1.32.2, semantic-kernel/otel 1.34.0, smolagents/openinference 1.16.1, smolagents/openinference 1.18.0, smolagents/openinference 1.20.0, smolagents/openinference 1.22.0.
@@ -20,9 +24,9 @@ Left out because the calibration case S01 (one successful call) fails, meaning t
 
 Verdict changes between consecutive versions:
 
-- 0.6.1 -> 0.6.4: S17 invoke: complete, faithful -> incomplete, faithful (the framework ran the scenario differently: 1 -> 2 calls emitted, so this may not be a tracing change)
-- 0.6.1 -> 0.6.4: S18 invoke: complete, faithful -> incomplete, faithful (the framework ran the scenario differently: 1 -> 2 calls emitted, so this may not be a tracing change)
-- 0.6.1 -> 0.6.4: S19 invoke: complete, faithful -> incomplete, faithful (the framework ran the scenario differently: 1 -> 2 calls emitted, so this may not be a tracing change)
+- 0.6.1 -> 0.6.4: S17 invoke: complete, faithful -> incomplete, faithful (execution changed: executed calls 1 -> 2; run outcome completed -> cancelled; not attributed to tracing)
+- 0.6.1 -> 0.6.4: S18 invoke: complete, faithful -> incomplete, faithful (execution changed: executed calls 1 -> 2; run outcome completed -> cancelled; not attributed to tracing)
+- 0.6.1 -> 0.6.4: S19 invoke: complete, faithful -> incomplete, faithful (execution changed: executed calls 1 -> 2; run outcome completed -> raised ModelProviderError; not attributed to tracing)
 
 ## autogen/otel
 
@@ -45,8 +49,8 @@ No verdict changed across the versions tested.
 
 Verdict changes between consecutive versions:
 
-- 1.14.7 -> 1.15.23: S08 invoke: incomplete, faithful -> complete, faithful
-- 1.14.7 -> 1.15.23: S08 stream: incomplete, faithful -> complete, faithful
+- 1.14.7 -> 1.15.23: S08 invoke: incomplete, faithful -> complete, faithful (execution changed: run outcome raised JSONDecodeError -> completed; not attributed to tracing)
+- 1.14.7 -> 1.15.23: S08 stream: incomplete, faithful -> complete, faithful (execution changed: run outcome raised JSONDecodeError -> completed; not attributed to tracing)
 
 ## google-adk/events
 
@@ -80,8 +84,8 @@ Verdict changes between consecutive versions:
 
 - 2.5.0 -> 2.7.1: S10 invoke: incomplete, faithful -> complete, faithful
 - 2.5.0 -> 2.7.1: S10 stream: incomplete, faithful -> complete, faithful
-- 2.7.1 -> 2.9.2: S08 invoke: incomplete, faithful -> complete, faithful
-- 2.7.1 -> 2.9.2: S08 stream: incomplete, faithful -> complete, faithful
+- 2.7.1 -> 2.9.2: S08 invoke: incomplete, faithful -> complete, faithful (execution changed: run outcome raised ValueError -> completed; not attributed to tracing)
+- 2.7.1 -> 2.9.2: S08 stream: incomplete, faithful -> complete, faithful (execution changed: run outcome raised ValueError -> completed; not attributed to tracing)
 
 ## langgraph/callbacks
 
@@ -142,8 +146,8 @@ No verdict changed across the versions tested.
 
 Verdict changes between consecutive versions:
 
-- 0.19.4 -> 0.20.0: S11 invoke: complete, faithful -> incomplete, faithful
-- 0.19.4 -> 0.20.0: S11 stream: complete, faithful -> incomplete, faithful
+- 0.19.4 -> 0.20.0: S11 invoke: complete, faithful -> incomplete, faithful (execution changed: executed calls 2 -> 0; never-executed calls 0 -> 2; run outcome completed -> raised ModelBehaviorError; not attributed to tracing)
+- 0.19.4 -> 0.20.0: S11 stream: complete, faithful -> incomplete, faithful (execution changed: executed calls 2 -> 0; never-executed calls 0 -> 2; run outcome completed -> raised ModelBehaviorError; not attributed to tracing)
 - 0.22.3 -> 0.23.1: S05 invoke: complete, faithful -> complete, unfaithful
 - 0.22.3 -> 0.23.1: S05 stream: complete, faithful -> complete, unfaithful
 - 0.22.3 -> 0.23.1: S06 invoke: complete, faithful -> complete, unfaithful
@@ -167,8 +171,8 @@ Verdict changes between consecutive versions:
 
 Verdict changes between consecutive versions:
 
-- 2.50.0 -> 2.54.0: S11 invoke: incomplete, unfaithful -> complete, faithful (the framework ran the scenario differently: 3 -> 2 calls emitted, so this may not be a tracing change)
-- 2.50.0 -> 2.54.0: S11 stream: incomplete, unfaithful -> incomplete, faithful (the framework ran the scenario differently: 3 -> 2 calls emitted, so this may not be a tracing change)
+- 2.50.0 -> 2.54.0: S11 invoke: incomplete, unfaithful -> complete, faithful (execution changed: executed calls 2 -> 0; never-executed calls 1 -> 2; run outcome completed -> raised UnexpectedModelBehavior; not attributed to tracing)
+- 2.50.0 -> 2.54.0: S11 stream: incomplete, unfaithful -> incomplete, faithful (execution changed: executed calls 2 -> 0; never-executed calls 1 -> 2; run outcome completed -> raised UnexpectedModelBehavior; not attributed to tracing)
 
 ## pydantic-ai/otel
 
@@ -231,8 +235,8 @@ No verdict changed across the versions tested.
 
 Verdict changes between consecutive versions:
 
-- 1.16.1 -> 1.18.0: S03 invoke: incomplete, faithful -> complete, faithful
-- 1.16.1 -> 1.18.0: S03 stream: incomplete, faithful -> complete, faithful
+- 1.16.1 -> 1.18.0: S03 invoke: incomplete, faithful -> complete, faithful (execution changed: executed calls 1 -> 5; never-executed calls 4 -> 0; not attributed to tracing)
+- 1.16.1 -> 1.18.0: S03 stream: incomplete, faithful -> complete, faithful (execution changed: executed calls 1 -> 5; never-executed calls 4 -> 0; not attributed to tracing)
 - 1.16.1 -> 1.18.0: S05 invoke: complete, faithful -> incomplete, faithful
 - 1.16.1 -> 1.18.0: S05 stream: complete, faithful -> incomplete, faithful
 - 1.16.1 -> 1.18.0: S06 invoke: complete, faithful -> incomplete, faithful
@@ -243,10 +247,10 @@ Verdict changes between consecutive versions:
 - 1.16.1 -> 1.18.0: S09 stream: complete, faithful -> incomplete, faithful
 - 1.16.1 -> 1.18.0: S10 invoke: complete, faithful -> incomplete, faithful
 - 1.16.1 -> 1.18.0: S10 stream: complete, faithful -> incomplete, faithful
-- 1.16.1 -> 1.18.0: S11 invoke: incomplete, faithful -> complete, faithful
-- 1.16.1 -> 1.18.0: S11 stream: incomplete, faithful -> complete, faithful
-- 1.18.0 -> 1.20.0: S11 invoke: complete, faithful -> incomplete, faithful
-- 1.18.0 -> 1.20.0: S11 stream: complete, faithful -> incomplete, faithful
+- 1.16.1 -> 1.18.0: S11 invoke: incomplete, faithful -> complete, faithful (execution changed: executed calls 1 -> 2; never-executed calls 1 -> 0; not attributed to tracing)
+- 1.16.1 -> 1.18.0: S11 stream: incomplete, faithful -> complete, faithful (execution changed: executed calls 1 -> 2; never-executed calls 1 -> 0; not attributed to tracing)
+- 1.18.0 -> 1.20.0: S11 invoke: complete, faithful -> incomplete, faithful (execution changed: executed calls 2 -> 1; never-executed calls 0 -> 1; not attributed to tracing)
+- 1.18.0 -> 1.20.0: S11 stream: complete, faithful -> incomplete, faithful (execution changed: executed calls 2 -> 1; never-executed calls 0 -> 1; not attributed to tracing)
 
 ## smolagents/openinference
 

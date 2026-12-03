@@ -1,0 +1,213 @@
+%% TraceGap -- ACM AI Letters research letter.
+%% Submission (anonymous): keep \anonymoustrue.  Named copy: set \anonymousfalse.
+\newif\ifanonymous
+\anonymoustrue
+
+\ifanonymous
+\documentclass[acmsmall,screen,review,anonymous]{acmart}
+\else
+\documentclass[acmsmall,screen,review]{acmart}
+\fi
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\input{gen/numbers.tex}
+\input{gen/extra.tex}
+\makeatletter\newcommand{\inputtable}[1]{\@@input #1 }\makeatother
+
+\ifanonymous
+\newcommand{\codeurl}{\url{https://anonymous.4open.science/r/tracegap}}
+\else
+\newcommand{\codeurl}{\url{https://github.com/pushkardg/tracegap}}
+\fi
+
+\setcopyright{none}
+\acmJournal{AILET}
+
+\begin{document}
+
+\title{TraceGap: Do LLM Agent Frameworks Record the Tool Calls Their Agents Make?}
+
+\author{Pushkar Devanahalli Gopalakrishna}
+\affiliation{%
+  \institution{Independent Researcher}
+  \city{Bothell}
+  \state{WA}
+  \country{USA}}
+\email{pushkar87dg@gmail.com}
+
+\renewcommand{\shortauthors}{Devanahalli Gopalakrishna}
+
+\begin{abstract}
+Evaluating, debugging, auditing and training LLM agents all rely on the record that agent frameworks keep of tool calls. Tool-use benchmarks test whether \emph{models} call tools correctly; we test whether \emph{frameworks} record those calls correctly. TraceGap drives nine Python agent frameworks with scripted models and compares fifteen of their observability surfaces (callbacks, OpenTelemetry and OpenInference spans, events, message histories) with ground truth written outside the framework: the calls the model emitted and a log written by the tools themselves. Under a capability-aware observability contract, \stablePct\% of \stableCases{} empirically stable cases and \stressPct\% of \stressCases{} race-prone cases were recorded completely. Failures concentrate in rejected calls, cancellation and parallel batches, and \ablRecallMissPct\% of incomplete cases would pass a recall-only check. A shared root cause leaves cancelled calls indistinguishable by span status from successful ones in three frameworks; we found defects in five and release fixes. A released corpus of about 11{,}500 labeled cases supports learned trace validators, whose accuracy drops when frameworks, and further when scenarios, are held out.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10010147.10010178</concept_id><concept_desc>Computing methodologies~Artificial intelligence</concept_desc><concept_significance>500</concept_significance></concept>
+<concept><concept_id>10011007.10011074.10011099</concept_id><concept_desc>Software and its engineering~Software verification and validation</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Computing methodologies~Artificial intelligence}
+\ccsdesc[300]{Software and its engineering~Software verification and validation}
+
+\keywords{LLM agents, agent frameworks, tool calling, observability, tracing, benchmark, dataset}
+
+\maketitle
+
+% =====================================================================
+\section{Introduction}
+
+LLM agents act through tools, and the record of those calls is the evidence on which the rest of the stack judges them: trace-based evaluators and LLM judges score it~\cite{deshpande2025trail,zhang2025whowhen}, and trajectories exported from it become training data. That record is produced by the \emph{agent framework}, through callbacks, OpenTelemetry~\cite{otel2026genai} or OpenInference~\cite{openinference2026} spans, event streams and message histories. If it is wrong, consumers inherit the error silently: a cancelled call can be credited as completed.
+
+Tool-use benchmarks evaluate the agent~\cite{patil2023gorilla,qin2024toolllm,yao2024tau,liu2024agentbench}, and work on agent traces analyses them for agent errors~\cite{deshpande2025trail,cemri2025mast} or provenance~\cite{wang2026survey}, taking the recorded trace as correct. Yet telemetry malfunctions appear among the root causes of LangChain and CrewAI bugs~\cite{zhu2026bugs}. TraceGap evaluates the evidence rather than the agent: \emph{given that a call happened, do the observability surfaces that frameworks ship say so, accurately?} Checking instrumentation against an independent record is an established testing idea; to our knowledge, it has not been applied systematically across agent frameworks.
+
+We contribute a measurement method with an explicit observability contract, a validated benchmark over nine frameworks and fifteen surfaces, findings including defects in five frameworks with fixes, and a labeled corpus for trace validators with a generalization analysis (\S\ref{sec:avail}).
+
+% =====================================================================
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=black!60, rounded corners=2pt, minimum height=8mm, align=center, inner sep=3pt, fill=white},
+  gt/.style={box, draw=blue!60!black, fill=blue!6},
+  fw/.style={box, draw=orange!70!black, fill=orange!8},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!60},
+]
+\node[box] (script) {Scenario\\\scriptsize turns, faults};
+\node[box, right=5mm of script] (model) {Scripted\\model};
+\node[fw, right=10mm of model, minimum width=24mm, minimum height=14mm] (frame) {Agent framework\\\scriptsize under test};
+\node[box, right=10mm of frame] (tools) {Tools\\\scriptsize write own log};
+\node[gt, below=7mm of model] (em) {Emission log\\\scriptsize calls requested};
+\node[gt, below=7mm of tools] (led) {Tool-side log\\\scriptsize calls run, outcome};
+\node[fw, below=7mm of frame] (rec) {Recorded trace\\\scriptsize public surface};
+\node[box, below=6mm of rec, minimum width=50mm] (score) {Scorer: \textbf{complete}? \textbf{faithful}?};
+\draw[arr] (script) -- (model);
+\draw[arr] (model) -- (frame);
+\draw[arr] (frame) -- (tools);
+\draw[arr] (model) -- (em);
+\draw[arr] (tools) -- (led);
+\draw[arr] (frame) -- (rec);
+\draw[arr] (em) |- (score);
+\draw[arr] (led) |- (score);
+\draw[arr] (rec) -- (score);
+\end{tikzpicture}
+\caption{TraceGap. Ground truth (blue) comes from the scripted model and the tools; the framework's record (orange) is read only through its public observability surface.}
+\label{fig:overview}
+\end{figure}
+
+\textbf{Ground truth.} A \emph{case} is one scenario run on one surface in one mode (invoke or stream). It yields two logs independent of the framework (Figure~\ref{fig:overview}): the \emph{emission log} of every call the scripted model returned, and a \emph{tool-side execution log} written from inside each tool body, with real arguments and a status (\textsf{ok}, \textsf{error}, \textsf{cancelled}, \textsf{running}). Every tool takes a unique tag argument, so records are matched without trusting framework identifiers. Adapters read only the framework's public surface and normalize it to records; scoring is capability-aware: a field a surface does not capture (smolagents' memory has no status; AutoGen's OpenTelemetry spans no arguments or outputs) is not checked. Omitting a whole call cannot improve completeness, since it still fails C1 or C3, but a surface without statuses is not assessed under C2. Completeness should therefore be read alongside each surface's capabilities, not as absolute reconstructability.
+
+\textbf{Observation window.} When every run of a case has returned, been cancelled or raised, the harness waits 50\,ms, then snapshots the recorded trace and both logs and scores them. Spans are exported synchronously when they end (OpenTelemetry's simple span processor into an in-memory exporter), and the other surfaces are in-process objects, so the wait is a safety margin rather than a flush deadline. A tool still executing at that moment has status \textsf{running} and counts as unfinished. Verdicts therefore measure completeness at this post-termination boundary, not eventual completeness.
+
+\textbf{Observability contract.} A case is \emph{complete} when (C1) every executed call has a record; (C2) no failed, cancelled, unfinished or never-run call is recorded without an error or incomplete status; (C3) every requested call that never started, such as a rejected one, is visible; (C4) there are no phantom or duplicated records; and (C5) no record is attributed to the wrong run. A case is \emph{faithful} when every captured argument, output and error message of the executed and recorded calls matches exactly; a surface that captures none of these fields is not assessed for fidelity. We separate three notions. \emph{Contract completeness} measures whether a surface records the required call-level evidence correctly, subject to the fields it captures. It is not a verdict on design: some surfaces deliberately omit rejected calls or redact errors, which fails C3 or fidelity without contradicting their documentation. A \emph{defect} is behavior that contradicts the surface's own semantics or that its project treats as a bug. Table~\ref{tab:main} reports each condition separately so the two can be told apart.
+
+\textbf{Scope.} TraceGap studies recording within a live process under in-process faults. Process crashes, restarts, retry semantics and duplicated side effects are out of scope.
+
+\textbf{Scenarios and tiers.} A core suite of 22 hand-written scenarios covers basic accounting, tool failures, rejected calls (unknown tool, wrong or missing argument), duplicate provider call ids, payload fidelity, interruption (cancellation via \texttt{asyncio.Task.cancel()}, provider error, turn limit) and structure (concurrent runs, nested agents). A seeded generator composes the same primitives into 200 further scenarios (\genCalls{} calls). A structural rule fixed in advance marks a scenario \emph{Stress} when one model turn emits several calls and at least one raises, because sibling handling then depends on scheduling; all others are \emph{Stable}, and only Stable cases are ranked.
+
+% =====================================================================
+\section{Validating the Benchmark}
+
+A reference implementation of about 100 lines that satisfies the contract scores complete and faithful on all 444 core and generated cases, so a perfect score is achievable. Injecting eleven recording defects into it one at a time, each is detected on its intended axis, in at least \mutGenMin{} of 400 generated cases. Each adapter must pass a calibration scenario in both modes and give identical Stable verdicts on repeated runs, and every reported failure was confirmed against the surface's raw output, released per case. Both ground-truth sources are necessary: the emission log alone misses every incorrect status, and the tool-side log alone either raises false alarms on \loFalsePct\% of complete cases or detects only \llDetectedPct\% of incomplete ones. All \nUnstable{} verdicts that varied across three runs of the generated suite fell inside the Stress tier, including 44 from a run made after the rule was fixed. Rankings agree across three independently seeded suites (Kendall $\tau$ \tauSeedMin--\tauSeedMax~\cite{kendall1938tau}). Bootstrap intervals~\cite{efron1993bootstrap} over scenarios separate only \nAdjSig{} of \nAdj{} adjacent pairs; they are descriptive, not pairwise tests, so the ranking reads as ordered groups rather than established superiority.
+
+% =====================================================================
+\section{Findings}
+
+We evaluate LangGraph 1.2.12, OpenAI Agents SDK 0.23.1, Pydantic AI 2.54.0, AutoGen 0.7.5, smolagents 1.26.0, LlamaIndex 0.14.25, Semantic Kernel 1.44.1, Google ADK 2.11.0 and CrewAI 1.15.23 (Table~\ref{tab:main}). Only CrewAI's event bus is complete on every case; it attributes events to runs by an id the application supplies, which makes C5 easier for it. No surface violated C4 or C5 on any case; those checks are exercised by the injected defects. Duplicate provider call ids caused dropped calls that never ran, so they count under C3, not C4. Surface choice can be as consequential as framework choice: Google ADK's spans are complete on 99.2\% of Stress cases, its events on 14.3\%.
+
+\begin{table}[t]
+\centering\small
+\caption{Per-surface results. Stable: 206 empirically stable cases per surface (ranked), with 95\% bootstrap CI; C1--C3: share of Stable cases violating each condition (C4 and C5 were never violated); C\&F: complete and faithful over the fields the surface captures. Stress: 238 race-prone cases. No-err: failed or cancelled calls recorded without an error status, all tiers. --: status not captured by the surface. $^\dagger$Captures no arguments or outputs, so fidelity is not assessed and C\&F equals completeness.}
+\label{tab:main}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlccccccc}
+\toprule
+\# & Surface & Stable \% [CI] & C1 & C2 & C3 & C\&F \% & Stress \% & No-err \\
+\midrule
+\inputtable{gen/tab_main.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Where traces fall short.} Invisible attempts (C3) are the most common violation: the model requested a call, the framework rejected it, and the tool-level trace is silent. In a logistic regression of case completeness on binary scenario conditions, log call count and surface fixed effects, with scenario-clustered 95\% intervals, the conditions associated with incompleteness are rejected calls (odds ratio \regRej), parallel calls (\regPar), cancellation (\regCanc) and a raising tool (\regRaise); the associations are not causal. Case completeness falls from \curveLo\% for scenarios with one to three calls to \curveHi\% for sixteen or more, while the per-call failure rate stays within \perCallLo--\perCallHi\% in every size bin. For the largest bin, observed completeness exceeds what independent per-call failures predict, with one pooled rate (\predHi\%) or a rate per surface (\predHet\%), consistent with failures concentrating in particular cases.
+
+\textbf{Recall is not enough.} Of \ablIncomplete{} incomplete cases, \ablRecallMiss{} (\ablRecallMissPct\%) contain no missing executed call and would pass a recall-only check. A recall-only trace validator would report most incomplete traces as healthy.
+
+\textbf{Cancellation may be indistinguishable from success in recorded tool spans.} OpenTelemetry's \texttt{use\_span} records only \texttt{Exception}, but \texttt{asyncio.CancelledError} is a \texttt{BaseException}. A framework that wraps tool execution in \texttt{except Exception} therefore closes a cancelled tool's span with status \textsf{Unset}. \textsf{Unset} is not \textsf{Ok}, but the OpenTelemetry specification tells instrumentation libraries to leave successful operations \textsf{Unset} and to reserve \textsf{Ok} for explicit confirmation by an application developer or operator~\cite{otel2026api}, so by span status alone a consumer cannot tell such a span from a completed call; we did not examine whether other attributes or the parent run's outcome would reveal it. Semantic Kernel and Google ADK follow this path; the OpenAI Agents SDK's own tracing has the same blind spot, closing the function span without an error; AutoGen shows it once a separate defect is fixed. In AutoGen, LlamaIndex, smolagents and CrewAI, a cancelled run's in-flight tool also keeps running.
+
+\textbf{Failed runs lose completed calls.} When one call in a parallel batch raises, Google ADK's events and Pydantic AI's history drop the results of siblings that succeeded, and smolagents' memory drops every call of a step in which any call failed.
+
+\textbf{Fidelity.} Arguments were exact wherever recorded; the gaps are lost or redacted error messages and some missing outputs. A surface is assessed only on the calls it keeps, so fidelity is meaningful only alongside completeness; C\&F in Table~\ref{tab:main} combines both.
+
+\textbf{Defects and fixes.} Table~\ref{tab:fixes} lists defects in five frameworks. For each we wrote a minimal fix with a regression test that fails before and passes after, released with the benchmark.
+
+\begin{table}[t]
+\centering\small
+\caption{Defects found by TraceGap; patches and regression tests are released with the benchmark.}
+\label{tab:fixes}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Project & Defect \\
+\midrule
+OpenAI Agents SDK & cancelled function span carries no error \\
+AutoGen & \texttt{run()} hangs after cancellation during a tool; cancelled tool keeps running; then its span is unset \\
+Semantic Kernel & cancelled function span unset \\
+Google ADK & cancelled tool spans unset, including cancelled parallel siblings \\
+smolagents & step memory loses all calls when one fails; duplicate call ids silently dropped \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{History.} Across 65 past releases (\histFirst{} to \histLast), counting only cases the framework executed identically in both releases (same emitted, executed and unexecuted calls and run outcome), completeness changed in three release transitions on three surfaces: \histReg{} case verdicts regressed and \histImp{} improved. \histExcl{} other changes coincided with execution changes.
+
+% =====================================================================
+\section{Learning to Validate Traces}
+
+The corpus contains \dsCases{} case observations of 222 scenarios across surfaces, modes and releases, each with its three aligned logs, labels and failure reasons, documented with a datasheet~\cite{gebru2021datasheets}. Tasks give a method what a production pipeline can collect, namely the model's responses (the emission log), the recorded trace and the run outcome, and hide the tool-side log; the harness tag is masked. The 24 features use only these inputs and the known tool schemas: emitted, recorded and unmatched call counts; recorded status counts; schema-invalid emitted calls; records missing outputs or error messages; run and group structure; nesting; mode; and run outcome. T1 detects incomplete traces, T2 unfaithful ones, T3 classifies ten defect types (multi-label) and T4 reconstructs each call's execution status. Table~\ref{tab:ml} compares five protocols. Besides a random case split, the official split holds out two frameworks; leave-one-framework-out (LOFO) averages over the nine frameworks; and because the same scenarios run on every framework, we also hold out scenarios, alone and together with the framework (five scenario folds within each LOFO fold).
+
+\begin{table}[t]
+\centering\small
+\caption{Learned trace validators: F1 for incomplete (T1) and unfaithful (T2) traces, macro F1 over defect types (T3), and exact per-case reconstruction (T4). Random: 80/20 case split. Held-out: official split (test: Google ADK, smolagents). Scen.: five scenario folds, all frameworks seen, pooled. LOFO: mean $\pm$ s.d.\ over held-out frameworks. LOFO+scen.: framework and scenarios both unseen. For LOFO+scen., predictions from the five scenario folds are pooled within each held-out framework before scoring; rules need no training, so their predictions, and hence scores, match LOFO. GBT: gradient-boosted trees on 24 surface-agnostic features~\cite{pedregosa2011sklearn}.}
+\label{tab:ml}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
+\toprule
+Task & Method & Random & Held-out & Scen. & LOFO & LOFO+scen. \\
+\midrule
+\inputtable{gen/tab_ml.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Learned classifiers detect many incomplete traces from what a pipeline already has, and beat a rule that assumes an absent call never ran under every protocol. Characterizing \emph{what} was lost is harder. T4 scores are lifted by normal executions: with framework and scenarios unseen, exact reconstruction is \tFourComplete{} on complete traces but \tFourIncomplete{} on incomplete ones (rules: \tFourRulesIncomplete). Withholding frameworks or scenarios lowers scores, and the spread across frameworks is large, so a single held-out split can mislead in either direction: the official test frameworks are easier than average on T1 and harder on T3. Adding features that identify the surface, such as how often it captures arguments, lowers LOFO T1 F1 from \faNoRatesTOneLofo{} to \faAllTOneLofo{}, suggesting that surface-specific features encourage reliance on framework-specific failure patterns. T2 is near-definitional here (most fidelity failures are lost error messages, visible as error statuses), and its spread across three framework families ($\pm$.445) shows it is not reliable across frameworks. We recommend reporting LOFO and scenario-held-out results with their spread.
+
+These validators estimate the likelihood of a defect; they cannot establish what happened. A requested call that is absent from the trace may have executed or may never have run, and the two can be observationally identical without evidence from the tool side. Validators are therefore a triage aid; certifying a trace requires independent execution evidence such as TraceGap's tool-side log.
+
+% =====================================================================
+\section{Discussion and Limitations}
+
+The cancellation pattern arises from an easily missed interaction between OpenTelemetry and Python's exception hierarchy; we suggest the GenAI semantic conventions specify how cancelled tool calls are recorded.
+
+TraceGap covers Python frameworks and pinned versions only. Scripted models isolate framework behavior from model behavior, but they do not exercise provider clients, and the condition mix differs from production traffic, so we measure behavior under specified conditions, not incident rates. Adapters are ours; calibration, repeated runs and manual confirmation guard against adapter errors but cannot exclude them. We do not measure how these gaps change the verdicts of a downstream agent evaluator; that is the natural next experiment.
+
+\section{Conclusion}
+The tool-call record that agent evaluation, auditing and training depend on cannot be assumed correct. TraceGap measures it against independent ground truth, shows where and why it falls short, traces a shared cancellation failure to its root, and provides fixes, a regression suite and a corpus for building trace validators that should be evaluated on unseen frameworks and scenarios.
+
+\section{Data and Code Availability}
+\label{sec:avail}
+The harness, adapters, scenarios, results, fixes, corpus, task splits and baselines are released at \codeurl{}. Every number in this letter is produced by released scripts from released result files, and the benchmark reruns in about \totalMinutes{} minutes without API keys or network access.
+
+\section{Use of Generative AI}
+The benchmark software (harness, adapters, fixes and baselines), the experiment runs and drafts of this letter were produced with substantial assistance from Claude (Anthropic), working under the author's direction. The author designed the study, reviewed and verified all results, and takes full responsibility for the content.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

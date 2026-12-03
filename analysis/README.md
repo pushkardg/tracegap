@@ -59,3 +59,5 @@ these sources:
 - "above .96" (T2 once recorded statuses are added): `out/feature_ablation.json`;
 - the six defective CrewAI cases: `results/results.json`;
 - 11,060 task examples (sequence inputs identical with and without the tag): `hf-dataset/tasks/*.parquet`.
+
+Analyses added for the ACM AI Letters version (per-condition breakdowns, per-call rates, clustered regression, scenario-held-out baselines) are in [`ailet/`](ailet/README.md).

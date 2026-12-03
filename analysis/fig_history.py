@@ -15,12 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "analysis"))
 from analyze import BLUE, GRID, INK, INK2, OUT, style  # noqa: E402
 
-NOTES = {  # version -> (note, text y position); from results/HISTORY.md
+NOTES = {  # version -> (note, text y position); from results/HISTORY.md. "*" = coincides with an execution change
     "smolagents/memory": {"1.18.0": ("parallel calls: a failed\nstep loses its calls", 42.5),
-                          "1.20.0": ("duplicate ids dropped", 33.5)},
-    "openai-agents/tracing": {"0.20.0": ("rejects duplicate ids", 32.0)},
+                          "1.20.0": ("duplicate ids dropped*", 33.5)},
+    "openai-agents/tracing": {"0.20.0": ("rejects duplicate ids*", 32.0)},
     "pydantic-ai/otel": {"2.30.0": ("rejected calls\nbecome visible", 30.0)},
-    "crewai/events": {"1.15.23": ("unknown-tool calls\nbecome visible", 33.0)},
+    "crewai/events": {"1.15.23": ("unknown-tool calls\nbecome visible*", 33.0)},
 }
 
 

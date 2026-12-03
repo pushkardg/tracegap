@@ -2,6 +2,12 @@
 """Summarise the version matrix: per framework/surface, how completeness and
 fidelity changed across releases, and which scenarios changed verdict.
 
+A verdict change is attributed to tracing only when the framework executed the
+scenario identically in both releases: the same number of executed calls and
+of emitted-but-never-executed calls, and the same run outcome (completed,
+cancelled, raised). Otherwise the framework itself behaved differently, and the
+change is listed as coinciding with an execution change.
+
     python scripts/history_report.py > results/HISTORY.md
 """
 
@@ -17,6 +23,22 @@ VDIR = ROOT / "results" / "versions"
 
 def vkey(v: str):
     return tuple(int(x) if x.isdigit() else 0 for x in v.replace("post", ".").split("."))
+
+
+def execution(r) -> tuple:
+    """What the framework did, independent of what it recorded."""
+    return (r["executed"], r["unexecuted"], r["run_outcome"])
+
+
+def describe(ea: tuple, eb: tuple) -> str:
+    parts = []
+    if ea[0] != eb[0]:
+        parts.append(f"executed calls {ea[0]} -> {eb[0]}")
+    if ea[1] != eb[1]:
+        parts.append(f"never-executed calls {ea[1]} -> {eb[1]}")
+    if ea[2] != eb[2]:
+        parts.append(f"run outcome {ea[2]} -> {eb[2]}")
+    return "; ".join(parts)
 
 
 def calibrated(rs) -> bool:
@@ -48,8 +70,9 @@ def main() -> None:
                 continue
             for r in rs:
                 per[adapter].setdefault(ver, {})[(r["scenario"], r["mode"])] = (
-                    r["complete"], r["faithful"], r["executed"] + r["unexecuted"])
+                    r["complete"], r["faithful"], execution(r))
 
+    totals = {"tracing": [], "execution": []}
     lines = ["# TraceGap version history", ""]
     covered = sum(1 for s in status.values() if s.get("ok") and not s.get("harness_errors"))
     lines.append(f"Core suite (22 scenarios x 2 modes) run against {covered} released versions of 9 frameworks. "
@@ -88,8 +111,10 @@ def main() -> None:
                 if (ca, fa) != (cb, fb):
                     def lab(c, f):
                         return ("complete" if c else "incomplete") + (", faithful" if f else ", unfaithful")
-                    note = "" if ea == eb else (f" (the framework ran the scenario differently: {ea} -> {eb} "
-                                                "calls emitted, so this may not be a tracing change)")
+                    note = "" if ea == eb else (f" (execution changed: {describe(ea, eb)}; "
+                                                "not attributed to tracing)")
+                    if ca != cb:
+                        totals["tracing" if ea == eb else "execution"].append((adapter, a, b, ca, cb))
                     changes.append(f"- {a} -> {b}: {k[0]} {k[1]}: {lab(ca, fa)} -> {lab(cb, fb)}{note}")
         if changes:
             lines.append("Verdict changes between consecutive versions:")
@@ -98,7 +123,17 @@ def main() -> None:
         else:
             lines.append("No verdict changed across the versions tested.")
         lines.append("")
-    print("\n".join(lines))
+    tr = totals["tracing"]
+    reg = sum(1 for t in tr if t[3] and not t[4])
+    imp = sum(1 for t in tr if not t[3] and t[4])
+    summary = [
+        "## Summary", "",
+        "Completeness changes between consecutive releases where the framework executed the scenario identically "
+        f"(attributed to tracing): {reg} case verdicts regressed and {imp} improved, in "
+        f"{len({t[:3] for t in tr})} release transitions on {len({t[0] for t in tr})} surfaces. "
+        f"A further {len(totals['execution'])} completeness changes coincided with an execution change and are not "
+        "attributed to tracing.", ""]
+    print("\n".join(lines[:4] + summary + lines[4:]))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Paper
 
-The paper is in `tmlr/` (TMLR format):
+The paper is in `tmlr/` (TMLR format). A short research-letter version for ACM AI Letters is in `ailet/` (see below).
 
 | File | What it is |
 |---|---|
@@ -16,3 +16,14 @@ paper/tmlr/make_preprint.sh      # regenerates the preprint source and builds bo
 ```
 
 An earlier short version of the paper (v0.2) is in the git history; it is superseded and its numbers are out of date.
+
+## ACM AI Letters version (`ailet/`)
+
+| File | What it is |
+|---|---|
+| `ailet/tracegap_ailet.tex` | Research letter in ACM `acmart` (`acmsmall`). Set `\anonymoustrue` (default) for the anonymous submission or `\anonymousfalse` for the named copy |
+| `ailet/gen/numbers.tex` | Copy of `tmlr/gen/numbers.tex` |
+| `ailet/gen/extra.tex`, `tab_main.tex`, `tab_ml.tex` | Numbers and tables added for the letter, from `analysis/ailet/` and `results/HISTORY.md` |
+
+Build it on Overleaf or any TeX installation that has `acmart`.
+

@@ -1,0 +1,132 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Arize AI}(2026)]{openinference2026}
+{Arize AI}.
+\newblock {OpenInference} specification.
+\newblock \url{https://github.com/Arize-ai/openinference}, 2026.
+
+\bibitem[Barr et~al.(2015)Barr, Harman, McMinn, Shahbaz, and
+  Yoo]{barr2015oracle}
+Earl~T. Barr, Mark Harman, Phil McMinn, Muzammil Shahbaz, and Shin Yoo.
+\newblock The oracle problem in software testing: A survey.
+\newblock \emph{IEEE Transactions on Software Engineering}, 41\penalty0
+  (5):\penalty0 507--525, 2015.
+
+\bibitem[Cemri et~al.(2025)]{cemri2025mast}
+Mert Cemri et~al.
+\newblock Why do multi-agent {LLM} systems fail?
+\newblock \emph{arXiv preprint arXiv:2503.13657}, 2025.
+
+\bibitem[Deshpande et~al.(2025)Deshpande, Gangal, Mehta, Krishnan, Kannappan,
+  and Qian]{deshpande2025trail}
+Darshan Deshpande, Varun Gangal, Hersh Mehta, Jitin Krishnan, Anand Kannappan,
+  and Rebecca Qian.
+\newblock {TRAIL}: Trace reasoning and agentic issue localization.
+\newblock \emph{arXiv preprint arXiv:2505.08638}, 2025.
+
+\bibitem[Efron and Tibshirani(1993)]{efron1993bootstrap}
+Bradley Efron and Robert~J. Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman and Hall, 1993.
+
+\bibitem[Gebru et~al.(2021)Gebru, Morgenstern, Vecchione, Vaughan, Wallach,
+  Daum{\'e}~III, and Crawford]{gebru2021datasheets}
+Timnit Gebru, Jamie Morgenstern, Briana Vecchione, Jennifer~Wortman Vaughan,
+  Hanna Wallach, Hal Daum{\'e}~III, and Kate Crawford.
+\newblock Datasheets for datasets.
+\newblock \emph{Communications of the ACM}, 64\penalty0 (12):\penalty0 86--92,
+  2021.
+
+\bibitem[Kendall(1938)]{kendall1938tau}
+Maurice~G. Kendall.
+\newblock A new measure of rank correlation.
+\newblock \emph{Biometrika}, 30\penalty0 (1/2):\penalty0 81--93, 1938.
+
+\bibitem[Leucker and Schallhart(2009)]{leucker2009rv}
+Martin Leucker and Christian Schallhart.
+\newblock A brief account of runtime verification.
+\newblock \emph{Journal of Logic and Algebraic Programming}, 78\penalty0
+  (5):\penalty0 293--303, 2009.
+\newblock \doi{10.1016/j.jlap.2008.08.004}.
+
+\bibitem[Liu et~al.(2024)]{liu2024agentbench}
+Xiao Liu et~al.
+\newblock {AgentBench}: Evaluating {LLM}s as agents.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[McKeeman(1998)]{mckeeman1998differential}
+William~M. McKeeman.
+\newblock Differential testing for software.
+\newblock \emph{Digital Technical Journal}, 10\penalty0 (1):\penalty0 100--107,
+  1998.
+
+\bibitem[{OpenTelemetry Authors}(2026{\natexlab{a}})]{otel2026api}
+{OpenTelemetry Authors}.
+\newblock {OpenTelemetry} tracing {API} specification: Set status.
+\newblock \url{https://opentelemetry.io/docs/specs/otel/trace/api/},
+  2026{\natexlab{a}}.
+\newblock Accessed December 2026.
+
+\bibitem[{OpenTelemetry Authors}(2026{\natexlab{b}})]{otel2026genai}
+{OpenTelemetry Authors}.
+\newblock Semantic conventions for generative {AI} systems.
+\newblock \url{https://opentelemetry.io/docs/specs/semconv/gen-ai/},
+  2026{\natexlab{b}}.
+
+\bibitem[Patil et~al.(2023)Patil, Zhang, Wang, and Gonzalez]{patil2023gorilla}
+Shishir~G. Patil, Tianjun Zhang, Xin Wang, and Joseph~E. Gonzalez.
+\newblock Gorilla: Large language model connected with massive {API}s.
+\newblock \emph{arXiv preprint arXiv:2305.15334}, 2023.
+
+\bibitem[Pedregosa et~al.(2011)]{pedregosa2011sklearn}
+Fabian Pedregosa et~al.
+\newblock Scikit-learn: Machine learning in {P}ython.
+\newblock \emph{Journal of Machine Learning Research}, 12:\penalty0 2825--2830,
+  2011.
+
+\bibitem[Qin et~al.(2024)]{qin2024toolllm}
+Yujia Qin et~al.
+\newblock {ToolLLM}: Facilitating large language models to master 16000+
+  real-world {API}s.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Sigelman et~al.(2010)Sigelman, Barroso, Burrows, Stephenson, Plakal,
+  Beaver, Jaspan, and Shanbhag]{sigelman2010dapper}
+Benjamin~H. Sigelman, Luiz~Andr{\'e} Barroso, Mike Burrows, Pat Stephenson,
+  Manoj Plakal, Donald Beaver, Saul Jaspan, and Chandan Shanbhag.
+\newblock Dapper, a large-scale distributed systems tracing infrastructure.
+\newblock Technical Report dapper-2010-1, Google, Inc., 2010.
+
+\bibitem[Wang et~al.(2026)Wang, Zhang, Cai, Liu, Sun, Sun, Wu, Zhang, and
+  Zhu]{wang2026survey}
+Yiqi Wang, Jiaqi Zhang, Taotao Cai, Zirui Liu, Qingqiang Sun, Zequn Sun,
+  Zhangkai Wu, Mingkai Zhang, and Yanming Zhu.
+\newblock From agent traces to trust: A survey of evidence tracing and
+  execution provenance in {LLM} agents.
+\newblock \emph{arXiv preprint arXiv:2606.04990}, 2026.
+
+\bibitem[Yao et~al.(2024)Yao, Shinn, Razavi, and Narasimhan]{yao2024tau}
+Shunyu Yao, Noah Shinn, Pedram Razavi, and Karthik Narasimhan.
+\newblock $\tau$-bench: A benchmark for tool-agent-user interaction in
+  real-world domains.
+\newblock \emph{arXiv preprint arXiv:2406.12045}, 2024.
+
+\bibitem[Zhang et~al.(2025)]{zhang2025whowhen}
+Shaokun Zhang et~al.
+\newblock Which agent causes task failures and when? on automated failure
+  attribution of {LLM} multi-agent systems.
+\newblock In \emph{International Conference on Machine Learning}, 2025.
+
+\bibitem[Zhu et~al.(2026)Zhu, Wu, Zhang, Li, Mu, Zhai, Shen, Fang, and
+  Liu]{zhu2026bugs}
+Xinxue Zhu, Jiacong Wu, Xiaoyu Zhang, Tianlin Li, Yanzhou Mu, Juan Zhai, Chao
+  Shen, Chunrong Fang, and Yang Liu.
+\newblock Bugs in modern {LLM} agent frameworks: An empirical study.
+\newblock \emph{arXiv preprint arXiv:2602.21806}, 2026.
+
+\end{thebibliography}

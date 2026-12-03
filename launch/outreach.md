@@ -8,7 +8,7 @@ The aim is genuine use: maintainers running it in CI, vendors citing it, researc
 2. **Release v1.0.0, then Zenodo.** Link the repo in Zenodo (GitHub integration) *before* creating the release; the release then gets a DOI automatically. Add the DOI to `CITATION.cff` and the README badge.
 3. **PyPI.** `python -m build && twine upload dist/*`. `pip install tracegap` removes the biggest barrier to trying it.
 4. **Hugging Face.** Create a dataset repo (`pushkardg/tracegap`) and upload `hf-dataset/` (`huggingface-cli upload pushkardg/tracegap hf-dataset . --repo-type dataset`). The dataset card is already written.
-5. **arXiv.** Post the paper with the repo, DOI and dataset links. Use cs.SE as primary category, with cs.AI and cs.LG cross-lists. You need an arXiv endorser for cs.SE if you haven't posted there before; a co-reviewer or past collaborator can endorse.
+5. **arXiv.** Post the paper with the repo, DOI and dataset links. Use cs.SE as primary category, with cs.AI and cs.LG cross-lists. You need an arXiv endorser for cs.SE if you haven't posted there before; a co-author or past collaborator can endorse.
 
 ## Week 1–2: upstream (highest value)
 

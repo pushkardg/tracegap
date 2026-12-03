@@ -1,4 +1,4 @@
-"""Quantities added in response to the second AI Letters review.
+"""Supplementary quantities reported in the AI Letters version.
 
 1. Lost-verdict identity: on status-capturing surfaces, a case loses a verdict (evaluators.py) exactly
    when it is incomplete, because the "which tools failed, how often" question re-expresses the contract.
@@ -11,7 +11,7 @@
 5. No-err denominators: calls whose true outcome is not ok (failed, cancelled, unfinished or never run).
 6. Per-surface effect of rejected calls on Stable completeness; co-occurrence of parallel and raising calls.
 
-Usage: python analysis/ailet/revision_extras.py [ROOT]   (writes revision_extras.json, contract_rankings.md)
+Usage: python analysis/ailet/supplementary.py [ROOT]   (writes supplementary.json, contract_rankings.md)
 """
 import json
 import sys
@@ -118,6 +118,6 @@ co = defaultdict(int)
 for f in feats.values():
     co[f"parallel={f['parallel']},raising={f['raising_tool']}"] += 1
 out["parallel_raising_cooccurrence"] = dict(co)
-json.dump(out, open("revision_extras.json", "w"), indent=1)
+json.dump(out, open("supplementary.json", "w"), indent=1)
 print(json.dumps({k: v for k, v in out.items() if k != "no_err"}, indent=1))
 print(json.dumps(out["no_err"]))

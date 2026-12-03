@@ -14,7 +14,7 @@ when the ideal trace answers it rightly but the recorded trace does not (wrong o
 
 Questions (the first two are about requested calls, the last two about actual executions):
   succeeded   did every requested call succeed?
-  failed      which requested calls failed or never ran (multiset of tool names)?
+  failed      which tools failed or never ran, and how often (a multiset of tool names, not call identities)?
   executions  how many tool executions occurred?
   tools_run   which tools executed?
 Caution rules, using only consumer-visible information:

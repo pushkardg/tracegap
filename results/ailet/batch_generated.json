@@ -1,12 +1,14 @@
 {
  "cases": 2400,
  "changed": 1442,
- "flushed_changed": null,
+ "flushed_changed": 8,
+ "flushed_changed_stable": 0,
  "detail": {
   "batch": {
    "cases": 2400,
    "changed": 1442,
    "to_incomplete": 1442,
+   "changed_stable": 623,
    "by_surface": {
     "autogen/otel": 255,
     "google-adk/otel": 375,
@@ -14,6 +16,20 @@
     "pydantic-ai/otel": 302,
     "semantic-kernel/otel": 175,
     "smolagents/openinference": 122
+   }
+  },
+  "batchflush": {
+   "cases": 2400,
+   "changed": 8,
+   "to_incomplete": 2,
+   "changed_stable": 0,
+   "by_surface": {
+    "autogen/otel": 0,
+    "google-adk/otel": 0,
+    "llamaindex/openinference": 0,
+    "pydantic-ai/otel": 8,
+    "semantic-kernel/otel": 0,
+    "smolagents/openinference": 0
    }
   }
  }

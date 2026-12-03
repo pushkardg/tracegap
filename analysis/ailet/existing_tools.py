@@ -12,6 +12,9 @@ Neither metric reads a call's status, so a failed or cancelled call that is reco
 tool call; the only way a gap changes their verdict is by a missing, extra or altered record. A verdict
 FLIPS when the metric passes on one trace and fails on the other. Reported by tier, overall and among
 incomplete cases, and per surface. Ragas is skipped on surfaces that capture no arguments.
+The ideal trace and the reference both come from the emission log, so both metrics pass every ideal trace by
+construction: the experiment measures how recording gaps distort agreement with the requested calls, not
+whether the agent's task succeeded. Ragas failures on recorded traces are split by cause (see reason()).
 
 Run in an environment with deepeval and ragas installed (no API key needed):
   python analysis/ailet/existing_tools.py [ROOT]     (writes existing_tools.json)
@@ -96,6 +99,22 @@ def ragas_pass(called, expected):
     return asyncio.run(TCA.multi_turn_ascore(s)) >= 1.0
 
 
+def _key(c):
+    return json.dumps([c[0], c[1]], sort_keys=True, default=str)
+
+
+def reason(rec, exp, complete, faithful):
+    """Why Ragas fails on the recorded trace: incomplete trace; same calls in another order; same tools
+    in the same order with different arguments (split by the case's TraceGap fidelity label); other."""
+    if not complete:
+        return "incomplete"
+    if sorted(map(_key, rec)) == sorted(map(_key, exp)):
+        return "order_only"
+    if [n for n, _ in rec] == [n for n, _ in exp]:
+        return "arguments_unfaithful" if not faithful else "arguments_normalization"
+    return "other"
+
+
 df = read_table(ROOT / "hf-dataset/data/current.parquet")
 df = df[df.calibrated.astype(bool) & ~df.harness_error.fillna("").astype(bool)]
 has_args = {f"{r.framework}/{r.surface}" for r in df.itertuples()
@@ -105,10 +124,12 @@ rows = []
 for r in df.itertuples():
     s = f"{r.framework}/{r.surface}"
     exp, rec = ideal(r), recorded(r)
-    row = dict(surface=s, tier=r.tier, complete=bool(r.complete))
+    row = dict(surface=s, tier=r.tier, complete=bool(r.complete), faithful=bool(r.faithful))
     row["deepeval_rec"], row["deepeval_ideal"] = deepeval_pass(rec, exp), deepeval_pass(exp, exp)
     if s not in no_args:
         row["ragas_rec"], row["ragas_ideal"] = ragas_pass(rec, exp), ragas_pass(exp, exp)
+        if row["ragas_rec"] != row["ragas_ideal"]:
+            row["ragas_reason"] = reason(rec, exp, row["complete"], row["faithful"])
     # ground truth: did every requested call succeed? (what a user of these metrics usually wants to know)
     led = {l["tag"]: l["status"] for l in json.loads(r.ledger_json)}
     row["all_succeeded"] = all(led.get(e["tag"]) == "ok" for e in json.loads(r.emissions_json))
@@ -124,6 +145,7 @@ for metric in ("deepeval", "ragas"):
         res[t] = dict(cases=len(R), flip_pct=round(100 * len(flips) / len(R), 1),
                       flip_pct_of_incomplete=round(100 * sum(x[f"{metric}_rec"] != x[f"{metric}_ideal"] for x in inc) / max(1, len(inc)), 1),
                       flips_on_complete=sum(1 for x in flips if x["complete"]),
+                      flips_on_complete_unfaithful=sum(1 for x in flips if x["complete"] and not x["faithful"]),
                       pass_rec_pct=round(100 * sum(x[f"{metric}_rec"] for x in R) / len(R), 1),
                       pass_ideal_pct=round(100 * sum(x[f"{metric}_ideal"] for x in R) / len(R), 1),
                       pass_although_a_call_failed_pct=round(100 * sum(x[f"{metric}_ideal"] and not x["all_succeeded"] for x in R) / len(R), 1))
@@ -132,6 +154,11 @@ for metric in ("deepeval", "ragas"):
         if x["tier"] == "stable" and f"{metric}_rec" in x:
             per[x["surface"]][0] += x[f"{metric}_rec"] != x[f"{metric}_ideal"]
             per[x["surface"]][1] += 1
+    if metric == "ragas":
+        from collections import Counter
+        for t in ("stable", "stress"):
+            res[t]["flip_reasons"] = dict(Counter(x["ragas_reason"] for x in rows
+                                                  if x["tier"] == t and "ragas_reason" in x))
     res["stable_flip_pct_by_surface"] = {s: round(100 * a / b, 1) for s, (a, b) in sorted(per.items())}
     out[metric] = res
 Path("existing_tools.json").write_text(json.dumps(out, indent=1))

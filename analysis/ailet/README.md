@@ -73,3 +73,12 @@ The model-dependent results (`llm_judge.json`, `real_model/replay_real.json`) ar
     (cd results/ailet/real_model && python ../../../analysis/ailet/real_model/replay_recorded.py merge /path/to/replay_real_*.json)
     (cd results/ailet && python ../../analysis/ailet/llm_judge.py --n 400 --model claude-sonnet-5-5)
     python analysis/ailet/make_letter_tables.py
+
+## Scorer: never-executed calls with an unknown status
+
+The contract's C2 requires a never-executed call to carry an error or incomplete status on surfaces that
+capture status. The scorer used to accept any non-`ok` status there; it now flags `unknown` as a C2
+violation (`tracegap/harness.py`, tests in `tests/test_scorer.py`). No published verdict changes: across
+the whole corpus (current and past releases) the only surface that records never-executed calls with an
+unknown status is `smolagents/memory`, which captures no status and is exempt from C2, and a core-suite
+rerun with the stricter scorer (`results/runs/run11.json`) reproduces all 660 verdicts.

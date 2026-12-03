@@ -8,6 +8,7 @@
    "flip_pct": 22.5,
    "flip_pct_of_incomplete": 88.3,
    "flips_on_complete": 0,
+   "flips_on_complete_unfaithful": 0,
    "pass_rec_pct": 77.5,
    "pass_ideal_pct": 100.0,
    "pass_although_a_call_failed_pct": 61.9
@@ -17,6 +18,7 @@
    "flip_pct": 32.8,
    "flip_pct_of_incomplete": 76.0,
    "flips_on_complete": 0,
+   "flips_on_complete_unfaithful": 0,
    "pass_rec_pct": 67.2,
    "pass_ideal_pct": 100.0,
    "pass_although_a_call_failed_pct": 95.3
@@ -45,18 +47,28 @@
    "flip_pct": 27.6,
    "flip_pct_of_incomplete": 87.6,
    "flips_on_complete": 149,
+   "flips_on_complete_unfaithful": 0,
    "pass_rec_pct": 72.4,
    "pass_ideal_pct": 100.0,
-   "pass_although_a_call_failed_pct": 62.0
+   "pass_although_a_call_failed_pct": 62.0,
+   "flip_reasons": {
+    "incomplete": 648,
+    "order_only": 149
+   }
   },
   "stress": {
    "cases": 3332,
    "flip_pct": 40.3,
    "flip_pct_of_incomplete": 74.9,
    "flips_on_complete": 256,
+   "flips_on_complete_unfaithful": 7,
    "pass_rec_pct": 59.7,
    "pass_ideal_pct": 100.0,
-   "pass_although_a_call_failed_pct": 95.4
+   "pass_although_a_call_failed_pct": 95.4,
+   "flip_reasons": {
+    "incomplete": 1087,
+    "order_only": 256
+   }
   },
   "stable_flip_pct_by_surface": {
    "autogen/messages": 30.1,

@@ -23,7 +23,11 @@ python3 - "$OUT" <<'PY'
 import json, sys
 from pathlib import Path
 out = Path(sys.argv[1])
-base = {(r["adapter"], r["scenario"], r["mode"]): r["complete"] for r in json.load(open("results/generated/results.json"))["results"]}
+sys.path.insert(0, ".")
+from tracegap.tiers import tiers_for
+_g = json.load(open("results/generated/results.json"))
+tiers = tiers_for(_g)
+base = {(r["adapter"], r["scenario"], r["mode"]): r["complete"] for r in _g["results"]}
 res = {}
 for cond in ("batch", "batchflush"):
     if not (out / cond / "results.json").exists():
@@ -31,8 +35,10 @@ for cond in ("batch", "batchflush"):
     rows = json.load(open(out / cond / "results.json"))["results"]
     changed = [r for r in rows if r["complete"] != base[(r["adapter"], r["scenario"], r["mode"])]]
     res[cond] = {"cases": len(rows), "changed": len(changed), "to_incomplete": sum(not r["complete"] for r in changed),
+                 "changed_stable": sum(tiers[r["scenario"]] == "stable" for r in changed),
                  "by_surface": {s: sum(r["adapter"] == s for r in changed) for s in sorted({r["adapter"] for r in rows})}}
 summary = {"cases": res["batch"]["cases"], "changed": res["batch"]["changed"], "flushed_changed": res["batchflush"]["changed"] if "batchflush" in res else None,
+           "flushed_changed_stable": res["batchflush"]["changed_stable"] if "batchflush" in res else None,
            "detail": res}
 Path("results/ailet/batch_generated.json").write_text(json.dumps(summary, indent=1))
 print(json.dumps(summary, indent=1))

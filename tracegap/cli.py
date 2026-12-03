@@ -105,12 +105,12 @@ async def main_async(args) -> int:
         print(f"wrote {args.out}")
     status = 0
     if args.baseline:
-        from .compare import compare, render_comparison
+        from .compare import compare, failed, render_comparison
 
         base = json.loads(Path(args.baseline).read_text())
-        diff = compare(base, out)
+        diff = compare(base, out, args.exclude)
         print(render_comparison(diff))
-        if diff["regressions"]:
+        if failed(diff, strict=not args.allow_missing):
             status = 1
     if args.fail_on != "none":
         key = "complete" if args.fail_on == "incomplete" else "passed"
@@ -140,7 +140,12 @@ def main() -> None:
     p.add_argument("--traces", default="tracegap-results/traces", help="directory for the labeled trace corpus ('' to skip)")
     p.add_argument("--adapter-module", nargs="*", default=[],
                    help="external adapters as module:Class (e.g. myproj.tracegap_adapter:MyAdapter)")
-    p.add_argument("--baseline", help="earlier results.json; exit 1 if any case regressed")
+    p.add_argument("--baseline", help="earlier results.json; exit 1 if any case regressed, or (unless --allow-missing) "
+                                      "if a baseline case is missing or hit a harness error")
+    p.add_argument("--allow-missing", action="store_true",
+                   help="with --baseline: do not fail on baseline cases that are missing or hit a harness error")
+    p.add_argument("--exclude", nargs="*", default=[],
+                   help="with --baseline: deliberately excluded cases, ADAPTER:SCENARIO:MODE ('*' wildcards)")
     p.add_argument("--fail-on", choices=["none", "incomplete", "any"], default="none",
                    help="exit 1 if any case is incomplete (or, with 'any', incomplete or unfaithful)")
     p.add_argument("-v", "--verbose", action="store_true")

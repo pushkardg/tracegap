@@ -166,3 +166,38 @@ def test_empty_trace_fails():
     gt = truth()
     r = run([], gt)
     assert not r.complete
+
+
+def test_never_executed_with_unknown_status_violates_c2_when_status_captured():
+    gt = truth(("ok", "never"))
+    evs = perfect(gt)
+    evs[1].status = "unknown"
+    r = run(evs, gt)
+    assert not r.complete and r.unexecuted_visible == 1  # visible (C3 holds) but not honest (C2)
+    assert any("never executed but trace status=unknown" in f for f in r.failures)
+
+
+def test_never_executed_with_unknown_status_ok_when_status_not_captured():
+    gt = truth(("ok", "never"))
+    evs = perfect(gt)
+    for e in evs:
+        e.status = "unknown"
+    cap = Capture(args=True, output=True, status=False, call_id=True)
+    r = run(evs, gt, capture=cap)
+    assert r.complete and r.unexecuted_visible == 1
+
+
+def test_missing_run_identity_with_concurrent_runs_fails():
+    gt = truth(nruns=2)
+    evs = perfect(gt)
+    for e in evs:
+        e.group = None
+    r = run(evs, gt, nruns=2)
+    assert not r.complete and r.isolation_violations >= 1
+
+
+def test_record_that_cannot_be_associated_with_an_emitted_call_fails():
+    gt = truth()
+    evs = perfect(gt) + [TraceEvent(name="echo", args=None, status="ok", call_id=None, group="g0")]
+    r = run(evs, gt)
+    assert not r.complete and r.unattributed == 1

@@ -20,7 +20,13 @@ inputs:
     description: Extra pip install arguments, e.g. "-e ." to test the framework checkout itself.
     default: ""
   baseline:
-    description: Path to an earlier results.json. The step fails only if a case regressed.
+    description: Path to an earlier results.json. The step fails if a case regressed, or if a baseline case is missing or hit a harness error (see allow-missing).
+    default: ""
+  allow-missing:
+    description: "true to tolerate baseline cases that are missing from this run or hit a harness error"
+    default: "false"
+  exclude:
+    description: Deliberately excluded baseline cases, ADAPTER:SCENARIO:MODE with '*' wildcards (space separated).
     default: ""
   fail-on:
     description: none | incomplete | any. Fail the step if any case is incomplete (or also unfaithful).
@@ -52,6 +58,8 @@ runs:
         [ -n "${{ inputs.adapter-module }}" ] && args+=(--adapter-module ${{ inputs.adapter-module }})
         [ -n "${{ inputs.scenarios }}" ] && args+=(--scenarios ${{ inputs.scenarios }})
         [ -n "${{ inputs.baseline }}" ] && args+=(--baseline "${{ inputs.baseline }}")
+        [ "${{ inputs.allow-missing }}" = "true" ] && args+=(--allow-missing)
+        [ -n "${{ inputs.exclude }}" ] && args+=(--exclude ${{ inputs.exclude }})
         python -m tracegap.cli "${args[@]}" -v | tee tracegap-results/log.txt
         status=${PIPESTATUS[0]}
         python -m tracegap.report tracegap-results/results.json --out tracegap-results/LEADERBOARD.md

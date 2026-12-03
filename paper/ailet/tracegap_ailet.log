@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  3 DEC 2026 12:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.25)  3 DEC 2026 12:58
 entering extended mode
 **tracegap_ailet
 (./tracegap_ailet.tex
@@ -714,10 +714,10 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 134.
  (./gen/tab_main.tex)
 
-LaTeX Warning: Float too large for page by 16.14355pt on input line 146.
+LaTeX Warning: Float too large for page by 43.34357pt on input line 146.
 
 [6] [7] [8] (./gen/tab_eval.tex) [9] [10] [11] (./tracegap_ailet.bbl [12]
-[13]) [14] [15] [16] (./tracegap_ailet.aux)
+[13] [14]) [15] [16] [17] (./tracegap_ailet.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -726,13 +726,13 @@ Package rerunfilecheck Info: File `tracegap_ailet.out' has not changed.
 (rerunfilecheck)             Checksum: 57CB37A62AE6291137438E2BF896A5BD;1407.
  ) 
 Here is how much of TeX's memory you used:
- 21837 strings out of 476106
- 407869 string characters out of 5793932
+ 21848 strings out of 476106
+ 408025 string characters out of 5793932
  1947975 words of memory out of 5000000
- 43422 multiletter control sequences out of 15000+600000
+ 43432 multiletter control sequences out of 15000+600000
  564569 words of font info for 58 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 90i,10n,93p,1616b,829s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,10n,93p,1791b,829s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </var/lib/texmf/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/tex
 mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dis
@@ -746,10 +746,10 @@ fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on tracegap_ailet.pdf (16 pages, 218769 bytes).
+Output written on tracegap_ailet.pdf (17 pages, 220434 bytes).
 PDF statistics:
- 302 PDF objects out of 1000 (max. 8388607)
- 254 compressed objects within 3 object streams
- 53 named destinations out of 1000 (max. 500000)
+ 307 PDF objects out of 1000 (max. 8388607)
+ 258 compressed objects within 3 object streams
+ 54 named destinations out of 1000 (max. 500000)
  93 words of extra memory for PDF output out of 10000 (max. 10000000)
 

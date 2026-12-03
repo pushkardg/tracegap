@@ -278,6 +278,11 @@ def score(
                     r.misreported_ok += 1
                     r.phantoms += 1
                     r.failures.append(f"{tag}: never executed but trace reports success")
+                elif cap.status and ev.status not in ("error", "incomplete"):
+                    # C2: on a surface that captures status, a call that never ran must carry an
+                    # error or incomplete status; an unknown status is visible (C3) but not honest.
+                    r.unexecuted_visible += 1
+                    r.failures.append(f"{tag}: never executed but trace status={ev.status}")
                 else:
                     r.unexecuted_visible += 1
                 if len(evs) > 1:

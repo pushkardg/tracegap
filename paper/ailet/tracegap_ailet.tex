@@ -42,7 +42,7 @@
 \renewcommand{\shortauthors}{Devanahalli Gopalakrishna}
 
 \begin{abstract}
-Evaluating, debugging, auditing and training LLM agents all rely on the record that agent frameworks keep of tool calls. Tool-use benchmarks test whether \emph{models} call tools correctly; we test whether \emph{frameworks} record those calls correctly. TraceGap drives nine Python agent frameworks with scripted models and compares fifteen of their observability surfaces with ground truth written outside the framework: the calls the model emitted and a log written by the tools themselves. Under a capability-aware observability contract, \stablePct\% of \stableCases{} Stable cases (deterministic across repeated runs) and \stressPct\% of \stressCases{} race-prone Stress cases were recorded completely. Failures concentrate in rejected calls, cancellation and parallel batches, and \ablRecallMissPct\% of incomplete cases would pass a recall-only check. A shared root cause leaves cancelled calls indistinguishable by span status from successful ones in three frameworks; we found defects in five and release fixes. Recording gaps change the verdicts of simple trace-based evaluators in \evAnyStable\% of Stable cases, while contract-complete traces almost never do. No validator can certify execution from the trace alone, but learned validators on a released corpus of about 11{,}500 cases still cut audit effort: with framework and scenarios unseen, auditing the \auditNinety\% riskiest traces finds 90\% of incomplete ones.
+Evaluating, debugging, auditing and training LLM agents all rely on the record that agent frameworks keep of tool calls. Tool-use benchmarks test whether \emph{models} call tools correctly; we test whether \emph{frameworks} record those calls correctly. TraceGap drives nine Python agent frameworks with scripted models and compares fifteen of their observability surfaces with ground truth written outside the framework: the calls the model emitted and a log written by the tools themselves. Under a capability-aware observability contract, \stablePct\% of \stableCases{} Stable cases (deterministic across repeated runs) and \stressPct\% of \stressCases{} race-prone Stress cases were recorded completely. Failures concentrate in rejected calls, cancellation and parallel batches, and \ablRecallMissPct\% of incomplete cases would pass a recall-only check. A shared root cause leaves cancelled calls indistinguishable by span status from successful ones in three frameworks; we found defects in five and release fixes. For simple trace-based evaluators, recording gaps cost a verdict in \evAnyStable\% of Stable cases (\evWrongStable\% outright wrong); contract-complete traces never lose one. No validator can certify execution from the trace alone, but learned validators on a released corpus of about 11{,}500 cases still cut audit effort: with framework and scenarios unseen, auditing the \auditNinety\% riskiest traces finds 90\% of incomplete ones.
 \end{abstract}
 
 \begin{CCSXML}
@@ -115,7 +115,7 @@ We ask whether framework traces are complete and faithful (\S\ref{sec:findings})
 % =====================================================================
 \section{Validating the Benchmark}
 
-A reference implementation of about 100 lines that satisfies the contract scores complete and faithful on all 444 core and generated cases, so a perfect score is achievable. Injecting eleven recording defects into it one at a time, each is detected on its intended axis, in at least \mutGenMin{} of 400 generated cases. Every adapter passes a calibration scenario on the current releases, and every reported failure was checked against the surface's raw output. Both ground-truth sources are necessary: the emission log alone misses every incorrect status, and the tool-side log alone either raises false alarms on \loFalsePct\% of complete cases or detects only \llDetectedPct\% of incomplete ones. Verdicts that varied across runs all fell in the Stress tier. Rankings agree across three seeded suites (Kendall $\tau$ \tauSeedMin--\tauSeedMax~\cite{kendall1938tau}). Bootstrap intervals~\cite{efron1993bootstrap} over scenarios separate only \nAdjSig{} of \nAdj{} adjacent pairs, so the ranking reads as ordered groups, not established superiority.
+A reference implementation of about 100 lines that satisfies the contract scores complete and faithful on all 444 core and generated cases. Injecting eleven recording defects into it one at a time, each is detected on its intended axis, in at least \mutGenMin{} of 400 generated cases. Every adapter passes a calibration scenario on the current releases, and every reported failure was checked against the surface's raw output. Both ground-truth sources are necessary: the emission log alone misses every incorrect status, and the tool-side log alone either raises false alarms on \loFalsePct\% of complete cases or detects only \llDetectedPct\% of incomplete ones. Verdicts that varied across runs all fell in the Stress tier. Bootstrap intervals~\cite{efron1993bootstrap} over scenarios separate only \nAdjSig{} of \nAdj{} adjacent pairs, so the ranking reads as ordered groups, not established superiority.
 
 % =====================================================================
 \section{Findings}
@@ -145,8 +145,6 @@ We evaluate LangGraph 1.2.12, OpenAI Agents SDK 0.23.1, Pydantic AI 2.54.0, Auto
 
 \textbf{Failed runs lose completed calls.} When one parallel call raises, Google ADK's events and Pydantic AI's history drop its siblings' results; smolagents' memory drops the whole step.
 
-\textbf{Fidelity.} Arguments matched wherever recorded; the gaps are lost or redacted error messages and some missing outputs.
-
 \textbf{Defects and fixes.} Table~\ref{tab:fixes} lists defects in five frameworks; each has a minimal fix and a regression test that fails before and passes after.
 
 \begin{table}[t]
@@ -172,15 +170,17 @@ smolagents & step memory loses all calls when one fails; duplicate call ids sile
 \section{Consequences for Trace-Based Evaluation}
 \label{sec:eval}
 
-Do these gaps change what an evaluator concludes? We apply four deterministic evaluators to each recorded trace and to the \emph{ideal} trace a contract-satisfying surface would record, derived from ground truth (executed calls with their status, plus rejected calls as visible errors); both sides see the emission log. Without captured statuses (smolagents' memory), the first two evaluators in Table~\ref{tab:eval} return \emph{unknown}. Contract-complete traces almost never change a verdict (0.0\% of Stable, \evCompleteStress\% of Stress cases), confirming the contract covers what these evaluators need; incomplete traces change at least one in \evIncomplete\%. Overall, gaps change a verdict in \evAnyStable\% [\evAnyStableCI] of Stable and \evAnyStress\% [\evAnyStressCI] of Stress cases (Table~\ref{tab:eval}). The errors are one-sided: traces never invent executions or failures, but a success judge credits \evFalseSuccess\% of Stable runs in which some call failed or was rejected, and \evHidden\% of Stable traces hide a tool that ran, which a policy check would miss.
+Four deterministic evaluators (Table~\ref{tab:eval}) answer from a trace plus the emission log, cautiously: with fewer records than requested calls, questions about requested calls are \emph{undetermined}, and only an \textsf{ok} record proves a call ran. Each reads the recorded trace and the ideal trace a contract-satisfying surface would record (executed calls with their status, plus rejected calls as visible errors); a verdict is \emph{lost} when the ideal trace answers correctly and the recorded one does not. Gaps lose a verdict in \evAnyStable\% [\evAnyStableCI] of Stable and \evAnyStress\% [\evAnyStressCI] of Stress cases, and give an outright wrong one in \evWrongStable\% and \evWrongStress\%. Complete traces never lose a verdict. smolagents' memory, which records no status, is excluded; it loses \evNoStatusLost\% of Stable verdicts. Even the ideal trace leaves execution questions undetermined in \evIdealUndet\% of Stable cases, since an error record does not say whether the call ran (cf.\ \S\ref{sec:learn}).
 
 \begin{table}[t]
 \centering\small
-\caption{Share of cases (\%) where an evaluator's verdict on the recorded trace differs from its verdict on the ideal trace. Unknown verdicts excluded; scenario-clustered 95\% intervals are in the artifact.}
+\caption{Evaluator verdicts (\% of cases). Lost: the ideal trace answers correctly, the recorded trace does not; Wrong: the recorded trace gives a wrong answer; Ideal und.: undetermined even from the ideal trace. smolagents' memory (no status) excluded; scenario-clustered 95\% intervals are in the artifact.}
 \label{tab:eval}
-\begin{tabular}{lcc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
 \toprule
-Evaluator & Stable & Stress \\
+& \multicolumn{2}{c}{Lost} & \multicolumn{2}{c}{Wrong} & \multicolumn{2}{c}{Ideal und.} \\
+Evaluator & Stable & Stress & Stable & Stress & Stable & Stress \\
 \midrule
 \inputtable{gen/tab_eval.tex}
 \bottomrule
@@ -210,17 +210,17 @@ Gradient-boosted trees (GBT) beat a rule that assumes an absent call never ran u
 
 \textbf{Proposition (non-identifiability).} Let a validator observe $O=(M,T,R)$: the emission log, recorded trace and run outcome. If two executions $G_1\neq G_2$ produce the same $O$ but different labels, no validator, deterministic or randomized, is correct on both: its output distribution on $O$ is the same for both, so its two probabilities of being correct sum to at most one. \hfill\rule{0.5em}{0.5em}
 
-The corpus contains such pairs. In smolagents' memory, a call with a wrong argument type ran and failed in 1.18.0 but was rejected unexecuted in later releases, with identical recorded memory. When the surface is unknown, \idConflictCases{} cases in \idConflictGroups{} groups conflict, capping T4 accuracy at \idTFourCeil\%; T1 labels never conflict, and the 24 features cap T1 accuracy at \idFeatCeil\%, so learned errors reflect generalization rather than missing information. Validators can therefore triage traces but not certify them.
+The corpus contains such pairs. In smolagents' memory, a call with a wrong argument type ran and failed in 1.18.0 but was rejected unexecuted in later releases, with identical recorded memory. When the surface is unknown, \idConflictCases{} cases in \idConflictGroups{} groups conflict, capping T4 accuracy at \idTFourCeil\%; T1 labels never conflict, and the 24 features cap T1 accuracy at \idFeatCeil\%. These ceilings hold for this corpus only; collisions explain few learned errors, which may reflect generalization, capacity or training data. Validators can therefore triage traces but not certify them.
 
-\textbf{Selective auditing.} Ranking traces by held-out GBT probability, with framework and scenarios unseen, auditing the top 20\% finds \auditRecTwenty\% of incomplete traces at \auditPrecTwenty\% precision; finding 90\% requires auditing \auditNinety\% of traces, against \auditNinetyRules\% for the rule and 90\% at random (average precision \auditAP, \auditAPRules{} and \auditAPRandom).
+\textbf{Selective auditing.} Ranking traces by held-out GBT probability, with framework and scenarios unseen, auditing the top 20\% finds \auditRecTwenty\% of incomplete traces at \auditPrecTwenty\% precision; finding 90\% requires auditing \auditNinety\% of traces (the minimum at this prevalence is \auditMin\%), against \auditNinetyRules\% for the rule and 90\% at random (average precision \auditAP, \auditAPRules{} and \auditAPRandom). Budgets assume equal cost per trace; counted in calls, 90\% needs \auditCalls\%. Per framework it ranges from \auditFwMin\% to \auditFwMax\% (worst: Pydantic AI, Google ADK); on current releases alone, \auditCur\% (minimum \auditCurMin\%).
 
 % =====================================================================
 \section{Limitations}
 
-TraceGap covers Python frameworks and pinned versions only. Scripted models isolate framework behavior from model behavior, but they do not exercise provider clients, and the condition mix differs from production traffic, so we measure behavior under specified conditions, not incident rates. Adapters are ours; calibration and manual checks reduce but cannot exclude adapter errors. Our evaluators are deterministic; LLM judges remain to be measured.
+TraceGap covers Python frameworks and pinned versions only. Scripted models isolate framework behavior but skip provider clients, and the condition mix differs from production, so we measure behavior under specified conditions, not incident rates. Calibration and manual checks reduce but cannot exclude errors in our adapters. Our evaluators are deterministic; LLM judges remain to be measured.
 
 \section{Conclusion}
-The tool-call record that agent evaluation, auditing and training depend on cannot be assumed correct: its gaps change evaluators' verdicts, and the trace alone cannot certify what ran. TraceGap measures the record against independent ground truth, traces a shared cancellation failure to its root, provides fixes and a regression suite, and shows that learned validators, while unable to certify, can direct independent audits.
+The tool-call record that agent evaluation, auditing and training depend on cannot be assumed correct: its gaps cost evaluators verdicts, and the trace alone cannot certify what ran. TraceGap measures the record against independent ground truth, traces a shared cancellation failure to its root, provides fixes and a regression suite, and shows that learned validators, while unable to certify, can direct independent audits.
 
 \section{Data and Code Availability}
 \label{sec:avail}

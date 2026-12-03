@@ -7,7 +7,9 @@ scenario folds, seed 0). Traces are ranked by that probability and audited from 
   rules   rule-flagged traces first (rule: an absent call never ran), ties broken at random (expected value)
   random  expected value of auditing a random subset
 and report recall of incomplete traces at audit budgets, precision, average precision (PR-AUC),
-Brier score, and the budget needed to find 90% of incomplete traces.
+Brier score, and the budget needed to find 90% of incomplete traces. Budgets count traces, i.e. they
+assume equal audit cost per trace; a cost-weighted variant counts emitted calls instead. Robustness:
+per-framework results (ranking within each framework) and current-release observations only.
 
 Usage: python analysis/ailet/audit.py [ROOT]   (writes audit.json to the cwd; ~5 min)
 """
@@ -90,5 +92,43 @@ out = {"n": N, "incomplete": P, "prevalence": P / N,
        "rules": stats_ranked(rule, rng_ties=True) | {"average_precision": float(average_precision_score(y, rule))},
        "random": {f"recall@{int(b*100)}%": b for b in budgets} | {"budget_for_90pct_recall": 0.9,
                                                                    "average_precision": P / N}}
+# --- robustness ---------------------------------------------------------------
+ncalls = np.array([max(1, len(json.loads(e["emissions_json"]))) for e in allx])
+
+
+def budget90(order, cost):
+    found = np.cumsum(y[order])
+    spent = np.cumsum(cost[order])
+    return float(spent[np.searchsorted(found, 0.9 * P)] / cost.sum())
+
+
+out["cost_weighted"] = {"gbt_calls_for_90pct": budget90(np.argsort(-p, kind="stable"), ncalls),
+                        "gbt_by_risk_per_call_calls_for_90pct": budget90(np.argsort(-(p / ncalls), kind="stable"), ncalls),
+                        "random_calls_for_90pct": 0.9}
+per = {}
+for f in fws:
+    m = np.array([e["framework"] == f for e in allx])
+    yf, pf = y[m], p[m]
+    if yf.sum() == 0:
+        continue
+    order = np.argsort(-pf, kind="stable")
+    found = np.cumsum(yf[order])
+    per[f] = {"n": int(m.sum()), "incomplete": int(yf.sum()),
+              "recall@20%": float(found[int(round(0.2 * m.sum())) - 1] / yf.sum()),
+              "budget_for_90pct_recall": float((np.searchsorted(found, 0.9 * yf.sum()) + 1) / m.sum()),
+              "prevalence": float(yf.mean()),
+              "average_precision": float(average_precision_score(yf, pf))}
+out["per_framework"] = per
+for k in ("budget_for_90pct_recall", "average_precision"):
+    v = [d[k] for d in per.values()]
+    out[f"per_framework_{k}_mean_sd_range"] = [float(np.mean(v)), float(np.std(v)), float(min(v)), float(max(v))]
+cur = np.array([i.startswith("current/") for i in ids])
+yc, pc = y[cur], p[cur]
+oc = np.argsort(-pc, kind="stable")
+fc = np.cumsum(yc[oc])
+out["current_only"] = {"n": int(cur.sum()), "prevalence": float(yc.mean()),
+                       "recall@20%": float(fc[int(round(0.2 * cur.sum())) - 1] / yc.sum()),
+                       "budget_for_90pct_recall": float((np.searchsorted(fc, 0.9 * yc.sum()) + 1) / cur.sum()),
+                       "average_precision": float(average_precision_score(yc, pc))}
 json.dump(out, open("audit.json", "w"), indent=1)
 print(json.dumps(out, indent=1))

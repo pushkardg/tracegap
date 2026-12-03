@@ -211,8 +211,15 @@ def build(data_dir: Path, out_dir: Path, keep_tag: bool = False) -> dict:
 
 
 def load(tasks_dir: Path, split: str) -> list[dict]:
-    import pyarrow.parquet as pq
-
+    jsonl = tasks_dir / f"{split}.jsonl"
+    try:
+        import pyarrow.parquet as pq
+    except ImportError:
+        pq = None
+    if pq is None or not (tasks_dir / f"{split}.parquet").exists():
+        if jsonl.exists():
+            import json as _json
+            return [_json.loads(x) for x in jsonl.read_text().splitlines() if x.strip()]
     return pq.read_table(tasks_dir / f"{split}.parquet").to_pylist()
 
 

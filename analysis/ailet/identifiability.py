@@ -25,7 +25,9 @@ spec = importlib.util.spec_from_file_location("lb", ROOT / "analysis/learned_bas
 lb = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lb)
 
-df = pd.concat([pd.read_parquet(ROOT / f"hf-dataset/tasks/{s}.parquet") for s in ("train", "validation", "test")],
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from table_io import read_table  # noqa: E402
+df = pd.concat([read_table(ROOT / f"hf-dataset/tasks/{s}.parquet") for s in ("train", "validation", "test")],
                ignore_index=True)
 
 

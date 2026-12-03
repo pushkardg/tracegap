@@ -1,0 +1,66 @@
+{
+ "baseline": {
+  "stable": 88.9,
+  "stress": 86.7
+ },
+ "settle0": {
+  "stable": 88.7,
+  "stress": 86.7,
+  "changed": 1,
+  "changed_stable": 1,
+  "to_incomplete": 1,
+  "to_complete": 0,
+  "by_surface": {
+   "openai-agents/tracing": 1
+  },
+  "scenarios": {
+   "S18": 1
+  }
+ },
+ "settle500": {
+  "stable": 88.9,
+  "stress": 86.7,
+  "changed": 0,
+  "changed_stable": 0,
+  "to_incomplete": 0,
+  "to_complete": 0,
+  "by_surface": {},
+  "scenarios": {}
+ },
+ "batch50": {
+  "stable": 54.3,
+  "stress": 53.3,
+  "changed": 228,
+  "changed_stable": 218,
+  "to_incomplete": 228,
+  "to_complete": 0,
+  "by_surface": {
+   "autogen/otel": 40,
+   "pydantic-ai/otel": 40,
+   "smolagents/openinference": 34,
+   "llamaindex/openinference": 38,
+   "semantic-kernel/otel": 37,
+   "google-adk/otel": 39
+  },
+  "scenarios": {
+   "S02": 12,
+   "S03": 12,
+   "S05": 12,
+   "S06": 12,
+   "S12": 12,
+   "S13": 12,
+   "S14": 12,
+   "S15": 12
+  }
+ },
+ "batchflush": {
+  "stable": 88.9,
+  "stress": 86.7,
+  "changed": 0,
+  "changed_stable": 0,
+  "to_incomplete": 0,
+  "to_complete": 0,
+  "by_surface": {},
+  "scenarios": {}
+ }
+}

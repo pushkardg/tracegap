@@ -1,0 +1,85 @@
+{
+ "parallel": {
+  "odds_ratio": 0.29,
+  "ci": [
+   0.02,
+   0.73
+  ]
+ },
+ "raising_tool": {
+  "odds_ratio": 0.6,
+  "ci": [
+   0.39,
+   0.91
+  ]
+ },
+ "rejected": {
+  "odds_ratio": 0.22,
+  "ci": [
+   0.15,
+   0.32
+  ]
+ },
+ "cancelled": {
+  "odds_ratio": 0.49,
+  "ci": [
+   0.33,
+   0.73
+  ]
+ },
+ "model_error": {
+  "odds_ratio": 0.9,
+  "ci": [
+   0.55,
+   1.46
+  ]
+ },
+ "limit": {
+  "odds_ratio": 0.72,
+  "ci": [
+   0.45,
+   1.25
+  ]
+ },
+ "concurrent": {
+  "odds_ratio": 0.96,
+  "ci": [
+   0.53,
+   1.64
+  ]
+ },
+ "nested": {
+  "odds_ratio": 0.69,
+  "ci": [
+   0.4,
+   1.1
+  ]
+ },
+ "sync_tool": {
+  "odds_ratio": 1.18,
+  "ci": [
+   0.83,
+   1.68
+  ]
+ },
+ "large_output": {
+  "odds_ratio": 1.45,
+  "ci": [
+   1.03,
+   2.25
+  ]
+ },
+ "log1p_calls": {
+  "odds_ratio": 0.72,
+  "ci": [
+   0.4,
+   1.21
+  ]
+ },
+ "condition_correlations_over_scenarios": {
+  "parallel~raising_tool": 0.27,
+  "parallel~sync_tool": 0.21,
+  "cancelled~model_error": -0.23,
+  "cancelled~limit": -0.24
+ }
+}

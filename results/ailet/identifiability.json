@@ -1,0 +1,102 @@
+{
+ "full_T1": {
+  "n": 11060,
+  "distinct_observations": 6771,
+  "conflicting_groups": 0,
+  "cases_in_conflicting_groups": 0,
+  "accuracy_ceiling": 1.0
+ },
+ "full_T4": {
+  "n": 11060,
+  "distinct_observations": 6771,
+  "conflicting_groups": 2,
+  "cases_in_conflicting_groups": 12,
+  "accuracy_ceiling": 0.9998191681735985
+ },
+ "blind_T1": {
+  "n": 11060,
+  "distinct_observations": 6516,
+  "conflicting_groups": 0,
+  "cases_in_conflicting_groups": 0,
+  "accuracy_ceiling": 1.0
+ },
+ "blind_T4": {
+  "n": 11060,
+  "distinct_observations": 6516,
+  "conflicting_groups": 29,
+  "cases_in_conflicting_groups": 126,
+  "accuracy_ceiling": 0.9956600361663652
+ },
+ "blind_T1_examples": [],
+ "full_T4_examples": [
+  {
+   "ids": [
+    "current/core/smolagents/memory/1.26.0/S09/invoke",
+    "history/core/smolagents/memory/1.18.0/S09/invoke",
+    "history/core/smolagents/memory/1.20.0/S09/invoke",
+    "history/core/smolagents/memory/1.22.0/S09/invoke",
+    "history/core/smolagents/memory/1.24.0/S09/invoke",
+    "history/core/smolagents/memory/1.26.0/S09/invoke"
+   ],
+   "call_status": [
+    [
+     "not_executed"
+    ],
+    [
+     "error"
+    ],
+    [
+     "not_executed"
+    ],
+    [
+     "not_executed"
+    ],
+    [
+     "not_executed"
+    ],
+    [
+     "not_executed"
+    ]
+   ]
+  },
+  {
+   "ids": [
+    "current/core/smolagents/memory/1.26.0/S09/stream",
+    "history/core/smolagents/memory/1.18.0/S09/stream",
+    "history/core/smolagents/memory/1.20.0/S09/stream",
+    "history/core/smolagents/memory/1.22.0/S09/stream",
+    "history/core/smolagents/memory/1.24.0/S09/stream",
+    "history/core/smolagents/memory/1.26.0/S09/stream"
+   ],
+   "call_status": [
+    [
+     "not_executed"
+    ],
+    [
+     "error"
+    ],
+    [
+     "not_executed"
+    ],
+    [
+     "not_executed"
+    ],
+    [
+     "not_executed"
+    ],
+    [
+     "not_executed"
+    ]
+   ]
+  }
+ ],
+ "full_T1_examples": [],
+ "full_T1_conflict_kinds": {},
+ "features_T1": {
+  "n": 11060,
+  "distinct_observations": 2333,
+  "conflicting_groups": 35,
+  "cases_in_conflicting_groups": 611,
+  "accuracy_ceiling": 0.9897830018083182
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "n": 11060,
+ "incomplete": 2806,
+ "prevalence": 0.25370705244122965,
+ "gbt": {
+  "recall@5%": 0.18923734853884533,
+  "recall@10%": 0.38524590163934425,
+  "recall@20%": 0.7744119743406985,
+  "recall@50%": 0.9732715609408411,
+  "precision@5%": 0.9602169981916817,
+  "precision@10%": 0.9773960216998192,
+  "precision@20%": 0.9823688969258589,
+  "precision@50%": 0.49385171790235083,
+  "budget_for_90pct_recall": 0.25759493670886074,
+  "average_precision": 0.9396550579569526,
+  "brier": 0.0522921042955306
+ },
+ "rules": {
+  "recall@5%": 0.14483250178189594,
+  "recall@10%": 0.2895919458303635,
+  "recall@20%": 0.5799893086243764,
+  "recall@50%": 0.9549055595153243,
+  "precision@5%": 0.7349005424954792,
+  "precision@10%": 0.7347151898734178,
+  "precision@20%": 0.7357368896925859,
+  "precision@50%": 0.48453254972875226,
+  "budget_for_90pct_recall": 0.31026808318264015,
+  "average_precision": 0.7063990145451491
+ },
+ "random": {
+  "recall@5%": 0.05,
+  "recall@10%": 0.1,
+  "recall@20%": 0.2,
+  "recall@50%": 0.5,
+  "budget_for_90pct_recall": 0.9,
+  "average_precision": 0.25370705244122965
+ },
+ "cost_weighted": {
+  "gbt_calls_for_90pct": 0.3321973497560807,
+  "gbt_by_risk_per_call_calls_for_90pct": 0.3115593537003079,
+  "random_calls_for_90pct": 0.9
+ },
+ "per_framework": {
+  "autogen": {
+   "n": 1328,
+   "incomplete": 285,
+   "recall@20%": 0.9333333333333333,
+   "budget_for_90pct_recall": 0.19352409638554216,
+   "prevalence": 0.21460843373493976,
+   "average_precision": 0.999643793561553
+  },
+  "crewai": {
+   "n": 620,
+   "incomplete": 6,
+   "recall@20%": 1.0,
+   "budget_for_90pct_recall": 0.06129032258064516,
+   "prevalence": 0.00967741935483871,
+   "average_precision": 0.2009189640768588
+  },
+  "google-adk": {
+   "n": 1592,
+   "incomplete": 322,
+   "recall@20%": 0.8074534161490683,
+   "budget_for_90pct_recall": 0.5471105527638191,
+   "prevalence": 0.2022613065326633,
+   "average_precision": 0.7794062612690994
+  },
+  "langgraph": {
+   "n": 664,
+   "incomplete": 162,
+   "recall@20%": 0.8209876543209876,
+   "budget_for_90pct_recall": 0.21987951807228914,
+   "prevalence": 0.24397590361445784,
+   "average_precision": 1.0000000000000002
+  },
+  "llamaindex": {
+   "n": 1592,
+   "incomplete": 310,
+   "recall@20%": 1.0,
+   "budget_for_90pct_recall": 0.17525125628140703,
+   "prevalence": 0.19472361809045227,
+   "average_precision": 1.0
+  },
+  "openai-agents": {
+   "n": 884,
+   "incomplete": 186,
+   "recall@20%": 0.7849462365591398,
+   "budget_for_90pct_recall": 0.2409502262443439,
+   "prevalence": 0.21040723981900453,
+   "average_precision": 0.9416907859331822
+  },
+  "pydantic-ai": {
+   "n": 1680,
+   "incomplete": 321,
+   "recall@20%": 0.7570093457943925,
+   "budget_for_90pct_recall": 0.8857142857142857,
+   "prevalence": 0.19107142857142856,
+   "average_precision": 0.6815823898243355
+  },
+  "semantic-kernel": {
+   "n": 1460,
+   "incomplete": 476,
+   "recall@20%": 0.6134453781512605,
+   "budget_for_90pct_recall": 0.29383561643835615,
+   "prevalence": 0.32602739726027397,
+   "average_precision": 0.9897198717745944
+  },
+  "smolagents": {
+   "n": 1240,
+   "incomplete": 738,
+   "recall@20%": 0.33604336043360433,
+   "budget_for_90pct_recall": 0.5362903225806451,
+   "prevalence": 0.5951612903225807,
+   "average_precision": 1.0
+  }
+ },
+ "per_framework_budget_for_90pct_recall_mean_sd_range": [
+  0.350427355229037,
+  0.242875722028296,
+  0.06129032258064516,
+  0.8857142857142857
+ ],
+ "per_framework_average_precision_mean_sd_range": [
+  0.8436624518266248,
+  0.2521275659603784,
+  0.2009189640768588,
+  1.0000000000000002
+ ],
+ "current_only": {
+  "n": 6660,
+  "prevalence": 0.34954954954954953,
+  "recall@20%": 0.5682989690721649,
+  "budget_for_90pct_recall": 0.3310810810810811,
+  "average_precision": 0.9787537547111667
+ }
+}

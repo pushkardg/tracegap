@@ -1,0 +1,651 @@
+{
+ "n_cases": 6660,
+ "n_cases_with_status": 6216,
+ "no_status_surfaces": [
+  "smolagents/memory"
+ ],
+ "by_tier": {
+  "stable": {
+   "succeeded": {
+    "unknown": 0.0,
+    "lost": 0.1449375866851595,
+    "lost_ci": [
+     0.11477115117891817,
+     0.1768377253814147
+    ],
+    "wrong": 0.010402219140083218,
+    "undetermined_recorded": 0.13453536754507628,
+    "undetermined_ideal": 0.0
+   },
+   "failed": {
+    "unknown": 0.0,
+    "lost": 0.2288488210818308,
+    "lost_ci": [
+     0.18723127600554784,
+     0.27324029126213584
+    ],
+    "wrong": 0.0319001386962552,
+    "undetermined_recorded": 0.19694868238557559,
+    "undetermined_ideal": 0.0
+   },
+   "executions": {
+    "unknown": 0.0,
+    "lost": 0.0038141470180305132,
+    "lost_ci": [
+     0.0013869625520110957,
+     0.007281553398058253
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 0.6126907073509015,
+    "undetermined_ideal": 0.6192787794729542
+   },
+   "tools_run": {
+    "unknown": 0.0,
+    "lost": 0.012482662968099861,
+    "lost_ci": [
+     0.007281553398058253,
+     0.01872399445214979
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 0.4653259361997226,
+    "undetermined_ideal": 0.4646324549237171
+   },
+   "any": {
+    "lost": 0.2288488210818308,
+    "lost_ci": [
+     0.18723127600554784,
+     0.27324029126213584
+    ],
+    "wrong": 0.0319001386962552,
+    "wrong_ci": [
+     0.021480582524271846,
+     0.044382801664355064
+    ]
+   },
+   "any_lost_given_complete": 0.0,
+   "any_wrong_given_complete": 0.0,
+   "any_lost_given_incomplete": 1.0,
+   "succeeded_wrong_count": 30
+  },
+  "stress": {
+   "succeeded": {
+    "unknown": 0.0,
+    "lost": 0.05612244897959184,
+    "lost_ci": [
+     0.04081632653061224,
+     0.07352941176470588
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 0.05612244897959184,
+    "undetermined_ideal": 0.0
+   },
+   "failed": {
+    "unknown": 0.0,
+    "lost": 0.3955582232893157,
+    "lost_ci": [
+     0.3604441776710684,
+     0.4336734693877551
+    ],
+    "wrong": 0.11104441776710684,
+    "undetermined_recorded": 0.2845138055222089,
+    "undetermined_ideal": 0.0
+   },
+   "executions": {
+    "unknown": 0.0,
+    "lost": 0.0,
+    "lost_ci": [
+     0.0,
+     0.0
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 0.9537815126050421,
+    "undetermined_ideal": 0.9537815126050421
+   },
+   "tools_run": {
+    "unknown": 0.0,
+    "lost": 0.0012004801920768306,
+    "lost_ci": [
+     0.0,
+     0.003001200480192077
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 0.9411764705882353,
+    "undetermined_ideal": 0.9399759903961584
+   },
+   "any": {
+    "lost": 0.3955582232893157,
+    "lost_ci": [
+     0.3604441776710684,
+     0.4336734693877551
+    ],
+    "wrong": 0.11104441776710684,
+    "wrong_ci": [
+     0.10114045618247298,
+     0.12184873949579832
+    ]
+   },
+   "any_lost_given_complete": 0.0,
+   "any_wrong_given_complete": 0.0,
+   "any_lost_given_incomplete": 1.0,
+   "succeeded_wrong_count": 0
+  },
+  "all": {
+   "succeeded": {
+    "unknown": 0.0,
+    "lost": 0.09732947232947232,
+    "lost_ci": [
+     0.07995495495495496,
+     0.11631274131274132
+    ],
+    "wrong": 0.004826254826254826,
+    "undetermined_recorded": 0.09250321750321751,
+    "undetermined_ideal": 0.0
+   },
+   "failed": {
+    "unknown": 0.0,
+    "lost": 0.3182110682110682,
+    "lost_ci": [
+     0.28844514157014156,
+     0.34862451737451733
+    ],
+    "wrong": 0.07432432432432433,
+    "undetermined_recorded": 0.2438867438867439,
+    "undetermined_ideal": 0.0
+   },
+   "executions": {
+    "unknown": 0.0,
+    "lost": 0.0017696267696267697,
+    "lost_ci": [
+     0.00048262548262548264,
+     0.0035392535392535394
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 0.7955276705276705,
+    "undetermined_ideal": 0.7985842985842986
+   },
+   "tools_run": {
+    "unknown": 0.0,
+    "lost": 0.006435006435006435,
+    "lost_ci": [
+     0.003861003861003861,
+     0.009491634491634492
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 0.7203989703989704,
+    "undetermined_ideal": 0.7194337194337195
+   },
+   "any": {
+    "lost": 0.3182110682110682,
+    "lost_ci": [
+     0.28844514157014156,
+     0.34862451737451733
+    ],
+    "wrong": 0.07432432432432433,
+    "wrong_ci": [
+     0.064993564993565,
+     0.08381998069498067
+    ]
+   },
+   "any_lost_given_complete": 0.0,
+   "any_wrong_given_complete": 0.0,
+   "any_lost_given_incomplete": 1.0
+  }
+ },
+ "no_status_by_tier": {
+  "stable": {
+   "succeeded": {
+    "unknown": 0.8349514563106796,
+    "lost": 1.0,
+    "lost_ci": [
+     1.0,
+     1.0
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.0
+   },
+   "failed": {
+    "unknown": 0.8349514563106796,
+    "lost": 1.0,
+    "lost_ci": [
+     1.0,
+     1.0
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.0
+   },
+   "executions": {
+    "unknown": 0.0,
+    "lost": 0.3883495145631068,
+    "lost_ci": [
+     0.2912621359223301,
+     0.4854368932038835
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.6116504854368932
+   },
+   "tools_run": {
+    "unknown": 0.0,
+    "lost": 0.5533980582524272,
+    "lost_ci": [
+     0.4563106796116505,
+     0.6407766990291263
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.44660194174757284
+   },
+   "any": {
+    "lost": 0.7087378640776699,
+    "lost_ci": [
+     0.6213592233009708,
+     0.7961165048543689
+    ],
+    "wrong": 0.0,
+    "wrong_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "any_lost_given_complete": 1.0,
+   "any_wrong_given_complete": 0.0,
+   "any_lost_given_incomplete": 0.5238095238095238
+  },
+  "stress": {
+   "succeeded": {
+    "unknown": 0.7815126050420168,
+    "lost": 1.0,
+    "lost_ci": [
+     1.0,
+     1.0
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.0
+   },
+   "failed": {
+    "unknown": 0.7815126050420168,
+    "lost": 1.0,
+    "lost_ci": [
+     1.0,
+     1.0
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.0
+   },
+   "executions": {
+    "unknown": 0.0,
+    "lost": 0.058823529411764705,
+    "lost_ci": [
+     0.025000000000000012,
+     0.10105042016806608
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.9411764705882353
+   },
+   "tools_run": {
+    "unknown": 0.0,
+    "lost": 0.06722689075630252,
+    "lost_ci": [
+     0.025210084033613446,
+     0.11764705882352941
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.9327731092436975
+   },
+   "any": {
+    "lost": 0.2857142857142857,
+    "lost_ci": [
+     0.21008403361344538,
+     0.3697478991596639
+    ],
+    "wrong": 0.0,
+    "wrong_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "any_lost_given_complete": 1.0,
+   "any_wrong_given_complete": 0.0,
+   "any_lost_given_incomplete": 0.24107142857142858
+  },
+  "all": {
+   "succeeded": {
+    "unknown": 0.8063063063063063,
+    "lost": 1.0,
+    "lost_ci": [
+     1.0,
+     1.0
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.0
+   },
+   "failed": {
+    "unknown": 0.8063063063063063,
+    "lost": 1.0,
+    "lost_ci": [
+     1.0,
+     1.0
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.0
+   },
+   "executions": {
+    "unknown": 0.0,
+    "lost": 0.21171171171171171,
+    "lost_ci": [
+     0.15765765765765766,
+     0.26576576576576577
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.7882882882882883
+   },
+   "tools_run": {
+    "unknown": 0.0,
+    "lost": 0.2927927927927928,
+    "lost_ci": [
+     0.23873873873873874,
+     0.35585585585585583
+    ],
+    "wrong": 0.0,
+    "undetermined_recorded": 1.0,
+    "undetermined_ideal": 0.7072072072072072
+   },
+   "any": {
+    "lost": 0.481981981981982,
+    "lost_ci": [
+     0.4144144144144144,
+     0.5495495495495496
+    ],
+    "wrong": 0.0,
+    "wrong_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "any_lost_given_complete": 1.0,
+   "any_wrong_given_complete": 0.0,
+   "any_lost_given_incomplete": 0.34285714285714286
+  }
+ },
+ "per_surface": {
+  "autogen/messages": {
+   "succeeded": {
+    "lost": 0.1981981981981982,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.25675675675675674,
+    "wrong": 0.0
+   },
+   "executions": {
+    "lost": 0.02027027027027027,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.04054054054054054,
+    "wrong": 0.0
+   }
+  },
+  "autogen/otel": {
+   "succeeded": {
+    "lost": 0.05855855855855856,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.3063063063063063,
+    "wrong": 0.0
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "crewai/events": {
+   "succeeded": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "google-adk/events": {
+   "succeeded": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.5630630630630631,
+    "wrong": 0.5630630630630631
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.04054054054054054,
+    "wrong": 0.0
+   }
+  },
+  "google-adk/otel": {
+   "succeeded": {
+    "lost": 0.02252252252252252,
+    "wrong": 0.02252252252252252
+   },
+   "failed": {
+    "lost": 0.04054054054054054,
+    "wrong": 0.04054054054054054
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "langgraph/callbacks": {
+   "succeeded": {
+    "lost": 0.13063063063063063,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.31981981981981983,
+    "wrong": 0.0
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "llamaindex/events": {
+   "succeeded": {
+    "lost": 0.1036036036036036,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.13513513513513514,
+    "wrong": 0.0
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "llamaindex/openinference": {
+   "succeeded": {
+    "lost": 0.15765765765765766,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.4189189189189189,
+    "wrong": 0.0
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "openai-agents/tracing": {
+   "succeeded": {
+    "lost": 0.17567567567567569,
+    "wrong": 0.02252252252252252
+   },
+   "failed": {
+    "lost": 0.3108108108108108,
+    "wrong": 0.08108108108108109
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "pydantic-ai/history": {
+   "succeeded": {
+    "lost": 0.006756756756756757,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.32432432432432434,
+    "wrong": 0.26576576576576577
+   },
+   "executions": {
+    "lost": 0.0045045045045045045,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.009009009009009009,
+    "wrong": 0.0
+   }
+  },
+  "pydantic-ai/otel": {
+   "succeeded": {
+    "lost": 0.036036036036036036,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.21171171171171171,
+    "wrong": 0.013513513513513514
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "semantic-kernel/filters": {
+   "succeeded": {
+    "lost": 0.0945945945945946,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.42792792792792794,
+    "wrong": 0.0
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "semantic-kernel/otel": {
+   "succeeded": {
+    "lost": 0.13063063063063063,
+    "wrong": 0.02252252252252252
+   },
+   "failed": {
+    "lost": 0.5045045045045045,
+    "wrong": 0.07657657657657657
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  },
+  "smolagents/memory": {
+   "succeeded": {
+    "lost": 1.0,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 1.0,
+    "wrong": 0.0
+   },
+   "executions": {
+    "lost": 0.21171171171171171,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.2927927927927928,
+    "wrong": 0.0
+   }
+  },
+  "smolagents/openinference": {
+   "succeeded": {
+    "lost": 0.24774774774774774,
+    "wrong": 0.0
+   },
+   "failed": {
+    "lost": 0.6351351351351351,
+    "wrong": 0.0
+   },
+   "executions": {
+    "lost": 0.0,
+    "wrong": 0.0
+   },
+   "tools_run": {
+    "lost": 0.0,
+    "wrong": 0.0
+   }
+  }
+ }
+}

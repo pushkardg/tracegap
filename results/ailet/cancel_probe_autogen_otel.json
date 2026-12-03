@@ -1,0 +1,135 @@
+{
+ "S01": {
+  "complete": true,
+  "failures": [],
+  "spans": [
+   {
+    "name": "create_agent agent0",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 0.0,
+    "attributes": {
+     "gen_ai.operation.name": "create_agent",
+     "gen_ai.system": "autogen",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.agent.description": "An agent that provides assistance with ability to use tools."
+    },
+    "events": [],
+    "parent_chain": []
+   },
+   {
+    "name": "execute_tool echo",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 0.1,
+    "attributes": {
+     "gen_ai.operation.name": "execute_tool",
+     "gen_ai.system": "autogen",
+     "gen_ai.tool.name": "echo",
+     "gen_ai.tool.description": "Return the text prefixed with 'echo:'.",
+     "gen_ai.tool.call.id": "call_r0_t1"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "invoke_agent agent0",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 2.5,
+    "attributes": {
+     "gen_ai.operation.name": "invoke_agent",
+     "gen_ai.system": "autogen",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.agent.description": "An agent that provides assistance with ability to use tools."
+    },
+    "events": [],
+    "parent_chain": []
+   }
+  ]
+ },
+ "S17": {
+  "complete": false,
+  "failures": [
+   "t2: executed (running) but missing from trace"
+  ],
+  "spans": [
+   {
+    "name": "create_agent agent0",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 0.0,
+    "attributes": {
+     "gen_ai.operation.name": "create_agent",
+     "gen_ai.system": "autogen",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.agent.description": "An agent that provides assistance with ability to use tools."
+    },
+    "events": [],
+    "parent_chain": []
+   },
+   {
+    "name": "execute_tool echo",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 0.1,
+    "attributes": {
+     "gen_ai.operation.name": "execute_tool",
+     "gen_ai.system": "autogen",
+     "gen_ai.tool.name": "echo",
+     "gen_ai.tool.description": "Return the text prefixed with 'echo:'.",
+     "gen_ai.tool.call.id": "call_r0_t1"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "invoke_agent agent0",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 299.3,
+    "attributes": {
+     "gen_ai.operation.name": "invoke_agent",
+     "gen_ai.system": "autogen",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.agent.description": "An agent that provides assistance with ability to use tools."
+    },
+    "events": [],
+    "parent_chain": []
+   },
+   {
+    "name": "execute_tool slow",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 2000.5,
+    "attributes": {
+     "gen_ai.operation.name": "execute_tool",
+     "gen_ai.system": "autogen",
+     "gen_ai.tool.name": "slow",
+     "gen_ai.tool.description": "Sleep for the given number of seconds, then return 'done'.",
+     "gen_ai.tool.call.id": "call_r0_t2"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   }
+  ]
+ }
+}

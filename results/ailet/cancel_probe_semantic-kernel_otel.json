@@ -1,0 +1,161 @@
+{
+ "S01": {
+  "complete": true,
+  "failures": [],
+  "spans": [
+   {
+    "name": "execute_tool tools-echo",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 0.1,
+    "attributes": {
+     "gen_ai.operation.name": "execute_tool",
+     "gen_ai.tool.name": "tools-echo",
+     "gen_ai.tool.call.id": "call_r0_t1",
+     "gen_ai.tool.description": "Return the text prefixed with 'echo:'.",
+     "gen_ai.tool.call.arguments": "{\"tag\": \"t1\", \"text\": \"hello\"}",
+     "gen_ai.tool.call.result": "echo:hello"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "AutoFunctionInvocationLoop",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "AutoFunctionInvocationLoop",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 2.3,
+    "attributes": {
+     "sk.available_functions": "tools-echo"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "invoke_agent agent0",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 3.8,
+    "attributes": {
+     "gen_ai.operation.name": "invoke_agent",
+     "gen_ai.agent.id": "9c7543c7-974a-4a4b-be38-6a681738f23c",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.tool.definitions": "[{\"type\": \"function\", \"function\": {\"name\": \"tools-echo\", \"description\": \"Return the text prefixed with 'echo:'.\", \"param...",
+     "gen_ai.input.messages": "[]",
+     "gen_ai.output.messages": "[{\"role\": \"assistant\", \"content\": \"done\", \"name\": \"agent0\"}]"
+    },
+    "events": [],
+    "parent_chain": []
+   }
+  ]
+ },
+ "S17": {
+  "complete": false,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ],
+  "spans": [
+   {
+    "name": "execute_tool tools-echo",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 0.1,
+    "attributes": {
+     "gen_ai.operation.name": "execute_tool",
+     "gen_ai.tool.name": "tools-echo",
+     "gen_ai.tool.call.id": "call_r0_t1",
+     "gen_ai.tool.description": "Return the text prefixed with 'echo:'.",
+     "gen_ai.tool.call.arguments": "{\"tag\": \"t1\", \"text\": \"before\"}",
+     "gen_ai.tool.call.result": "echo:before"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "AutoFunctionInvocationLoop",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "execute_tool tools-slow",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 299.6,
+    "attributes": {
+     "gen_ai.operation.name": "execute_tool",
+     "gen_ai.tool.name": "tools-slow",
+     "gen_ai.tool.call.id": "call_r0_t2",
+     "gen_ai.tool.description": "Sleep for the given number of seconds, then return 'done'.",
+     "gen_ai.tool.call.arguments": "{\"tag\": \"t2\", \"seconds\": 2.0}"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "AutoFunctionInvocationLoop",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "AutoFunctionInvocationLoop",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 300.3,
+    "attributes": {
+     "sk.available_functions": "tools-echo,tools-slow"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "invoke_agent agent0",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 300.5,
+    "attributes": {
+     "gen_ai.operation.name": "invoke_agent",
+     "gen_ai.agent.id": "6903626a-82a0-4577-bcf1-597ec2ba36f7",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.tool.definitions": "[{\"type\": \"function\", \"function\": {\"name\": \"tools-echo\", \"description\": \"Return the text prefixed with 'echo:'.\", \"param...",
+     "gen_ai.input.messages": "[]"
+    },
+    "events": [],
+    "parent_chain": []
+   }
+  ]
+ }
+}

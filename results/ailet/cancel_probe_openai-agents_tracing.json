@@ -1,0 +1,115 @@
+{
+ "S01": {
+  "complete": true,
+  "failures": [],
+  "spans": [
+   {
+    "type": "FunctionSpanData",
+    "export": "{\"type\": \"function\", \"name\": \"echo\", \"input\": \"{\\\"tag\\\":\\\"t1\\\",\\\"text\\\":\\\"hello\\\"}\", \"output\": \"echo:hello\", \"mcp_data\": null}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.889997+00:00",
+    "ended": "2026-12-03T18:32:38.891030+00:00",
+    "span_id": "span_48d60feaf9e84096ad08f5e1",
+    "parent_id": "span_68d97869e7c649d8b24a0515"
+   },
+   {
+    "type": "TurnSpanData",
+    "export": "{\"type\": \"custom\", \"name\": \"turn\", \"data\": {\"sdk_span_type\": \"turn\", \"turn\": 1, \"agent_name\": \"agent0\", \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0, \"cached_input_tokens\": 0, \"cache_write_input_tokens\": 0}}}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.887824+00:00",
+    "ended": "2026-12-03T18:32:38.891347+00:00",
+    "span_id": "span_68d97869e7c649d8b24a0515",
+    "parent_id": "span_4d3a4f716d764d1396b751aa"
+   },
+   {
+    "type": "TurnSpanData",
+    "export": "{\"type\": \"custom\", \"name\": \"turn\", \"data\": {\"sdk_span_type\": \"turn\", \"turn\": 2, \"agent_name\": \"agent0\", \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0, \"cached_input_tokens\": 0, \"cache_write_input_tokens\": 0}}}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.891682+00:00",
+    "ended": "2026-12-03T18:32:38.895849+00:00",
+    "span_id": "span_b901f50cac764b7db7406e41",
+    "parent_id": "span_4d3a4f716d764d1396b751aa"
+   },
+   {
+    "type": "AgentSpanData",
+    "export": "{\"type\": \"agent\", \"name\": \"agent0\", \"handoffs\": [], \"tools\": [\"echo\"], \"output_type\": \"str\"}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.887754+00:00",
+    "ended": "2026-12-03T18:32:38.896042+00:00",
+    "span_id": "span_4d3a4f716d764d1396b751aa",
+    "parent_id": "span_0bbbf8a0a5464ce1bbd6f15e"
+   },
+   {
+    "type": "TaskSpanData",
+    "export": "{\"type\": \"custom\", \"name\": \"task\", \"data\": {\"sdk_span_type\": \"task\", \"name\": \"Agent workflow\", \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0, \"cached_input_tokens\": 0, \"cache_write_input_tokens\": 0, \"requests\": 2, \"total_tokens\": 0}}}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.887348+00:00",
+    "ended": "2026-12-03T18:32:38.896075+00:00",
+    "span_id": "span_0bbbf8a0a5464ce1bbd6f15e",
+    "parent_id": null
+   }
+  ]
+ },
+ "S17": {
+  "complete": false,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ],
+  "spans": [
+   {
+    "type": "FunctionSpanData",
+    "export": "{\"type\": \"function\", \"name\": \"echo\", \"input\": \"{\\\"tag\\\":\\\"t1\\\",\\\"text\\\":\\\"before\\\"}\", \"output\": \"echo:before\", \"mcp_data\": null}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.951181+00:00",
+    "ended": "2026-12-03T18:32:38.951879+00:00",
+    "span_id": "span_695b59c1c0ae46cb86dc48b2",
+    "parent_id": "span_2bd6b9a0ca8e498e86954417"
+   },
+   {
+    "type": "TurnSpanData",
+    "export": "{\"type\": \"custom\", \"name\": \"turn\", \"data\": {\"sdk_span_type\": \"turn\", \"turn\": 1, \"agent_name\": \"agent0\", \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0, \"cached_input_tokens\": 0, \"cache_write_input_tokens\": 0}}}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.950118+00:00",
+    "ended": "2026-12-03T18:32:38.952023+00:00",
+    "span_id": "span_2bd6b9a0ca8e498e86954417",
+    "parent_id": "span_139ee817f71d4dedb72d08cb"
+   },
+   {
+    "type": "TurnSpanData",
+    "export": "{\"type\": \"custom\", \"name\": \"turn\", \"data\": {\"sdk_span_type\": \"turn\", \"turn\": 2, \"agent_name\": \"agent0\", \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0, \"cached_input_tokens\": 0, \"cache_write_input_tokens\": 0}}}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.952102+00:00",
+    "ended": "2026-12-03T18:32:39.247782+00:00",
+    "span_id": "span_52d599ae5eb54754acec6f7f",
+    "parent_id": "span_139ee817f71d4dedb72d08cb"
+   },
+   {
+    "type": "AgentSpanData",
+    "export": "{\"type\": \"agent\", \"name\": \"agent0\", \"handoffs\": [], \"tools\": [\"echo\", \"slow\"], \"output_type\": \"str\"}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.950078+00:00",
+    "ended": "2026-12-03T18:32:39.247975+00:00",
+    "span_id": "span_139ee817f71d4dedb72d08cb",
+    "parent_id": "span_2d19a4905f6b4ae8820ec39e"
+   },
+   {
+    "type": "TaskSpanData",
+    "export": "{\"type\": \"custom\", \"name\": \"task\", \"data\": {\"sdk_span_type\": \"task\", \"name\": \"Agent workflow\", \"usage\": {\"input_tokens\": 0, \"output_tokens\": 0, \"cached_input_tokens\": 0, \"cache_write_input_tokens\": 0, \"requests\": 2, \"total_tokens\": 0}}}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.949784+00:00",
+    "ended": "2026-12-03T18:32:39.248036+00:00",
+    "span_id": "span_2d19a4905f6b4ae8820ec39e",
+    "parent_id": null
+   },
+   {
+    "type": "FunctionSpanData",
+    "export": "{\"type\": \"function\", \"name\": \"slow\", \"input\": \"{\\\"tag\\\":\\\"t2\\\",\\\"seconds\\\":2.0}\", \"output\": null, \"mcp_data\": null}",
+    "error": null,
+    "started": "2026-12-03T18:32:38.953259+00:00",
+    "ended": "2026-12-03T18:32:39.248165+00:00",
+    "span_id": "span_cd2e0d203b1c49468ba8a79f",
+    "parent_id": "span_52d599ae5eb54754acec6f7f"
+   }
+  ]
+ }
+}

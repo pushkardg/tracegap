@@ -1,0 +1,204 @@
+{
+ "full": {
+  "stable": {
+   "n": 3090,
+   "complete_pct": 74.6,
+   "ci": [
+    69.9,
+    78.9
+   ]
+  },
+  "stress": {
+   "n": 3570,
+   "complete_pct": 56.8,
+   "ci": [
+    53.2,
+    60.2
+   ]
+  },
+  "recall_only_pass_pct": 73.5,
+  "recall_only_ci": [
+   70.5,
+   76.2
+  ],
+  "stable_by_surface": {
+   "crewai/events": 100.0,
+   "google-adk/otel": 92.2,
+   "llamaindex/events": 91.3,
+   "pydantic-ai/history": 89.8,
+   "pydantic-ai/otel": 80.6,
+   "autogen/otel": 77.7,
+   "google-adk/events": 77.7,
+   "langgraph/callbacks": 77.7,
+   "openai-agents/tracing": 76.7,
+   "autogen/messages": 74.3,
+   "llamaindex/openinference": 69.9,
+   "semantic-kernel/filters": 67.0,
+   "semantic-kernel/otel": 60.2,
+   "smolagents/openinference": 44.7,
+   "smolagents/memory": 38.8
+  }
+ },
+ "no_C3": {
+  "stable": {
+   "n": 3090,
+   "complete_pct": 88.7,
+   "ci": [
+    85.7,
+    91.5
+   ]
+  },
+  "stress": {
+   "n": 3570,
+   "complete_pct": 79.0,
+   "ci": [
+    76.7,
+    81.1
+   ]
+  },
+  "recall_only_pass_pct": 43.7,
+  "recall_only_ci": [
+   41.4,
+   46.0
+  ],
+  "stable_by_surface": {
+   "crewai/events": 100.0,
+   "langgraph/callbacks": 100.0,
+   "llamaindex/events": 100.0,
+   "pydantic-ai/otel": 100.0,
+   "semantic-kernel/filters": 100.0,
+   "google-adk/otel": 92.2,
+   "openai-agents/tracing": 92.2,
+   "pydantic-ai/history": 92.2,
+   "autogen/otel": 88.3,
+   "llamaindex/openinference": 88.3,
+   "semantic-kernel/otel": 88.3,
+   "smolagents/openinference": 88.3,
+   "google-adk/events": 77.7,
+   "autogen/messages": 75.2,
+   "smolagents/memory": 47.6
+  },
+  "kendall_tau_vs_full": 0.46
+ },
+ "no_C2": {
+  "stable": {
+   "n": 3090,
+   "complete_pct": 77.5,
+   "ci": [
+    73.3,
+    81.4
+   ]
+  },
+  "stress": {
+   "n": 3570,
+   "complete_pct": 67.2,
+   "ci": [
+    63.7,
+    70.5
+   ]
+  },
+  "recall_only_pass_pct": 66.9,
+  "recall_only_ci": [
+   62.6,
+   70.8
+  ],
+  "stable_by_surface": {
+   "crewai/events": 100.0,
+   "google-adk/events": 100.0,
+   "google-adk/otel": 100.0,
+   "llamaindex/events": 91.3,
+   "pydantic-ai/history": 89.8,
+   "openai-agents/tracing": 84.5,
+   "pydantic-ai/otel": 80.6,
+   "autogen/otel": 77.7,
+   "langgraph/callbacks": 77.7,
+   "autogen/messages": 74.3,
+   "llamaindex/openinference": 69.9,
+   "semantic-kernel/filters": 67.0,
+   "semantic-kernel/otel": 67.0,
+   "smolagents/openinference": 44.7,
+   "smolagents/memory": 38.8
+  },
+  "kendall_tau_vs_full": 0.85
+ },
+ "no_C2_C3": {
+  "stable": {
+   "n": 3090,
+   "complete_pct": 92.0,
+   "ci": [
+    90.1,
+    93.8
+   ]
+  },
+  "stress": {
+   "n": 3570,
+   "complete_pct": 89.6,
+   "ci": [
+    88.2,
+    90.9
+   ]
+  },
+  "recall_only_pass_pct": 0.0,
+  "recall_only_ci": [
+   0.0,
+   0.0
+  ],
+  "stable_by_surface": {
+   "crewai/events": 100.0,
+   "google-adk/events": 100.0,
+   "google-adk/otel": 100.0,
+   "langgraph/callbacks": 100.0,
+   "llamaindex/events": 100.0,
+   "openai-agents/tracing": 100.0,
+   "pydantic-ai/otel": 100.0,
+   "semantic-kernel/filters": 100.0,
+   "semantic-kernel/otel": 100.0,
+   "pydantic-ai/history": 92.2,
+   "autogen/otel": 88.3,
+   "llamaindex/openinference": 88.3,
+   "smolagents/openinference": 88.3,
+   "autogen/messages": 75.2,
+   "smolagents/memory": 47.6
+  },
+  "kendall_tau_vs_full": 0.41
+ },
+ "capable_only": {
+  "stable": {
+   "n": 2678,
+   "complete_pct": 77.1,
+   "ci": [
+    72.9,
+    81.0
+   ]
+  },
+  "stress": {
+   "n": 3094,
+   "complete_pct": 60.3,
+   "ci": [
+    56.8,
+    63.6
+   ]
+  },
+  "recall_only_pass_pct": 87.2,
+  "recall_only_ci": [
+   84.6,
+   89.7
+  ],
+  "stable_by_surface": {
+   "crewai/events": 100.0,
+   "google-adk/otel": 92.2,
+   "llamaindex/events": 91.3,
+   "pydantic-ai/history": 89.8,
+   "pydantic-ai/otel": 80.6,
+   "google-adk/events": 77.7,
+   "langgraph/callbacks": 77.7,
+   "openai-agents/tracing": 76.7,
+   "autogen/messages": 74.3,
+   "llamaindex/openinference": 69.9,
+   "semantic-kernel/filters": 67.0,
+   "semantic-kernel/otel": 60.2,
+   "smolagents/openinference": 44.7
+  },
+  "kendall_tau_vs_full": 1.0
+ }
+}

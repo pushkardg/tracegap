@@ -1,6 +1,8 @@
 # Upstream issue texts
 
-File the issue first, then the PR from `../upstream-fixes/` with "Closes #<issue>". Search each tracker before filing (try "cancel span", "CancelledError", "memory tool_calls"), and comment on an existing issue instead of duplicating it. Replace `<link>` with the TraceGap repository URL.
+Filing an issue needs no CLA; only a pull request does (Google for ADK, Microsoft for AutoGen and Semantic Kernel). The plan is to file issues only and offer the patch in the issue text, so maintainers can confirm or reject the behavior. Before filing, check that the latest release still shows the behavior: the patches were prepared against `main` on 3–4 October 2026. Record each maintainer response (confirmed, declined, already fixed) for the paper.
+
+If you do open PRs later, file the issue first, then the PR from `../upstream-fixes/` with "Closes #<issue>". Search each tracker before filing (try "cancel span", "CancelledError", "memory tool_calls"), and comment on an existing issue instead of duplicating it. Replace `<link>` with the TraceGap repository URL.
 
 Every issue below has a minimal reproduction in `../findings/` or as a regression test in the matching patch.
 
@@ -12,7 +14,7 @@ Every issue below has a minimal reproduction in `../findings/` or as a regressio
 
 ```markdown
 **Describe the bug**
-If a run is cancelled while a function tool is executing, the tool's `FunctionSpanData` span ends with `error=None` and `output=None`. Trace processors and exporters receive a span that looks like a successful call, although the tool never finished.
+If a run is cancelled while a function tool is executing, the tool's `FunctionSpanData` span ends with `error=None` and `output=None`. Trace processors and exporters receive a span that, apart from the missing output, matches a successful call: neither it nor its parent agent and task spans carry an error, although the tool never finished.
 
 **Debug information**
 - Agents SDK version: 0.23.1 (also on `main` at 81f0ccf)
@@ -71,7 +73,7 @@ Found with TraceGap, a benchmark for tool-call trace completeness (scenario S17)
 
 ```markdown
 **Describe the bug**
-With OTel diagnostics enabled, cancelling a kernel function invocation (for example when the agent run is cancelled while a tool is running) ends its `execute_tool` span with an unset status. Back ends display it as a successful call.
+With OTel diagnostics enabled, cancelling a kernel function invocation (for example when the agent run is cancelled while a tool is running) ends its `execute_tool` span with an unset status, no exception event and no error on the parent `invoke_agent` span. By status it is indistinguishable from a successful call; the only difference is the missing `gen_ai.tool.call.result` attribute.
 
 **To Reproduce**
 Invoke a `KernelFunctionFromMethod` whose method awaits a long sleep, cancel the task, then inspect the exported span: `status_code == UNSET`.
@@ -102,7 +104,7 @@ Found with TraceGap, a benchmark for tool-call trace completeness (scenario S17)
 When a tool call is cancelled, its `execute_tool` span ends with an unset status, so trace UIs show it as successful. This covers both a cancelled run and parallel siblings that ADK cancels after one tool raises.
 
 **To Reproduce**
-Run an `LlmAgent` with two parallel tool calls where one raises: the sibling is cancelled and its span reads as OK. The same happens when the run is cancelled during a tool.
+Run an `LlmAgent` with two parallel tool calls where one raises: the sibling is cancelled and its span ends with an unset status, like a successful call (its `tool_response` is `{"result": "<not specified>"}`, and no parent span records an error). The same happens when the run is cancelled during a tool.
 
 **Expected behavior**
 The span is marked ERROR with `error.type = CancelledError`.
@@ -163,7 +165,7 @@ Post to the OpenTelemetry GenAI semantic conventions SIG (Slack `#otel-genai-ins
 ```markdown
 **Cancelled tool calls show as successful across GenAI instrumentations**
 
-`use_span` deliberately records only `Exception`, so a span closed by `asyncio.CancelledError` keeps status UNSET. In GenAI instrumentation this means a tool call interrupted by cancellation (a timeout, a user abort, or a sibling cancelled after a parallel failure) is displayed as successful.
+`use_span` deliberately records only `Exception`, so a span closed by `asyncio.CancelledError` keeps status UNSET. In GenAI instrumentation this means a tool call interrupted by cancellation (a timeout, a user abort, or a sibling cancelled after a parallel failure) ends with the same status as a successful call, since instrumentation leaves successful spans unset.
 
 TraceGap (<link>) measured this in several agent frameworks; Semantic Kernel, Google ADK and AutoGen (after its orphaned-tool fix) were affected, and Pydantic AI handles it explicitly. Fixes are being proposed to each framework.
 

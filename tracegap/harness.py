@@ -335,6 +335,9 @@ async def run_case(adapter: Adapter, scenario: Scenario, mode: str) -> CaseResul
     outcome = "completed"
     err = None
     try:
+        if os.environ.get("TRACEGAP_OTEL_PROCESSOR") == "batch":
+            from . import otel_util
+            otel_util.flush()  # drain the previous case's queued spans before this case clears the exporter
         await adapter.setup_case(scn, mode)
         tasks = [asyncio.create_task(adapter.run(i, rs, scn, mode)) for i, rs in enumerate(scn.runs)]
         if scn.cancel_after:
@@ -353,7 +356,13 @@ async def run_case(adapter: Adapter, scenario: Scenario, mode: str) -> CaseResul
             else:
                 outs.append("completed")
         outcome = ",".join(sorted(set(outs)))
-        await asyncio.sleep(0.05)  # let background span exporters settle
+        # Scoring boundary (sensitivity knobs; defaults reproduce the published results):
+        #   TRACEGAP_SETTLE_MS  wait after the runs end before reading the surface (default 50)
+        #   TRACEGAP_FLUSH=1    force-flush queued spans before reading (what a consumer eventually sees)
+        await asyncio.sleep(float(os.environ.get("TRACEGAP_SETTLE_MS", "50")) / 1000)
+        if os.environ.get("TRACEGAP_FLUSH") == "1":
+            from . import otel_util
+            otel_util.flush()
         events = await adapter.collect()
         if not gt.emissions:
             # The scripted model never produced a call: the case did not

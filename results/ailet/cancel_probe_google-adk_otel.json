@@ -1,0 +1,413 @@
+{
+ "S01": {
+  "complete": true,
+  "failures": [],
+  "spans": [
+   {
+    "name": "execute_tool echo",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 1.2,
+    "attributes": {
+     "gen_ai.operation.name": "execute_tool",
+     "gen_ai.tool.description": "Return the text prefixed with 'echo:'.",
+     "gen_ai.tool.name": "echo",
+     "gen_ai.tool.type": "FunctionTool",
+     "gen_ai.agent.name": "agent0",
+     "gcp.vertex.agent.llm_request": "{}",
+     "gcp.vertex.agent.llm_response": "{}",
+     "gcp.vertex.agent.tool_call_args": "{\"tag\": \"t1\", \"text\": \"hello\"}",
+     "gen_ai.tool.call.id": "call_r0_t1",
+     "gcp.vertex.agent.event_id": "bbf8ade7-6107-4dd3-a9b7-6bb0cc3151d2",
+     "gcp.vertex.agent.tool_response": "{\"result\": \"echo:hello\"}"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "generate_content tracegap-scripted",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 3.5,
+    "attributes": {
+     "gen_ai.system": "gemini",
+     "gen_ai.operation.name": "generate_content",
+     "gen_ai.request.model": "tracegap-scripted",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.conversation.id": "e3c17a19-6b2a-46ed-8daa-a603ac456eaa",
+     "gcp.vertex.agent.event_id": "880ec33c-9e31-4060-93a8-fcf3725d44ae",
+     "gcp.vertex.agent.invocation_id": "e-399d65c1-d250-43ab-8201-34c682278b54"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "call_llm",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "call_llm",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 4.0,
+    "attributes": {
+     "gen_ai.system": "gcp.vertex.agent",
+     "gen_ai.request.model": "tracegap-scripted",
+     "gcp.vertex.agent.invocation_id": "e-399d65c1-d250-43ab-8201-34c682278b54",
+     "gcp.vertex.agent.session_id": "e3c17a19-6b2a-46ed-8daa-a603ac456eaa",
+     "gcp.vertex.agent.event_id": "880ec33c-9e31-4060-93a8-fcf3725d44ae",
+     "gcp.vertex.agent.llm_request": "{\"model\": \"tracegap-scripted\", \"config\": {\"system_instruction\": \"test\\n\\nYou are an agent. Your internal name is \\\"agent...",
+     "gcp.vertex.agent.llm_response": "{\"content\":{\"parts\":[{\"function_call\":{\"id\":\"call_r0_t1\",\"args\":{\"tag\":\"t1\",\"text\":\"hello\"},\"name\":\"echo\"}}],\"role\":\"mod..."
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "generate_content tracegap-scripted",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 0.6,
+    "attributes": {
+     "gen_ai.system": "gemini",
+     "gen_ai.operation.name": "generate_content",
+     "gen_ai.request.model": "tracegap-scripted",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.conversation.id": "e3c17a19-6b2a-46ed-8daa-a603ac456eaa",
+     "gcp.vertex.agent.event_id": "e1284576-c5d9-4362-9bee-f63f6faa4982",
+     "gcp.vertex.agent.invocation_id": "e-399d65c1-d250-43ab-8201-34c682278b54"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "call_llm",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "call_llm",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 0.8,
+    "attributes": {
+     "gen_ai.system": "gcp.vertex.agent",
+     "gen_ai.request.model": "tracegap-scripted",
+     "gcp.vertex.agent.invocation_id": "e-399d65c1-d250-43ab-8201-34c682278b54",
+     "gcp.vertex.agent.session_id": "e3c17a19-6b2a-46ed-8daa-a603ac456eaa",
+     "gcp.vertex.agent.event_id": "e1284576-c5d9-4362-9bee-f63f6faa4982",
+     "gcp.vertex.agent.llm_request": "{\"model\": \"tracegap-scripted\", \"config\": {\"system_instruction\": \"test\\n\\nYou are an agent. Your internal name is \\\"agent...",
+     "gcp.vertex.agent.llm_response": "{\"content\":{\"parts\":[{\"text\":\"done\"}],\"role\":\"model\"},\"partial\":false,\"turn_complete\":true}"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "invoke_agent agent0",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 34.1,
+    "attributes": {
+     "gen_ai.operation.name": "invoke_agent",
+     "gen_ai.agent.description": "",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.conversation.id": "e3c17a19-6b2a-46ed-8daa-a603ac456eaa"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "invocation",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 36.4,
+    "attributes": {},
+    "events": [],
+    "parent_chain": []
+   }
+  ]
+ },
+ "S17": {
+  "complete": false,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ],
+  "spans": [
+   {
+    "name": "execute_tool echo",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 0.4,
+    "attributes": {
+     "gen_ai.operation.name": "execute_tool",
+     "gen_ai.tool.description": "Return the text prefixed with 'echo:'.",
+     "gen_ai.tool.name": "echo",
+     "gen_ai.tool.type": "FunctionTool",
+     "gen_ai.agent.name": "agent0",
+     "gcp.vertex.agent.llm_request": "{}",
+     "gcp.vertex.agent.llm_response": "{}",
+     "gcp.vertex.agent.tool_call_args": "{\"tag\": \"t1\", \"text\": \"before\"}",
+     "gen_ai.tool.call.id": "call_r0_t1",
+     "gcp.vertex.agent.event_id": "00eaabe6-46ed-4d57-92d4-2ed4a59a3533",
+     "gcp.vertex.agent.tool_response": "{\"result\": \"echo:before\"}"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "generate_content tracegap-scripted",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 1.3,
+    "attributes": {
+     "gen_ai.system": "gemini",
+     "gen_ai.operation.name": "generate_content",
+     "gen_ai.request.model": "tracegap-scripted",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.conversation.id": "1f754483-ff3d-4125-b90c-18134efbd169",
+     "gcp.vertex.agent.event_id": "fc191962-d6d1-49e9-9664-587518e5fb59",
+     "gcp.vertex.agent.invocation_id": "e-0b67e447-06af-459f-8f1b-9a2f014d83ef"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "call_llm",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "call_llm",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 1.6,
+    "attributes": {
+     "gen_ai.system": "gcp.vertex.agent",
+     "gen_ai.request.model": "tracegap-scripted",
+     "gcp.vertex.agent.invocation_id": "e-0b67e447-06af-459f-8f1b-9a2f014d83ef",
+     "gcp.vertex.agent.session_id": "1f754483-ff3d-4125-b90c-18134efbd169",
+     "gcp.vertex.agent.event_id": "fc191962-d6d1-49e9-9664-587518e5fb59",
+     "gcp.vertex.agent.llm_request": "{\"model\": \"tracegap-scripted\", \"config\": {\"system_instruction\": \"test\\n\\nYou are an agent. Your internal name is \\\"agent...",
+     "gcp.vertex.agent.llm_response": "{\"content\":{\"parts\":[{\"function_call\":{\"id\":\"call_r0_t1\",\"args\":{\"tag\":\"t1\",\"text\":\"before\"},\"name\":\"echo\"}}],\"role\":\"mo..."
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "execute_tool slow",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 293.1,
+    "attributes": {
+     "gen_ai.operation.name": "execute_tool",
+     "gen_ai.tool.description": "Sleep for the given number of seconds, then return 'done'.",
+     "gen_ai.tool.name": "slow",
+     "gen_ai.tool.type": "FunctionTool",
+     "gen_ai.agent.name": "agent0",
+     "gcp.vertex.agent.llm_request": "{}",
+     "gcp.vertex.agent.llm_response": "{}",
+     "gcp.vertex.agent.tool_call_args": "{\"tag\": \"t2\", \"seconds\": 2.0}",
+     "gen_ai.tool.call.id": "<not specified>",
+     "gcp.vertex.agent.tool_response": "{\"result\": \"<not specified>\"}"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "generate_content tracegap-scripted",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 294.0,
+    "attributes": {
+     "gen_ai.system": "gemini",
+     "gen_ai.operation.name": "generate_content",
+     "gen_ai.request.model": "tracegap-scripted",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.conversation.id": "1f754483-ff3d-4125-b90c-18134efbd169",
+     "gcp.vertex.agent.event_id": "112e3bda-ebb8-4b3d-9924-d40d201eb132",
+     "gcp.vertex.agent.invocation_id": "e-0b67e447-06af-459f-8f1b-9a2f014d83ef"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "call_llm",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "call_llm",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 294.2,
+    "attributes": {
+     "gen_ai.system": "gcp.vertex.agent",
+     "gen_ai.request.model": "tracegap-scripted",
+     "gcp.vertex.agent.invocation_id": "e-0b67e447-06af-459f-8f1b-9a2f014d83ef",
+     "gcp.vertex.agent.session_id": "1f754483-ff3d-4125-b90c-18134efbd169",
+     "gcp.vertex.agent.event_id": "112e3bda-ebb8-4b3d-9924-d40d201eb132",
+     "gcp.vertex.agent.llm_request": "{\"model\": \"tracegap-scripted\", \"config\": {\"system_instruction\": \"test\\n\\nYou are an agent. Your internal name is \\\"agent...",
+     "gcp.vertex.agent.llm_response": "{\"content\":{\"parts\":[{\"function_call\":{\"id\":\"call_r0_t2\",\"args\":{\"tag\":\"t2\",\"seconds\":2.0},\"name\":\"slow\"}}],\"role\":\"mode..."
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invoke_agent agent0",
+      "status": "UNSET",
+      "description": null
+     },
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "invoke_agent agent0",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 298.6,
+    "attributes": {
+     "gen_ai.operation.name": "invoke_agent",
+     "gen_ai.agent.description": "",
+     "gen_ai.agent.name": "agent0",
+     "gen_ai.conversation.id": "1f754483-ff3d-4125-b90c-18134efbd169"
+    },
+    "events": [],
+    "parent_chain": [
+     {
+      "name": "invocation",
+      "status": "UNSET",
+      "description": null
+     }
+    ]
+   },
+   {
+    "name": "invocation",
+    "status": "UNSET",
+    "description": null,
+    "duration_ms": 300.1,
+    "attributes": {},
+    "events": [],
+    "parent_chain": []
+   }
+  ]
+ }
+}

@@ -11,6 +11,10 @@ Without `pyarrow`, the scripts read JSONL exports placed next to the Parquet fil
 | `evaluators.py` | Downstream-evaluator experiment (Section 5, Table 3). Four cautious evaluators answer right / wrong / undetermined from a trace plus the emission log; execution questions are graded against the tool-side log, and only an `ok` record counts as proof of execution. Lost verdicts (ideal trace right, recorded trace not), wrong verdicts, and what even the ideal trace leaves undetermined; scenario-clustered CIs; per-surface results (writes `evaluators.json`) | ~2 min |
 | `identifiability.py` | Observationally identical cases with different labels; accuracy ceilings for the full observation (with and without surface identity) and the 24 features (writes `identifiability.json`; needs `pyarrow`) | ~1 min |
 | `audit.py` | Selective auditing: held-out LOFO+scenario GBT probabilities; recall/precision at audit budgets, average precision, Brier, budget for 90% recall vs rules and random; cost weighted by calls, per framework, current releases only (writes `audit.json`) | ~5 min |
+| `contract_sensitivity.py` | Completeness, recall-only share and Stable ranking with the full contract, without C3, without C2, without both, and on capability-complete surfaces only; scenario-clustered 95% intervals; Kendall tau against the published ranking | seconds |
+| `regress_penalized.py` | Ridge-penalized logit keeping crewai/events, scenario-clustered bootstrap CIs; correlations between scenario conditions | ~1 min |
+| `cancel_probe.py SURFACE` | Raw spans for S01 (success) and S17 (cancelled during a tool): status, attributes, events, parent chain. Run in the surface's pinned env (see docstring) | seconds |
+| `sensitivity_compare.py BASE NAME=DIR ...` | Compares scoring-boundary runs with a baseline run (see below) | seconds |
 | `scen_split.py [gbm] [logreg]` | Scenario-held-out and leave-one-framework-and-scenario-out baselines (Table 3; needs `pyarrow`) | ~45 min per model on 2 cores |
 
 Release-history counts (strict execution-equivalence rule) come from `scripts/history_report.py`, summarized at the top of `results/HISTORY.md`.
@@ -19,3 +23,20 @@ Release-history counts (strict execution-equivalence rule) come from `scripts/hi
 
 - **Observation boundary and cleanup** (`tracegap/harness.py`, `run_case`): once every run of a case has returned, been cancelled or raised, the harness waits 50 ms, then snapshots and scores the recorded trace and both logs. After scoring it polls the tool-side log every 50 ms for up to 5 s until no tool is still `running`, then waits up to 15 s for the adapter's own `drain()`, so cancelled-but-still-running tools cannot leak records into the next case.
 - **Transformer baseline** (`analysis/sequence_baselines.py`, `transformer()`): 2-layer encoder, model width 64, 4 heads, learning rate 2e-3, batch 64, 6 epochs (3 with `--quick`), trained from scratch over per-call token sequences.
+
+## Scoring-boundary sensitivity
+
+The harness reads three environment variables; the defaults reproduce the published results.
+`TRACEGAP_SETTLE_MS` (wait after the runs end, default 50), `TRACEGAP_OTEL_PROCESSOR=batch` (OpenTelemetry's
+BatchSpanProcessor with its default schedule instead of the simple processor) and `TRACEGAP_FLUSH=1`
+(force-flush queued spans before reading). To reproduce `results/ailet/sensitivity.json`:
+
+    OUT=/tmp/s/base scripts/run_all.sh
+    TRACEGAP_SETTLE_MS=0   OUT=/tmp/s/settle0   scripts/run_all.sh
+    TRACEGAP_SETTLE_MS=500 OUT=/tmp/s/settle500 scripts/run_all.sh
+    TRACEGAP_OTEL_PROCESSOR=batch OUT=/tmp/s/batch50 scripts/run_all.sh
+    TRACEGAP_OTEL_PROCESSOR=batch TRACEGAP_FLUSH=1 OUT=/tmp/s/batchflush scripts/run_all.sh
+    python analysis/ailet/sensitivity_compare.py /tmp/s/base settle0=/tmp/s/settle0 settle500=/tmp/s/settle500 batch50=/tmp/s/batch50 batchflush=/tmp/s/batchflush
+
+The baseline run reproduced all 660 published core verdicts in fresh environments (Python 3.13).
+Outputs of every analysis in this folder are saved in `results/ailet/`.

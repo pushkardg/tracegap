@@ -23,7 +23,7 @@ An earlier short version of the paper (v0.2) is in the git history; it is supers
 |---|---|
 | `ailet/tracegap_ailet.tex` | Research letter in ACM `acmart` (`acmsmall`). Set `\anonymoustrue` (default) for the anonymous submission or `\anonymousfalse` for the named copy |
 | `ailet/gen/numbers.tex` | Copy of `tmlr/gen/numbers.tex` |
-| `ailet/gen/extra.tex`, `tab_main.tex`, `tab_ml.tex` | Numbers and tables added for the letter, from `analysis/ailet/` and `results/HISTORY.md` |
+| `ailet/gen/extra.tex`, `tab_main.tex`, `tab_eval.tex` | Numbers and tables for the letter, written by `analysis/ailet/make_letter_tables.py` from `results/ailet/*.json` and `results/HISTORY.md` (do not edit by hand; `--check` verifies them) |
 
-Build it on Overleaf or any TeX installation that has `acmart`.
+Build it on Overleaf or any TeX installation that has `acmart`. Sentences that report model-dependent results (LLM judge, replayed model responses) appear only once their result files exist; `make_letter_tables.py` switches them on.
 

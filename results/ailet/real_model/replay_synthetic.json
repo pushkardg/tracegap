@@ -1,0 +1,46 @@
+{
+ "model": [
+  "synthetic"
+ ],
+ "cases": 570,
+ "pattern_match": {
+  "scenarios": [
+   "S01",
+   "S02",
+   "S03",
+   "S04",
+   "S05",
+   "S06",
+   "S07",
+   "S08",
+   "S09",
+   "S10",
+   "S12",
+   "S13",
+   "S14",
+   "S15",
+   "S16",
+   "S17",
+   "S18",
+   "S19",
+   "S20"
+  ],
+  "cases": 570,
+  "same_completeness_verdict": 570,
+  "same_fidelity_verdict": 570,
+  "replay_complete_pct": 89.3,
+  "scripted_complete_pct": 89.3,
+  "differing": []
+ },
+ "pattern_differs": {
+  "scenarios": [],
+  "cases": 0,
+  "same_completeness_verdict": 0,
+  "same_fidelity_verdict": 0,
+  "replay_complete_pct": 0.0,
+  "scripted_complete_pct": 0.0,
+  "differing": []
+ },
+ "retagged_calls": 0,
+ "harness_errors": 0
+}

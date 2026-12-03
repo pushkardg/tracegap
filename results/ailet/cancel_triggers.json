@@ -1,0 +1,561 @@
+{
+ "summary": {
+  "wait_for": {
+   "cases": 600,
+   "same_verdict": 588,
+   "same_failures": 581,
+   "stable_cases": 330,
+   "stable_same_verdict": 328,
+   "tool_cancelled_in": 112,
+   "verdict_differs": [
+    [
+     "langgraph/callbacks",
+     "S17",
+     "invoke"
+    ],
+    [
+     "llamaindex/events",
+     "S17",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0005",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0005",
+     "stream"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0007",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0026",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0028",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0028",
+     "stream"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0049",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0049",
+     "stream"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0055",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0055",
+     "stream"
+    ]
+   ]
+  },
+  "timeout": {
+   "cases": 600,
+   "same_verdict": 590,
+   "same_failures": 585,
+   "stable_cases": 330,
+   "stable_same_verdict": 327,
+   "tool_cancelled_in": 111,
+   "verdict_differs": [
+    [
+     "langgraph/callbacks",
+     "S17",
+     "invoke"
+    ],
+    [
+     "llamaindex/events",
+     "S17",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0005",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0007",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0007",
+     "stream"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0023",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0023",
+     "stream"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0028",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0055",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/otel",
+     "S17",
+     "invoke"
+    ]
+   ]
+  },
+  "taskgroup": {
+   "cases": 600,
+   "same_verdict": 590,
+   "same_failures": 584,
+   "stable_cases": 330,
+   "stable_same_verdict": 328,
+   "tool_cancelled_in": 112,
+   "verdict_differs": [
+    [
+     "langgraph/callbacks",
+     "G1-0026",
+     "invoke"
+    ],
+    [
+     "langgraph/callbacks",
+     "G1-0026",
+     "stream"
+    ],
+    [
+     "langgraph/callbacks",
+     "S17",
+     "invoke"
+    ],
+    [
+     "llamaindex/events",
+     "S17",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0005",
+     "stream"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0023",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0023",
+     "stream"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0028",
+     "stream"
+    ],
+    [
+     "pydantic-ai/history",
+     "G1-0049",
+     "invoke"
+    ],
+    [
+     "pydantic-ai/otel",
+     "G1-0026",
+     "invoke"
+    ]
+   ]
+  }
+ },
+ "by_surface": {
+  "autogen/messages": {
+   "harness": {
+    "complete": 20,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 20,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 20,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 20,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "autogen/otel": {
+   "harness": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "crewai/events": {
+   "harness": {
+    "complete": 40,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 40,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 40,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 40,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "google-adk/events": {
+   "harness": {
+    "complete": 18,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 18,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 18,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 18,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "google-adk/otel": {
+   "harness": {
+    "complete": 32,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 7
+   },
+   "wait_for": {
+    "complete": 32,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 8
+   },
+   "timeout": {
+    "complete": 32,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 8
+   },
+   "taskgroup": {
+    "complete": 32,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 8
+   }
+  },
+  "langgraph/callbacks": {
+   "harness": {
+    "complete": 33,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 34,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 34,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 32,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "llamaindex/events": {
+   "harness": {
+    "complete": 39,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 40,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 40,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 40,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "llamaindex/openinference": {
+   "harness": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "openai-agents/tracing": {
+   "harness": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 15
+   },
+   "wait_for": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 16
+   },
+   "timeout": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 16
+   },
+   "taskgroup": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 16
+   }
+  },
+  "pydantic-ai/history": {
+   "harness": {
+    "complete": 30,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 30,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 29,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 33,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "pydantic-ai/otel": {
+   "harness": {
+    "complete": 32,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 32,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 31,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 33,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "semantic-kernel/filters": {
+   "harness": {
+    "complete": 28,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 28,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 28,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 28,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "semantic-kernel/otel": {
+   "harness": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 22
+   },
+   "wait_for": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 22
+   },
+   "timeout": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 22
+   },
+   "taskgroup": {
+    "complete": 14,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 22
+   }
+  },
+  "smolagents/memory": {
+   "harness": {
+    "complete": 6,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 6,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 6,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 6,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  },
+  "smolagents/openinference": {
+   "harness": {
+    "complete": 8,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "wait_for": {
+    "complete": 8,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "timeout": {
+    "complete": 8,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   },
+   "taskgroup": {
+    "complete": 8,
+    "cases": 40,
+    "cancelled_call_recorded_ok": 0
+   }
+  }
+ },
+ "scenarios": [
+  "G1-0003",
+  "G1-0005",
+  "G1-0007",
+  "G1-0008",
+  "G1-0010",
+  "G1-0012",
+  "G1-0015",
+  "G1-0020",
+  "G1-0023",
+  "G1-0026",
+  "G1-0028",
+  "G1-0044",
+  "G1-0045",
+  "G1-0046",
+  "G1-0048",
+  "G1-0049",
+  "G1-0055",
+  "G1-0057",
+  "S17",
+  "S18"
+ ],
+ "stable_scenarios": [
+  "G1-0008",
+  "G1-0010",
+  "G1-0012",
+  "G1-0015",
+  "G1-0020",
+  "G1-0044",
+  "G1-0045",
+  "G1-0046",
+  "G1-0048",
+  "S17",
+  "S18"
+ ]
+}

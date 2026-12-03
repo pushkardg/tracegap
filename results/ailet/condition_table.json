@@ -1,0 +1,344 @@
+{
+ "autogen/messages": {
+  "accepted": {
+   "complete": 58,
+   "cases": 64,
+   "pct": 90.6
+  },
+  "rejected": {
+   "complete": 40,
+   "cases": 50,
+   "pct": 80.0
+  },
+  "cancelled": {
+   "complete": 28,
+   "cases": 56,
+   "pct": 50.0
+  },
+  "err_limit": {
+   "complete": 27,
+   "cases": 36,
+   "pct": 75.0
+  }
+ },
+ "autogen/otel": {
+  "accepted": {
+   "complete": 64,
+   "cases": 64,
+   "pct": 100.0
+  },
+  "rejected": {
+   "complete": 38,
+   "cases": 50,
+   "pct": 76.0
+  },
+  "cancelled": {
+   "complete": 26,
+   "cases": 56,
+   "pct": 46.4
+  },
+  "err_limit": {
+   "complete": 32,
+   "cases": 36,
+   "pct": 88.9
+  }
+ },
+ "crewai/events": {
+  "accepted": {
+   "complete": 64,
+   "cases": 64,
+   "pct": 100.0
+  },
+  "rejected": {
+   "complete": 50,
+   "cases": 50,
+   "pct": 100.0
+  },
+  "cancelled": {
+   "complete": 56,
+   "cases": 56,
+   "pct": 100.0
+  },
+  "err_limit": {
+   "complete": 36,
+   "cases": 36,
+   "pct": 100.0
+  }
+ },
+ "google-adk/events": {
+  "accepted": {
+   "complete": 64,
+   "cases": 64,
+   "pct": 100.0
+  },
+  "rejected": {
+   "complete": 32,
+   "cases": 50,
+   "pct": 64.0
+  },
+  "cancelled": {
+   "complete": 36,
+   "cases": 56,
+   "pct": 64.3
+  },
+  "err_limit": {
+   "complete": 28,
+   "cases": 36,
+   "pct": 77.8
+  }
+ },
+ "google-adk/otel": {
+  "accepted": {
+   "complete": 64,
+   "cases": 64,
+   "pct": 100.0
+  },
+  "rejected": {
+   "complete": 50,
+   "cases": 50,
+   "pct": 100.0
+  },
+  "cancelled": {
+   "complete": 40,
+   "cases": 56,
+   "pct": 71.4
+  },
+  "err_limit": {
+   "complete": 36,
+   "cases": 36,
+   "pct": 100.0
+  }
+ },
+ "langgraph/callbacks": {
+  "accepted": {
+   "complete": 64,
+   "cases": 64,
+   "pct": 100.0
+  },
+  "rejected": {
+   "complete": 38,
+   "cases": 50,
+   "pct": 76.0
+  },
+  "cancelled": {
+   "complete": 42,
+   "cases": 56,
+   "pct": 75.0
+  },
+  "err_limit": {
+   "complete": 16,
+   "cases": 36,
+   "pct": 44.4
+  }
+ },
+ "llamaindex/events": {
+  "accepted": {
+   "complete": 64,
+   "cases": 64,
+   "pct": 100.0
+  },
+  "rejected": {
+   "complete": 50,
+   "cases": 50,
+   "pct": 100.0
+  },
+  "cancelled": {
+   "complete": 56,
+   "cases": 56,
+   "pct": 100.0
+  },
+  "err_limit": {
+   "complete": 18,
+   "cases": 36,
+   "pct": 50.0
+  }
+ },
+ "llamaindex/openinference": {
+  "accepted": {
+   "complete": 64,
+   "cases": 64,
+   "pct": 100.0
+  },
+  "rejected": {
+   "complete": 38,
+   "cases": 50,
+   "pct": 76.0
+  },
+  "cancelled": {
+   "complete": 26,
+   "cases": 56,
+   "pct": 46.4
+  },
+  "err_limit": {
+   "complete": 16,
+   "cases": 36,
+   "pct": 44.4
+  }
+ },
+ "openai-agents/tracing": {
+  "accepted": {
+   "complete": 62,
+   "cases": 64,
+   "pct": 96.9
+  },
+  "rejected": {
+   "complete": 38,
+   "cases": 50,
+   "pct": 76.0
+  },
+  "cancelled": {
+   "complete": 26,
+   "cases": 56,
+   "pct": 46.4
+  },
+  "err_limit": {
+   "complete": 32,
+   "cases": 36,
+   "pct": 88.9
+  }
+ },
+ "pydantic-ai/history": {
+  "accepted": {
+   "complete": 57,
+   "cases": 64,
+   "pct": 89.1
+  },
+  "rejected": {
+   "complete": 39,
+   "cases": 50,
+   "pct": 78.0
+  },
+  "cancelled": {
+   "complete": 55,
+   "cases": 56,
+   "pct": 98.2
+  },
+  "err_limit": {
+   "complete": 34,
+   "cases": 36,
+   "pct": 94.4
+  }
+ },
+ "pydantic-ai/otel": {
+  "accepted": {
+   "complete": 62,
+   "cases": 64,
+   "pct": 96.9
+  },
+  "rejected": {
+   "complete": 32,
+   "cases": 50,
+   "pct": 64.0
+  },
+  "cancelled": {
+   "complete": 42,
+   "cases": 56,
+   "pct": 75.0
+  },
+  "err_limit": {
+   "complete": 30,
+   "cases": 36,
+   "pct": 83.3
+  }
+ },
+ "semantic-kernel/filters": {
+  "accepted": {
+   "complete": 64,
+   "cases": 64,
+   "pct": 100.0
+  },
+  "rejected": {
+   "complete": 16,
+   "cases": 50,
+   "pct": 32.0
+  },
+  "cancelled": {
+   "complete": 32,
+   "cases": 56,
+   "pct": 57.1
+  },
+  "err_limit": {
+   "complete": 26,
+   "cases": 36,
+   "pct": 72.2
+  }
+ },
+ "semantic-kernel/otel": {
+  "accepted": {
+   "complete": 64,
+   "cases": 64,
+   "pct": 100.0
+  },
+  "rejected": {
+   "complete": 16,
+   "cases": 50,
+   "pct": 32.0
+  },
+  "cancelled": {
+   "complete": 18,
+   "cases": 56,
+   "pct": 32.1
+  },
+  "err_limit": {
+   "complete": 26,
+   "cases": 36,
+   "pct": 72.2
+  }
+ },
+ "smolagents/memory": {
+  "accepted": {
+   "complete": 52,
+   "cases": 64,
+   "pct": 81.2
+  },
+  "rejected": {
+   "complete": 0,
+   "cases": 50,
+   "pct": 0.0
+  },
+  "cancelled": {
+   "complete": 6,
+   "cases": 56,
+   "pct": 10.7
+  },
+  "err_limit": {
+   "complete": 22,
+   "cases": 36,
+   "pct": 61.1
+  }
+ },
+ "smolagents/openinference": {
+  "accepted": {
+   "complete": 62,
+   "cases": 64,
+   "pct": 96.9
+  },
+  "rejected": {
+   "complete": 0,
+   "cases": 50,
+   "pct": 0.0
+  },
+  "cancelled": {
+   "complete": 8,
+   "cases": 56,
+   "pct": 14.3
+  },
+  "err_limit": {
+   "complete": 22,
+   "cases": 36,
+   "pct": 61.1
+  }
+ },
+ "_cases_per_group": {
+  "accepted": 64,
+  "rejected": 50,
+  "cancelled": 56,
+  "err_limit": 36
+ },
+ "_pooled_pct": {
+  "accepted": 96.8,
+  "rejected": 63.6,
+  "cancelled": 59.2,
+  "err_limit": 74.3
+ }
+}

@@ -47,7 +47,8 @@
    "recall@20%": 0.9333333333333333,
    "budget_for_90pct_recall": 0.19352409638554216,
    "prevalence": 0.21460843373493976,
-   "average_precision": 0.999643793561553
+   "average_precision": 0.999643793561553,
+   "minimum_budget_for_90pct_recall": 0.1931475903614458
   },
   "crewai": {
    "n": 620,
@@ -55,7 +56,8 @@
    "recall@20%": 1.0,
    "budget_for_90pct_recall": 0.06129032258064516,
    "prevalence": 0.00967741935483871,
-   "average_precision": 0.2009189640768588
+   "average_precision": 0.2009189640768588,
+   "minimum_budget_for_90pct_recall": 0.00870967741935484
   },
   "google-adk": {
    "n": 1592,
@@ -63,7 +65,8 @@
    "recall@20%": 0.8074534161490683,
    "budget_for_90pct_recall": 0.5471105527638191,
    "prevalence": 0.2022613065326633,
-   "average_precision": 0.7794062612690994
+   "average_precision": 0.7794062612690994,
+   "minimum_budget_for_90pct_recall": 0.18203517587939697
   },
   "langgraph": {
    "n": 664,
@@ -71,7 +74,8 @@
    "recall@20%": 0.8209876543209876,
    "budget_for_90pct_recall": 0.21987951807228914,
    "prevalence": 0.24397590361445784,
-   "average_precision": 1.0000000000000002
+   "average_precision": 1.0000000000000002,
+   "minimum_budget_for_90pct_recall": 0.21957831325301205
   },
   "llamaindex": {
    "n": 1592,
@@ -79,7 +83,8 @@
    "recall@20%": 1.0,
    "budget_for_90pct_recall": 0.17525125628140703,
    "prevalence": 0.19472361809045227,
-   "average_precision": 1.0
+   "average_precision": 1.0,
+   "minimum_budget_for_90pct_recall": 0.17525125628140706
   },
   "openai-agents": {
    "n": 884,
@@ -87,7 +92,8 @@
    "recall@20%": 0.7849462365591398,
    "budget_for_90pct_recall": 0.2409502262443439,
    "prevalence": 0.21040723981900453,
-   "average_precision": 0.9416907859331822
+   "average_precision": 0.9416907859331822,
+   "minimum_budget_for_90pct_recall": 0.18936651583710407
   },
   "pydantic-ai": {
    "n": 1680,
@@ -95,7 +101,8 @@
    "recall@20%": 0.7570093457943925,
    "budget_for_90pct_recall": 0.8857142857142857,
    "prevalence": 0.19107142857142856,
-   "average_precision": 0.6815823898243355
+   "average_precision": 0.6815823898243355,
+   "minimum_budget_for_90pct_recall": 0.1719642857142857
   },
   "semantic-kernel": {
    "n": 1460,
@@ -103,7 +110,8 @@
    "recall@20%": 0.6134453781512605,
    "budget_for_90pct_recall": 0.29383561643835615,
    "prevalence": 0.32602739726027397,
-   "average_precision": 0.9897198717745944
+   "average_precision": 0.9897198717745944,
+   "minimum_budget_for_90pct_recall": 0.29342465753424657
   },
   "smolagents": {
    "n": 1240,
@@ -111,7 +119,8 @@
    "recall@20%": 0.33604336043360433,
    "budget_for_90pct_recall": 0.5362903225806451,
    "prevalence": 0.5951612903225807,
-   "average_precision": 1.0
+   "average_precision": 1.0,
+   "minimum_budget_for_90pct_recall": 0.5356451612903227
   }
  },
  "per_framework_budget_for_90pct_recall_mean_sd_range": [
@@ -133,6 +142,66 @@
   "prevalence": 0.34954954954954953,
   "recall@20%": 0.5682989690721649,
   "budget_for_90pct_recall": 0.3310810810810811,
-  "average_precision": 0.9787537547111667
+  "average_precision": 0.9787537547111667,
+  "per_framework": {
+   "autogen": {
+    "n": 888,
+    "incomplete": 250,
+    "budget_for_90pct_recall": 0.2533783783783784,
+    "minimum_budget_for_90pct_recall": 0.2533783783783784
+   },
+   "google-adk": {
+    "n": 888,
+    "incomplete": 268,
+    "budget_for_90pct_recall": 0.30743243243243246,
+    "minimum_budget_for_90pct_recall": 0.2716216216216217
+   },
+   "langgraph": {
+    "n": 444,
+    "incomplete": 142,
+    "budget_for_90pct_recall": 0.2882882882882883,
+    "minimum_budget_for_90pct_recall": 0.28783783783783784
+   },
+   "llamaindex": {
+    "n": 888,
+    "incomplete": 246,
+    "budget_for_90pct_recall": 0.25,
+    "minimum_budget_for_90pct_recall": 0.24932432432432433
+   },
+   "openai-agents": {
+    "n": 444,
+    "incomplete": 138,
+    "budget_for_90pct_recall": 0.31981981981981983,
+    "minimum_budget_for_90pct_recall": 0.2797297297297297
+   },
+   "pydantic-ai": {
+    "n": 888,
+    "incomplete": 238,
+    "budget_for_90pct_recall": 0.3119369369369369,
+    "minimum_budget_for_90pct_recall": 0.2412162162162162
+   },
+   "semantic-kernel": {
+    "n": 888,
+    "incomplete": 414,
+    "budget_for_90pct_recall": 0.42004504504504503,
+    "minimum_budget_for_90pct_recall": 0.41959459459459464
+   },
+   "smolagents": {
+    "n": 888,
+    "incomplete": 632,
+    "budget_for_90pct_recall": 0.6407657657657657,
+    "minimum_budget_for_90pct_recall": 0.6405405405405405
+   }
+  },
+  "per_framework_budget_range": [
+   0.25,
+   0.6407657657657657
+  ],
+  "per_framework_gap_to_minimum_range": [
+   0.0,
+   0.07072072072072072
+  ],
+  "gbt_calls_for_90pct": 0.3927491103202847,
+  "minimum_calls_for_90pct": 0.3145907473309609
  }
 }

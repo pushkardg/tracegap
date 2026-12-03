@@ -1,0 +1,14 @@
+{
+ "core_runs": 8,
+ "core": {
+  "cases": 660,
+  "unstable_stable_tier": 0,
+  "unstable_stress_tier": 0
+ },
+ "generated_runs": 3,
+ "generated": {
+  "cases": 6000,
+  "unstable_stable_tier": 0,
+  "unstable_stress_tier": 148
+ }
+}

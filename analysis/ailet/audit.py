@@ -139,5 +139,32 @@ out["current_only"] = {"rules_budget_for_90pct_recall": float(np.mean(rule_need)
                        "recall@20%": float(fc[int(round(0.2 * cur.sum())) - 1] / yc.sum()),
                        "budget_for_90pct_recall": float((np.searchsorted(fc, 0.9 * yc.sum()) + 1) / cur.sum()),
                        "average_precision": float(average_precision_score(yc, pc))}
+# current releases only: per framework (with the minimum possible budget, 0.9 x prevalence) and in calls
+percur = {}
+for f in fws:
+    m = cur & np.array([e["framework"] == f for e in allx])
+    yf, pf = y[m], p[m]
+    if yf.sum() == 0:
+        continue
+    found = np.cumsum(yf[np.argsort(-pf, kind="stable")])
+    percur[f] = {"n": int(m.sum()), "incomplete": int(yf.sum()),
+                 "budget_for_90pct_recall": float((np.searchsorted(found, 0.9 * yf.sum()) + 1) / m.sum()),
+                 "minimum_budget_for_90pct_recall": float(0.9 * yf.mean())}
+out["current_only"]["per_framework"] = percur
+v = [d["budget_for_90pct_recall"] for d in percur.values()]
+out["current_only"]["per_framework_budget_range"] = [float(min(v)), float(max(v))]
+out["current_only"]["per_framework_gap_to_minimum_range"] = [
+    float(min(d["budget_for_90pct_recall"] - d["minimum_budget_for_90pct_recall"] for d in percur.values())),
+    float(max(d["budget_for_90pct_recall"] - d["minimum_budget_for_90pct_recall"] for d in percur.values()))]
+cc = ncalls[cur]
+_found = np.cumsum(yc[oc]); _spent = np.cumsum(cc[oc])
+out["current_only"]["gbt_calls_for_90pct"] = float(_spent[np.searchsorted(_found, 0.9 * yc.sum())] / cc.sum())
+# minimum in calls: audit the cheapest incomplete traces first
+_omin = np.lexsort((cc, ~yc.astype(bool)))
+_fm = np.cumsum(yc[_omin]); _sm = np.cumsum(cc[_omin])
+out["current_only"]["minimum_calls_for_90pct"] = float(_sm[np.searchsorted(_fm, 0.9 * yc.sum())] / cc.sum())
+# pooled per-framework minimum, for the gap
+for f, d in out["per_framework"].items():
+    d["minimum_budget_for_90pct_recall"] = 0.9 * d["prevalence"]
 json.dump(out, open("audit.json", "w"), indent=1)
 print(json.dumps(out, indent=1))

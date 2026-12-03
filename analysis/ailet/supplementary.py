@@ -50,7 +50,8 @@ for r in S.itertuples():
     gt_ok = all(led.get(e["tag"]) == "ok" for e in em)
     rec = json.loads(r.recorded_json)
     naive = all(e.get("status") == "ok" for e in rec)
-    rows.append(dict(tier=r.tier, gt_ok=gt_ok, naive=naive, complete=bool(r.complete)))
+    never_ran = any(e["tag"] not in led for e in em)
+    rows.append(dict(tier=r.tier, gt_ok=gt_ok, naive=naive, complete=bool(r.complete), never_ran=never_ran))
 N = pd.DataFrame(rows)
 out["naive_success_judge"] = {}
 for t in ("stable", "stress"):
@@ -60,7 +61,10 @@ for t in ("stable", "stress"):
         cases_with_a_failed_or_unrun_call=int(len(fail)),
         false_success_pct_of_those=round(100 * float(fail.naive.mean()), 1),
         false_success_pct_of_all=round(100 * float((~T.gt_ok & T.naive).mean()), 1),
-        false_success_on_complete_traces=int(((~T.gt_ok) & T.naive & T.complete).sum()))
+        false_success_on_complete_traces=int(((~T.gt_ok) & T.naive & T.complete).sum()),
+        # same judge, only cases in which every requested call ran (no rejected or never-run calls)
+        all_ran_cases_with_a_failed_call=int((~T.gt_ok & ~T.never_ran).sum()),
+        false_success_pct_all_ran=round(100 * float(T[~T.gt_ok & ~T.never_ran].naive.mean()), 1))
 
 # 3 + 4 framework macro averages and ranking table
 cs = json.loads((ROOT / "results/ailet/contract_sensitivity.json").read_text())
@@ -109,6 +113,26 @@ for s in sorted({r["adapter"] for r in gen["results"]}):
     wo = [r["complete"] for r in R if not feats[r["scenario"]]["rejected"]]
     eff[s] = round(100 * (np.mean(w) - np.mean(wo)), 1) if w and wo else None
 out["rejected_effect_pp_by_surface"] = eff
+# scenario bootstrap 95% interval for each surface's effect
+brng = np.random.default_rng(7)
+sids = sorted({r["scenario"] for r in gen["results"] if tiers[r["scenario"]] == "stable"})
+comp = defaultdict(dict)
+for r in gen["results"]:
+    if tiers[r["scenario"]] == "stable":
+        comp[r["adapter"]].setdefault(r["scenario"], []).append(r["complete"])
+eff_ci = {}
+for s in eff:
+    vals_b = []
+    for _ in range(2000):
+        pick = brng.choice(sids, len(sids))
+        w = [c for x in pick if feats[x]["rejected"] for c in comp[s].get(x, [])]
+        wo = [c for x in pick if not feats[x]["rejected"] for c in comp[s].get(x, [])]
+        if w and wo:
+            vals_b.append(100 * (np.mean(w) - np.mean(wo)))
+    eff_ci[s] = [round(float(np.percentile(vals_b, 2.5)), 1), round(float(np.percentile(vals_b, 97.5)), 1)]
+out["rejected_effect_pp_ci95"] = eff_ci
+out["rejected_scenarios_stable"] = int(sum(feats[x]["rejected"] for x in sids))
+out["stable_generated_scenarios"] = len(sids)
 vals = [v for v in eff.values() if v is not None]
 out["rejected_effect_pp_range"] = [min(vals), max(vals)]
 

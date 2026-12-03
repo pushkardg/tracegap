@@ -1,0 +1,6978 @@
+[
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t1: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a9: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a9: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a9: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a9: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a9: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a9: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a9: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a9: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ModelBehaviorError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": false,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "openai-agents/tracing",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": false,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a14: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a14: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a14: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a14: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a14: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a14: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a14: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a14: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a13: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a13: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a13: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a13: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a13: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a13: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a13: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a13: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/otel",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t1: executed (ok) but missing from trace",
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t1: executed (ok) but missing from trace",
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t1: executed (ok) but missing from trace",
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t1: executed (ok) but missing from trace",
+   "t2: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t1: executed (ok) but missing from trace",
+   "t2: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t1: executed (ok) but missing from trace",
+   "t2: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t1: executed (ok) but missing from trace",
+   "t2: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "t1: executed (ok) but missing from trace",
+   "t2: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a13: executed (ok) but missing from trace",
+   "a14: executed (running) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (error) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (error) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a13: executed (ok) but missing from trace",
+   "a14: executed (running) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (error) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (error) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a13: executed (ok) but missing from trace",
+   "a14: executed (running) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (error) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (error) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: emitted but never executed, and the attempt is invisible in the trace",
+   "a13: executed (ok) but missing from trace",
+   "a14: executed (running) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (error) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (error) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: executed (ok) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (error) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (error) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: executed (ok) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (error) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (error) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: executed (ok) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (error) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (error) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: executed (ok) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (error) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (error) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: executed (error) but missing from trace",
+   "a13: executed (running) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (error) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: executed (error) but missing from trace",
+   "a13: executed (running) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (error) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: executed (error) but missing from trace",
+   "a13: executed (running) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (error) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a12: executed (error) but missing from trace",
+   "a13: executed (running) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (error) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (ok) but missing from trace",
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (error) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (error) but missing from trace",
+   "a7: executed (error) but missing from trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (error) but missing from trace",
+   "a7: executed (error) but missing from trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (error) but missing from trace",
+   "a7: executed (error) but missing from trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (error) but missing from trace",
+   "a7: executed (error) but missing from trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (error) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (error) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (error) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (error) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (error) but missing from trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: executed (ok) but missing from trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: executed (error) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (error) but missing from trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: executed (ok) but missing from trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: executed (error) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (error) but missing from trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: executed (ok) but missing from trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: executed (error) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (error) but missing from trace",
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a12: executed (ok) but missing from trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a2: executed (error) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (ok) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (ok) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (error) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (error) but missing from trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (error) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (error) but missing from trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (error) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (error) but missing from trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a1: executed (ok) but missing from trace",
+   "a2: executed (error) but missing from trace",
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (error) but missing from trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: executed (running) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (running) but missing from trace",
+   "a1: executed (error) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (error) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (error) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (running) but missing from trace",
+   "a1: executed (error) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (error) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (error) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (running) but missing from trace",
+   "a1: executed (error) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (error) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (error) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: executed (ok) but missing from trace",
+   "a11: executed (running) but missing from trace",
+   "a1: executed (error) but missing from trace",
+   "a2: executed (ok) but missing from trace",
+   "a3: executed (ok) but missing from trace",
+   "a4: executed (ok) but missing from trace",
+   "a5: executed (ok) but missing from trace",
+   "a6: executed (ok) but missing from trace",
+   "a7: executed (error) but missing from trace",
+   "a8: executed (ok) but missing from trace",
+   "a9: executed (error) but missing from trace"
+  ]
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "autogen/messages",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ }
+]

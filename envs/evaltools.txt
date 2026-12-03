@@ -1,0 +1,4 @@
+deepeval==4.3.7
+ragas==0.4.4
+pandas
+pyarrow

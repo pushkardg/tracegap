@@ -4,11 +4,13 @@ Without `pyarrow`, the scripts read JSONL exports placed next to the Parquet fil
 
 | Script | Numbers in the letter | Time |
 |---|---|---|
-| `breakdowns.py` | Stable/Stress aggregates; per-surface C1-C5 violation rates and complete-and-faithful % (Table 1; writes `percond.json`) | seconds |
+| `make_letter_tables.py [--check]` | Rebuilds Tables 1 and 2 and every number macro in `paper/ailet/gen/extra.tex` from the JSON files in `results/ailet/`; `--check` regenerates them in memory, diffs against the committed files and fails on any mismatch or undefined macro | seconds |
+| `condition_table.py` | Table 1 condition columns: per-surface Stable completeness for accepted, rejected, cancelled and error/limit cases (writes `condition_table.json`) | seconds |
+| `breakdowns.py` | Stable/Stress aggregates; per-surface C1-C5 violation rates and complete-and-faithful % (artifact; writes `percond.json`) | seconds |
 | `percall.py` | Per-call failure rate by scenario size, each emitted call counted once; completeness predicted by pooled and per-surface independent models | seconds |
-| `regress.py` | Logistic regression of case completeness with scenario-clustered 95% CIs and odds ratios; excludes surfaces with no outcome variation (crewai/events), whose fixed effect would be perfectly separated (needs `statsmodels`) | seconds |
+| `regress.py` | (writes `regress.json`) Logistic regression of case completeness with scenario-clustered 95% CIs and odds ratios; excludes surfaces with no outcome variation (crewai/events), whose fixed effect would be perfectly separated (needs `statsmodels`) | seconds |
 | `rules_t4.py` | Rule baseline under every protocol; T4 exact match on complete vs incomplete traces (needs `pyarrow`) | ~6 min |
-| `evaluators.py` | Downstream-evaluator experiment (Section 5, Table 3). Four cautious evaluators answer right / wrong / undetermined from a trace plus the emission log; execution questions are graded against the tool-side log, and only an `ok` record counts as proof of execution. Lost verdicts (ideal trace right, recorded trace not), wrong verdicts, and what even the ideal trace leaves undetermined; scenario-clustered CIs; per-surface results (writes `evaluators.json`) | ~2 min |
+| `evaluators.py` | Downstream-evaluator experiment (Section 5, Table 2). Four cautious evaluators answer right / wrong / undetermined from a trace plus the emission log; execution questions are graded against the tool-side log, and only an `ok` record counts as proof of execution. Lost verdicts (ideal trace right, recorded trace not), wrong verdicts, and what even the ideal trace leaves undetermined; scenario-clustered CIs; per-surface results (writes `evaluators.json`) | ~2 min |
 | `identifiability.py` | Observationally identical cases with different labels; accuracy ceilings for the full observation (with and without surface identity) and the 24 features (writes `identifiability.json`; needs `pyarrow`) | ~1 min |
 | `audit.py` | Selective auditing: held-out LOFO+scenario GBT probabilities; recall/precision at audit budgets, average precision, Brier, budget for 90% recall vs rules and random; cost weighted by calls, per framework, current releases only (writes `audit.json`) | ~5 min |
 | `supplementary.py` | Lost = incompleteness identity check, a naive success judge not defined by the contract, framework-level macro averages, per-contract ranking table (`contract_rankings.md`), No-err denominators, per-surface rejected-call effects, parallel/raising co-occurrence | ~1 min |
@@ -16,7 +18,15 @@ Without `pyarrow`, the scripts read JSONL exports placed next to the Parquet fil
 | `regress_penalized.py` | Ridge-penalized logit keeping crewai/events, scenario-clustered bootstrap CIs; correlations between scenario conditions | ~1 min |
 | `cancel_probe.py SURFACE` | Raw spans for S01 (success) and S17 (cancelled during a tool): status, attributes, events, parent chain. Run in the surface's pinned env (see docstring) | seconds |
 | `sensitivity_compare.py BASE NAME=DIR ...` | Compares scoring-boundary runs with a baseline run (see below) | seconds |
-| `scen_split.py [gbm] [logreg]` | Scenario-held-out and leave-one-framework-and-scenario-out baselines (Table 3; needs `pyarrow`) | ~45 min per model on 2 cores |
+| `scen_split.py [gbm] [logreg]` | Scenario-held-out and leave-one-framework-and-scenario-out baselines (artifact table of T1-T4; needs `pyarrow`) | ~45 min per model on 2 cores |
+| `paired.py` | Rule vs GBT per held-out framework (framework and scenarios unseen): wins, paired differences with bootstrap CIs, pooled vs per-framework T4 (writes `paired.json`) | ~20 min |
+| `existing_tools.py` | DeepEval ToolCorrectness and Ragas ToolCallAccuracy on each recorded trace and its ideal trace; verdict flips (writes `existing_tools.json`; run in an env with `deepeval` and `ragas`, no API key) | ~10 min |
+| `llm_judge.py [--n 400] [--model M] [--dry-run]` | LLM judge on recorded vs ideal traces, with and without the requested calls (writes `llm_judge.json`; needs `anthropic` and `ANTHROPIC_API_KEY`) | depends on API |
+| `real_model/record_claude.py` | Records a real model's tool calls for 19 core tasks (needs `anthropic` and `ANTHROPIC_API_KEY`) | a few minutes |
+| `real_model/replay_recorded.py run\|merge` | Replays recorded (or, with `--synthetic`, provider-id) responses through every surface and compares with the scripted verdicts (writes `replay_real.json` / `replay_synthetic.json`) | minutes per env |
+| `cancel_triggers.py SURFACE... \| --merge FILES` | Cancellation scenarios under four routes (harness `task.cancel`, `asyncio.wait_for`, `asyncio.timeout`, failing `TaskGroup` sibling); run per env, then merge (writes `cancel_triggers.json`) | ~10 min per env |
+| `batch_generated.sh` | Batch span export on the generated suite, unflushed and flushed, for the six OpenTelemetry-based surfaces (writes `batch_generated.json`) | ~20 min |
+| `determinism.py` | Verdict agreement across all stored full runs of each suite (writes `determinism.json`) | seconds |
 
 Release-history counts (strict execution-equivalence rule) come from `scripts/history_report.py`, summarized at the top of `results/HISTORY.md`.
 
@@ -41,3 +51,25 @@ BatchSpanProcessor with its default schedule instead of the simple processor) an
 
 The baseline run reproduced all 660 published core verdicts in fresh environments (Python 3.13).
 Outputs of every analysis in this folder are saved in `results/ailet/`.
+
+## Reproducing the letter's numbers
+
+    cd results/ailet
+    for s in condition_table supplementary contract_sensitivity evaluators identifiability regress determinism; do
+        python ../../analysis/ailet/$s.py ../..; done
+    python ../../analysis/ailet/audit.py ../..; python ../../analysis/ailet/paired.py ../..
+    cd ../.. && python analysis/ailet/make_letter_tables.py --check
+
+`--check` exits non-zero if any table cell or number in the letter differs from what the shipped results give.
+The model-dependent results (`llm_judge.json`, `real_model/replay_real.json`) are optional: when present,
+`make_letter_tables.py` switches the corresponding sentences of the letter on.
+
+## Running the model-dependent experiments
+
+    pip install anthropic && export ANTHROPIC_API_KEY=...
+    python analysis/ailet/real_model/record_claude.py --model claude-sonnet-5-5   # writes results/ailet/real_model/recorded/
+    for env in core semantic-kernel google-adk smolagents llamaindex crewai; do  # adapters per env as in scripts/run_all.sh
+        venvs/$env/bin/python analysis/ailet/real_model/replay_recorded.py run <adapters of $env>; done
+    (cd results/ailet/real_model && python ../../../analysis/ailet/real_model/replay_recorded.py merge /path/to/replay_real_*.json)
+    (cd results/ailet && python ../../analysis/ailet/llm_judge.py --n 400 --model claude-sonnet-5-5)
+    python analysis/ailet/make_letter_tables.py

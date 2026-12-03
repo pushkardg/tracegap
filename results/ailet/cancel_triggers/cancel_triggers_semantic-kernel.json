@@ -1,0 +1,4242 @@
+[
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "t2: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a14: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a13: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace",
+   "a5: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace",
+   "a8: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/otel",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 1,
+  "tools_cancelled": 1,
+  "failures": [
+   "a11: actual=cancelled but trace status=ok"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S17",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S17",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S18",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "S18",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0003",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0003",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0005",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0005",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a10: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0007",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0007",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0008",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0008",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0010",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0010",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0012",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0012",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0015",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0015",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0020",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0020",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0023",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0023",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0026",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0026",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0028",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0028",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0044",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0044",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0045",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0045",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0046",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0046",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0048",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0048",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a2: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0049",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0049",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 0,
+  "failures": [
+   "a11: emitted but never executed, and the attempt is invisible in the trace",
+   "a1: emitted but never executed, and the attempt is invisible in the trace",
+   "a4: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0055",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": false,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0055",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": false,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": [
+   "a3: emitted but never executed, and the attempt is invisible in the trace",
+   "a6: emitted but never executed, and the attempt is invisible in the trace",
+   "a7: emitted but never executed, and the attempt is invisible in the trace"
+  ]
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0057",
+  "mode": "invoke",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "harness",
+  "complete": true,
+  "faithful": true,
+  "outcome": "cancelled",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "wait_for",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "timeout",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised TimeoutError",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ },
+ {
+  "surface": "semantic-kernel/filters",
+  "scenario": "G1-0057",
+  "mode": "stream",
+  "trigger": "taskgroup",
+  "complete": true,
+  "faithful": true,
+  "outcome": "raised ExceptionGroup",
+  "misreported_ok": 0,
+  "tools_cancelled": 1,
+  "failures": []
+ }
+]

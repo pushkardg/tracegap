@@ -1,4 +1,4 @@
-\begin{thebibliography}{20}
+\begin{thebibliography}{22}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -22,6 +22,12 @@ Mert Cemri et~al.
 \newblock Why do multi-agent {LLM} systems fail?
 \newblock \emph{arXiv preprint arXiv:2503.13657}, 2025.
 
+\bibitem[{Confident AI}(2026)]{deepeval2026}
+{Confident AI}.
+\newblock {DeepEval}: The {LLM} evaluation framework.
+\newblock \url{https://github.com/confident-ai/deepeval}, 2026.
+\newblock Version 4.3.7.
+
 \bibitem[Deshpande et~al.(2025)Deshpande, Gangal, Mehta, Krishnan, Kannappan,
   and Qian]{deshpande2025trail}
 Darshan Deshpande, Varun Gangal, Hersh Mehta, Jitin Krishnan, Anand Kannappan,
@@ -33,6 +39,13 @@ Darshan Deshpande, Varun Gangal, Hersh Mehta, Jitin Krishnan, Anand Kannappan,
 Bradley Efron and Robert~J. Tibshirani.
 \newblock \emph{An Introduction to the Bootstrap}.
 \newblock Chapman and Hall, 1993.
+
+\bibitem[Es et~al.(2024)Es, James, Espinosa~Anke, and Schockaert]{es2024ragas}
+Shahul Es, Jithin James, Luis Espinosa~Anke, and Steven Schockaert.
+\newblock {RAGAs}: Automated evaluation of retrieval augmented generation.
+\newblock In \emph{Proceedings of the 18th Conference of the European Chapter
+  of the Association for Computational Linguistics: System Demonstrations},
+  pages 150--158, 2024.
 
 \bibitem[Gebru et~al.(2021)Gebru, Morgenstern, Vecchione, Vaughan, Wallach,
   Daum{\'e}~III, and Crawford]{gebru2021datasheets}

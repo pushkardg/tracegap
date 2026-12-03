@@ -1,8 +1,12 @@
 # Upstream issue texts
 
-Filing an issue needs no CLA; only a pull request does (Google for ADK, Microsoft for AutoGen and Semantic Kernel). The plan is to file issues only and offer the patch in the issue text, so maintainers can confirm or reject the behavior. Before filing, check that the latest release still shows the behavior: the patches were prepared against `main` on 3–4 October 2026. Record each maintainer response (confirmed, declined, already fixed) for the paper.
+**Why file these.** Every defect in the letter is called a *candidate* because only TraceGap's adapters say so. A maintainer's reply ("confirmed", "fixed in X", even "by design") is independent evidence, and each reply goes into the paper's status column. Each issue also asks the maintainers to check the TraceGap adapter for their surface, which addresses the remaining "our adapters may still err" caveat.
 
-If you do open PRs later, file the issue first, then the PR from `../upstream-fixes/` with "Closes #<issue>". Search each tracker before filing (try "cancel span", "CancelledError", "memory tool_calls"), and comment on an existing issue instead of duplicating it. Replace `<link>` with the TraceGap repository URL.
+**Where.** One issue on each framework's GitHub repository (five projects, six issues), plus two issues on `open-telemetry/semantic-conventions` for the GenAI conventions (the last section). Filing an issue needs no CLA; only a pull request does (Google for ADK, Microsoft for AutoGen and Semantic Kernel). The plan is issues only: each one links a suggested patch with tests from `upstream-fixes/`, which maintainers are free to use or ignore.
+
+**Before filing.** Search each tracker first (try "cancel span", "CancelledError", "memory tool_calls") and comment on an existing issue instead of duplicating it. Check that the latest release still shows the behavior; the patches were prepared against `main` on 3–4 October 2026. Replace `<link>` with the public TraceGap repository URL (not the anonymous review link).
+
+**After filing.** Record each issue URL and every response with its date in `launch/issue_status.md`. Re-check after one and two weeks.
 
 Every issue below has a minimal reproduction in `../findings/` or as a regression test in the matching patch.
 
@@ -32,7 +36,9 @@ The span carries an error (for example "Tool execution cancelled"), as it alread
 **Cause**
 `SpanImpl.__exit__` ignores `exc_type`, and the executor's `except Exception` does not catch `asyncio.CancelledError` (a `BaseException`).
 
-I'm aware of #4073/#4191, which keep cancellation from marking the *agent* span. This issue is only about the *function* span of the interrupted tool call. That span currently looks like a completed call that returned `None`. Whether to record it as a `SpanError` (as tool-local cancellation already is) or with a separate non-error marker is your call. I have a fix with tests for the first option and can adapt it.
+I'm aware of #4073/#4191, which keep cancellation from marking the *agent* span. This issue is only about the *function* span of the interrupted tool call. That span currently looks like a completed call that returned `None`. Whether to record it as a `SpanError` (as tool-local cancellation already is) or with a separate non-error marker is your call. A suggested patch with tests for the first option is at <link>/upstream-fixes/openai-agents-cancelled-tool-span.patch; please use it if it helps.
+
+Could you also check that TraceGap reads your tracing processors the way you intend? The adapter is about 165 lines: <link>/tracegap/adapters/openai_agents_tracing.py. If it misreads something, the finding above may be ours, not yours, and I'd like to know.
 
 Found with TraceGap, a benchmark for tool-call trace completeness (scenario S17): <link>
 ```
@@ -60,7 +66,9 @@ Found with TraceGap, a benchmark for tool-call trace completeness (scenario S17)
 **Which package?** autogen-agentchat, autogen-core
 **Python version:** 3.13
 
-I have a fix with tests for all three and can open a PR.
+A suggested patch with tests for all three is at <link>/upstream-fixes/autogen-assistant-agent-tool-cancellation.patch; please use it if it helps.
+
+Could you also check that TraceGap reads your message history and OpenTelemetry spans the way you intend? The adapter is about 148 lines: <link>/tracegap/adapters/autogen_adapters.py. If it misreads something, the finding above may be ours, not yours, and I'd like to know.
 
 Found with TraceGap, a benchmark for tool-call trace completeness (scenario S17): <link>
 ```
@@ -88,7 +96,9 @@ Status ERROR with `error.type = CancelledError`.
 - Language: Python
 - Source: semantic-kernel 1.44.1 (also on `main` at 9974625)
 
-I have a fix with tests and can open a PR.
+A suggested patch with tests is at <link>/upstream-fixes/semantic-kernel-cancelled-function-span.patch; please use it if it helps.
+
+Could you also check that TraceGap reads your function-invocation filters and OpenTelemetry spans the way you intend? The adapter is about 173 lines: <link>/tracegap/adapters/semantic_kernel_adapters.py. If it misreads something, the finding above may be ours, not yours, and I'd like to know.
 
 Found with TraceGap, a benchmark for tool-call trace completeness (scenario S17): <link>
 ```
@@ -116,7 +126,9 @@ The span is marked ERROR with `error.type = CancelledError`.
 - ADK version: 2.11.0 (also on `main` at 51dbf89)
 - Python: 3.13
 
-I have a fix with a unit test and can open a PR.
+A suggested patch with a unit test is at <link>/upstream-fixes/google-adk-cancelled-tool-span.patch; please use it if it helps.
+
+Could you also check that TraceGap reads your events and OpenTelemetry spans the way you intend? The adapter is about 166 lines: <link>/tracegap/adapters/adk_adapters.py. If it misreads something, the finding above may be ours, not yours, and I'd like to know.
 
 Found with TraceGap, a benchmark for tool-call trace completeness (scenarios S07, S17): <link>
 ```
@@ -139,7 +151,11 @@ The step lists both calls; the error is recorded on the step as today.
 
 **Package versions:** smolagents 1.26.0 (also on `main` at c30b115)
 
-I have a fix with a test and can open a PR.
+A suggested patch with a test is at <link>/upstream-fixes/smolagents-memory-failed-step-tool-calls.patch; please use it if it helps.
+
+Could you also check that TraceGap reads your agent memory and OpenInference spans the way you intend? The adapter is about 184 lines: <link>/tracegap/adapters/smolagents_adapters.py. If it misreads something, the finding above may be ours, not yours, and I'd like to know.
+
+Found with TraceGap, a benchmark for tool-call trace completeness (scenarios S05, S06): <link>
 ```
 
 **Title 2:** Tool calls with duplicate ids in one response are silently dropped
@@ -158,16 +174,32 @@ Found with TraceGap (scenario S11): <link>
 
 ---
 
-## OpenTelemetry Python (optional discussion post)
+## open-telemetry/semantic-conventions (two issues, GenAI area)
 
-Post to the OpenTelemetry GenAI semantic conventions SIG (Slack `#otel-genai-instrumentation`) or as a discussion on `open-telemetry/opentelemetry-python`. Don't file it as a bug; `use_span`'s behaviour is deliberate.
+File these on https://github.com/open-telemetry/semantic-conventions/issues with the `area:gen-ai` label (use the "Proposal" template if offered). They are about the specification, not a bug in any SDK: `use_span` recording only `Exception` is deliberate.
+
+**Title 1:** GenAI: specify how a cancelled tool call is recorded on `execute_tool` spans
 
 ```markdown
-**Cancelled tool calls show as successful across GenAI instrumentations**
+**What are you trying to achieve?**
+Consistent recording of tool calls interrupted by cancellation. Today a tool span closed by `asyncio.CancelledError` keeps status UNSET in several instrumentations, because OpenTelemetry Python's `use_span` records only `Exception` and `CancelledError` is a `BaseException`. Since instrumentation leaves successful spans UNSET, a cancelled call and a successful one carry the same status; the only difference is a missing result attribute.
 
-`use_span` deliberately records only `Exception`, so a span closed by `asyncio.CancelledError` keeps status UNSET. In GenAI instrumentation this means a tool call interrupted by cancellation (a timeout, a user abort, or a sibling cancelled after a parallel failure) ends with the same status as a successful call, since instrumentation leaves successful spans unset.
+**Evidence**
+TraceGap (<link>) compares agent framework traces with an independent log written by the tools themselves. In Semantic Kernel 1.44.1, Google ADK 2.11.0 and the OpenAI Agents SDK 0.23.1 (its own tracing), the span of a tool cancelled mid-execution has no error status, no exception event, and no parent span records an error. The result is the same whether the run is cancelled with `task.cancel()`, `asyncio.wait_for`, `asyncio.timeout` or by a failing sibling in a `TaskGroup`. Pydantic AI records cancellation explicitly. Mechanism write-up: <link>/findings/README.md
 
-TraceGap (<link>) measured this in several agent frameworks; Semantic Kernel, Google ADK and AutoGen (after its orphaned-tool fix) were affected, and Pydantic AI handles it explicitly. Fixes are being proposed to each framework.
+**Proposal**
+State in the GenAI conventions that an `execute_tool` span ended by cancellation MUST NOT be left UNSET, for example: status ERROR with `error.type` set to the cancellation exception type (`CancelledError`), or a dedicated `error.type` value such as `cancelled`. Either choice works for consumers as long as it is specified.
+```
 
-Would it make sense for the GenAI semantic conventions to state how cancellation should be recorded on `execute_tool` spans (for example status ERROR with `error.type = "CancelledError"`, or a dedicated value), so instrumentations behave consistently?
+**Title 2:** GenAI: distinguish tool calls rejected before execution from calls that failed while running
+
+```markdown
+**What are you trying to achieve?**
+Let a trace consumer tell whether a tool actually started. When a model requests a call that the framework rejects (unknown tool, invalid arguments), some instrumentations record nothing and others record an error that looks exactly like a tool that ran and failed. For side-effecting tools the difference matters: an auditor cannot tell from the trace whether the action happened.
+
+**Evidence**
+In TraceGap (<link>), across nine frameworks and fifteen trace surfaces, rejected calls are the most common reason a trace is incomplete, and an error record never says whether the tool ran. In one framework the same call ran and failed in one release but was rejected unexecuted in the next, with identical recorded output, so no validator can recover execution from the trace alone.
+
+**Proposal**
+Record every requested tool call, and mark whether the tool body started: for example an `execute_tool` span (or event) for rejected calls with `error.type` = `rejected` (or a dedicated attribute such as `gen_ai.tool.call.started=false`), distinct from errors raised by the tool itself.
 ```

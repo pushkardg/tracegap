@@ -18,10 +18,14 @@ Questions (the first two are about requested calls, the last two about actual ex
   executions  how many tool executions occurred?
   tools_run   which tools executed?
 Caution rules, using only consumer-visible information:
-  * fewer records than emitted calls -> some calls are unaccounted for; questions about requested
-    calls are undetermined
-  * only an ok record proves an execution; error may be a rejected call or a failed execution, and
-    incomplete may be a cancelled call that never started, so both are uncertain for execution questions.
+  * fewer records than emitted calls -> some calls are unaccounted for; "failed" is undetermined, and
+    "succeeded" abstains unless a visible failure already settles it as False
+  * an ok record is taken as evidence of execution (the evaluator trusts ok statuses); error may be a
+    rejected call or a failed execution, and incomplete may be a cancelled call that never started, so
+    both leave execution undetermined.
+  * "failed" compares tool-name multisets (which tools failed, how often), not individual call identities.
+  * "unknown" verdicts are excluded from lost/wrong rates; lost counts wrong or undetermined verdicts where
+    the ideal trace is right.
   * an emitted call with no record may have executed or not; uncertain for execution questions.
 
 Nothing is rerun; the input is hf-dataset/data/current.parquet.

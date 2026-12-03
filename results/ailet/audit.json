@@ -127,6 +127,8 @@
   1.0000000000000002
  ],
  "current_only": {
+  "rules_budget_for_90pct_recall": 0.3808318318318318,
+  "minimum_budget_for_90pct_recall": 0.3145945945945946,
   "n": 6660,
   "prevalence": 0.34954954954954953,
   "recall@20%": 0.5682989690721649,

@@ -49,5 +49,14 @@ for f in fws:
         tr=[e for e in allx if e["framework"]!=f and fold[skey(e)]!=k]; te=[e for e in allx if e["framework"]==f and fold[skey(e)]==k]
         if te: pred.update(t4(tr,te))
 out["t4_lofo_scen"]={"gbm":split_exact(allx,pred),"rules":split_exact(allx,{k:v["call_status"] for k,v in rules.items()})}
+per={}
+for f in fws:
+    te=[e for e in allx if e["framework"]==f]
+    per[f]={"gbm":split_exact(te,pred),"rules":split_exact(te,{k:v["call_status"] for k,v in rules.items()})}
+out["t4_lofo_scen_per_framework"]=per
+def msd(kind,name):
+    v=[d[kind][name][0] for d in per.values() if d[kind][name][1]>0]
+    return [float(np.mean(v)),float(np.std(v)),len(v)]
+out["t4_lofo_scen_framework_mean_sd"]={k:{n:msd(k,n) for n in ("complete","incomplete")} for k in ("gbm","rules")}
 print(json.dumps(out["t4_lofo_scen"]),flush=True)
 json.dump(out,open("rules_t4.json","w"),indent=1)

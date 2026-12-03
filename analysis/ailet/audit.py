@@ -126,7 +126,16 @@ cur = np.array([i.startswith("current/") for i in ids])
 yc, pc = y[cur], p[cur]
 oc = np.argsort(-pc, kind="stable")
 fc = np.cumsum(yc[oc])
-out["current_only"] = {"n": int(cur.sum()), "prevalence": float(yc.mean()),
+rc = rule[cur]
+rng2 = np.random.default_rng(1)
+rule_need = []
+for _ in range(200):
+    o = np.argsort(-(rc + rng2.random(len(rc)) * 1e-9), kind="stable")
+    f_ = np.cumsum(yc[o])
+    rule_need.append((np.searchsorted(f_, 0.9 * yc.sum()) + 1) / cur.sum())
+out["current_only"] = {"rules_budget_for_90pct_recall": float(np.mean(rule_need)),
+                       "minimum_budget_for_90pct_recall": float(0.9 * yc.mean()),
+                       "n": int(cur.sum()), "prevalence": float(yc.mean()),
                        "recall@20%": float(fc[int(round(0.2 * cur.sum())) - 1] / yc.sum()),
                        "budget_for_90pct_recall": float((np.searchsorted(fc, 0.9 * yc.sum()) + 1) / cur.sum()),
                        "average_precision": float(average_precision_score(yc, pc))}

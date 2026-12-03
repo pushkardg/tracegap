@@ -1,0 +1,120 @@
+{
+ "lost_equals_incomplete": {
+  "stable": {
+   "lost_any": 22.9,
+   "incomplete": 22.9
+  },
+  "stress": {
+   "lost_any": 39.6,
+   "incomplete": 39.6
+  }
+ },
+ "naive_success_judge": {
+  "stable": {
+   "cases_with_a_failed_or_unrun_call": 1786,
+   "false_success_pct_of_those": 22.8,
+   "false_success_pct_of_all": 14.1,
+   "false_success_on_complete_traces": 0
+  },
+  "stress": {
+   "cases_with_a_failed_or_unrun_call": 3178,
+   "false_success_pct_of_those": 5.9,
+   "false_success_pct_of_all": 5.6,
+   "false_success_on_complete_traces": 0
+  }
+ },
+ "framework_macro_stable": {
+  "full": 76.3,
+  "no_C3": 90.1,
+  "no_C2": 79.2,
+  "no_C2_C3": 93.3
+ },
+ "no_err": {
+  "autogen/messages": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 898
+  },
+  "autogen/otel": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 898
+  },
+  "crewai/events": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 898
+  },
+  "google-adk/events": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 562
+  },
+  "google-adk/otel": {
+   "calls_recorded_without_error": 20,
+   "non_ok_calls": 562
+  },
+  "langgraph/callbacks": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 728
+  },
+  "llamaindex/events": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 1004
+  },
+  "llamaindex/openinference": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 1004
+  },
+  "openai-agents/tracing": {
+   "calls_recorded_without_error": 36,
+   "non_ok_calls": 934
+  },
+  "pydantic-ai/history": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 674
+  },
+  "pydantic-ai/otel": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 680
+  },
+  "semantic-kernel/filters": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 898
+  },
+  "semantic-kernel/otel": {
+   "calls_recorded_without_error": 52,
+   "non_ok_calls": 898
+  },
+  "smolagents/memory": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 900
+  },
+  "smolagents/openinference": {
+   "calls_recorded_without_error": 0,
+   "non_ok_calls": 900
+  }
+ },
+ "rejected_effect_pp_by_surface": {
+  "autogen/messages": -12.1,
+  "autogen/otel": -21.5,
+  "crewai/events": 0.0,
+  "google-adk/events": -46.0,
+  "google-adk/otel": 6.5,
+  "langgraph/callbacks": -21.5,
+  "llamaindex/events": 4.5,
+  "llamaindex/openinference": -15.0,
+  "openai-agents/tracing": -21.5,
+  "pydantic-ai/history": -7.8,
+  "pydantic-ai/otel": -36.0,
+  "semantic-kernel/filters": -64.0,
+  "semantic-kernel/otel": -55.5,
+  "smolagents/memory": -71.0,
+  "smolagents/openinference": -83.5
+ },
+ "rejected_effect_pp_range": [
+  -83.5,
+  6.5
+ ],
+ "parallel_raising_cooccurrence": {
+  "parallel=True,raising=False": 66,
+  "parallel=True,raising=True": 126,
+  "parallel=False,raising=False": 8
+ }
+}

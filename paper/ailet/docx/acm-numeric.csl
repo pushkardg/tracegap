@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only">
+  <info>
+    <title>ACM numeric (simplified)</title>
+    <id>acm-numeric-simplified</id>
+    <updated>2026-12-04T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="contextual" initialize-with=". " name-as-sort-order="none"/>
+      <substitute><names variable="editor"/><text variable="publisher"/></substitute>
+    </names>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", "><text variable="citation-number"/></layout>
+  </citation>
+  <bibliography entry-spacing="0" second-field-align="flush">
+    <sort><key macro="author"/><key variable="issued"/></sort>
+    <layout suffix=".">
+      <text variable="citation-number" prefix="[" suffix="] "/>
+      <group delimiter=". ">
+        <text macro="author"/>
+        <date variable="issued"><date-part name="year"/></date>
+        <choose>
+          <if type="article-journal article paper-conference chapter" match="any">
+            <text variable="title"/>
+          </if>
+          <else><text variable="title" font-style="italic"/></else>
+        </choose>
+        <choose>
+          <if type="article-journal">
+            <group delimiter=", ">
+              <text variable="container-title" font-style="italic"/>
+              <text variable="volume"/>
+              <text variable="issue"/>
+              <text variable="page"/>
+            </group>
+          </if>
+          <else-if type="paper-conference chapter" match="any">
+            <group delimiter=" ">
+              <text value="In"/>
+              <text variable="container-title" font-style="italic"/>
+            </group>
+          </else-if>
+          <else-if type="book">
+            <text variable="publisher"/>
+          </else-if>
+        </choose>
+        <text variable="note"/>
+        <text variable="URL"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

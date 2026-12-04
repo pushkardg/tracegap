@@ -100,7 +100,7 @@ body = body[body.index("\\maketitle") + len("\\maketitle"):]
 body = body.replace("\\bibliographystyle{ACM-Reference-Format}\n\\bibliography{refs}", "")
 
 # ---- figure
-body = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", r"\\includegraphics[width=6in]{fig1.png}", body, flags=re.S)
+body = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", r"\\includegraphics[width=4.8in]{fig1.png}", body, flags=re.S)
 
 # ---- numbering of sections, tables, figures; resolve \ref
 labels, sec = {}, 0
@@ -114,6 +114,7 @@ for n, m in enumerate(re.finditer(r"\\label\{(fig:\w+)\}", body), 1):
     labels[m.group(1)] = str(n)
 body = re.sub(r"\\S\\ref\{(sec:\w+)\}", lambda m: "Section " + labels[m.group(1)], body)
 body = re.sub(r"Table~\\ref\{(tab:\w+)\}", lambda m: "Table " + labels[m.group(1)], body)
+body = re.sub(r"Section~\\ref\{(sec:\w+)\}", lambda m: "Section " + labels[m.group(1)], body)
 body = re.sub(r"Figure~\\ref\{(fig:\w+)\}", lambda m: "Figure " + labels[m.group(1)], body)
 assert "\\ref{" not in body, re.findall(r".{30}\\ref\{.*?\}", body)
 sec = 0
@@ -145,7 +146,7 @@ def table_block(m):
     cap = re.search(r"\\caption\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}", block).group(1)
     tab = re.search(r"\\begin\{tabular\}.*?\\end\{tabular\}", block, re.S).group(0)
     if "Surface &" in tab:
-        hdr = r"Surface & Stable all [95\% CI] & Stable w/o C3 & Acc. & Rej. & Canc. & Err. & C\&F & Stress & No-err"
+        hdr = r"Surface & Stable [95\% CI] & Acc. & Rej. & Canc. & Err. & Stress"
     else:
         hdr = r"Evaluator & Wrong, Stable & Wrong, Stress & Ideal und., Stable & Ideal und., Stress & Lost, Stable & Lost, Stress"
     tab = flatten_table(tab, hdr)

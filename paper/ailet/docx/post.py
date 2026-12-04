@@ -14,7 +14,7 @@ files["word/styles.xml"] = st.encode()
 
 doc = files["word/document.xml"].decode()
 TEXT_W = 9360  # 6.5 in in twentieths of a point
-WIDTHS = {10: [2100, 1420] + [730] * 8, 7: [2900] + [1076] * 6}
+WIDTHS = {7: [2700, 1760] + [980] * 5}
 
 
 def fix_table(m):

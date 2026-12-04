@@ -65,9 +65,9 @@ for k in t["order"]:
     lo, hi = an["bootstrap"]["ci"][k]["lo"] * 100, an["bootstrap"]["ci"][k]["hi"] * 100
     cf = [x["complete"] and x["faithful"] for d, tr in ((core, tc), (gen, tg)) for x in d["results"]
           if x["adapter"] == k and tr[x["scenario"]] == "stable"]
-    cells = [f"{100 * c / n:.1f} [{lo:.0f}, {hi:.0f}]", f1(cs["no_C3"]["stable_by_surface"][k])]
+    cells = [f"{100 * c / n:.1f} [{lo:.0f}, {hi:.0f}]"]
     cells += [f1(cond[k][g]["pct"]) for g in ("accepted", "rejected", "cancelled", "err_limit")]
-    cells += [f1(100 * sum(cf) / len(cf)) + ("$^\\dagger$" if k in NOARGS else ""), f1(100 * sc / sn), str(nofail[k])]
+    cells += [f1(100 * sc / sn)]
     name = f"\\texttt{{{k}}}" + ("$^\\ddagger$" if k in NOSTATUS else "")
     rows.append(name + " & " + " & ".join(cells) + " \\\\")
 tab_main = "\n".join(rows) + "\n"

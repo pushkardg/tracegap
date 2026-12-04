@@ -1,4 +1,4 @@
-\begin{thebibliography}{22}
+\begin{thebibliography}{21}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -46,14 +46,6 @@ Shahul Es, Jithin James, Luis Espinosa~Anke, and Steven Schockaert.
 \newblock In \emph{Proceedings of the 18th Conference of the European Chapter
   of the Association for Computational Linguistics: System Demonstrations},
   pages 150--158, 2024.
-
-\bibitem[Gebru et~al.(2021)Gebru, Morgenstern, Vecchione, Vaughan, Wallach,
-  Daum{\'e}~III, and Crawford]{gebru2021datasheets}
-Timnit Gebru, Jamie Morgenstern, Briana Vecchione, Jennifer~Wortman Vaughan,
-  Hanna Wallach, Hal Daum{\'e}~III, and Kate Crawford.
-\newblock Datasheets for datasets.
-\newblock \emph{Communications of the ACM}, 64\penalty0 (12):\penalty0 86--92,
-  2021.
 
 \bibitem[Kendall(1938)]{kendall1938tau}
 Maurice~G. Kendall.

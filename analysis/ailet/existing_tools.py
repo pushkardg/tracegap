@@ -15,6 +15,9 @@ incomplete cases, and per surface. Ragas is skipped on surfaces that capture no 
 The ideal trace and the reference both come from the emission log, so both metrics pass every ideal trace by
 construction: the experiment measures how recording gaps distort agreement with the requested calls, not
 whether the agent's task succeeded. Ragas failures on recorded traces are split by cause (see reason()).
+DeepEval is also run with the executed calls (tool-side log) as reference, so that omitting a call that never
+ran counts as correct: its failures are distortions (an executed call is missing from the record), and the
+remaining differences against the requested calls are definitional (only never-run calls are missing).
 
 Run in an environment with deepeval and ragas installed (no API key needed):
   python analysis/ailet/existing_tools.py [ROOT]     (writes existing_tools.json)
@@ -126,6 +129,11 @@ for r in df.itertuples():
     exp, rec = ideal(r), recorded(r)
     row = dict(surface=s, tier=r.tier, complete=bool(r.complete), faithful=bool(r.faithful))
     row["deepeval_rec"], row["deepeval_ideal"] = deepeval_pass(rec, exp), deepeval_pass(exp, exp)
+    # same metric with the executed calls (tool-side log) as reference: omitting a call that never ran is
+    # then correct, so a failure here means an executed call is missing from the record (distortion)
+    executed = [(l["name"], {}) for l in json.loads(r.ledger_json)]
+    # DeepEval scores an empty expected list as a failure; with nothing executed, nothing can be missing
+    row["deepeval_exec"] = deepeval_pass(rec, executed) if executed else True
     if s not in no_args:
         row["ragas_rec"], row["ragas_ideal"] = ragas_pass(rec, exp), ragas_pass(exp, exp)
         if row["ragas_rec"] != row["ragas_ideal"]:
@@ -159,6 +167,17 @@ for metric in ("deepeval", "ragas"):
         for t in ("stable", "stress"):
             res[t]["flip_reasons"] = dict(Counter(x["ragas_reason"] for x in rows
                                                   if x["tier"] == t and "ragas_reason" in x))
+    if metric == "deepeval":
+        for t in ("stable", "stress"):
+            R = [x for x in rows if x["tier"] == t]
+            n = len(R)
+            dist = sum(not x["deepeval_exec"] and not x["deepeval_rec"] for x in R)
+            defin = sum(x["deepeval_exec"] and not x["deepeval_rec"] for x in R)
+            res[t]["vs_executed"] = dict(
+                fail_pct=round(100 * sum(not x["deepeval_exec"] for x in R) / n, 1),
+                fail_but_requested_pass=sum(not x["deepeval_exec"] and x["deepeval_rec"] for x in R),
+                flips_distortion=dist, flips_definitional=defin,
+                distortion_pct_of_requested_flips=round(100 * dist / max(1, dist + defin), 1))
     res["stable_flip_pct_by_surface"] = {s: round(100 * a / b, 1) for s, (a, b) in sorted(per.items())}
     out[metric] = res
 Path("existing_tools.json").write_text(json.dumps(out, indent=1))

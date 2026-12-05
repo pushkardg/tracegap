@@ -40,13 +40,6 @@ Bradley Efron and Robert~J. Tibshirani.
 \newblock \emph{An Introduction to the Bootstrap}.
 \newblock Chapman and Hall, 1993.
 
-\bibitem[Es et~al.(2024)Es, James, Espinosa~Anke, and Schockaert]{es2024ragas}
-Shahul Es, Jithin James, Luis Espinosa~Anke, and Steven Schockaert.
-\newblock {RAGAs}: Automated evaluation of retrieval augmented generation.
-\newblock In \emph{Proceedings of the 18th Conference of the European Chapter
-  of the Association for Computational Linguistics: System Demonstrations},
-  pages 150--158, 2024.
-
 \bibitem[Kendall(1938)]{kendall1938tau}
 Maurice~G. Kendall.
 \newblock A new measure of rank correlation.
@@ -100,12 +93,21 @@ Yujia Qin et~al.
   real-world {API}s.
 \newblock In \emph{International Conference on Learning Representations}, 2024.
 
+\bibitem[{Ragas}(2026)]{ragas2026}
+{Ragas}.
+\newblock Ragas: Evaluation toolkit for {LLM} applications, {ToolCallAccuracy}
+  metric.
+\newblock \url{https://docs.ragas.io}, 2026.
+\newblock Version 0.4.4.
+
 \bibitem[Sigelman et~al.(2010)Sigelman, Barroso, Burrows, Stephenson, Plakal,
   Beaver, Jaspan, and Shanbhag]{sigelman2010dapper}
 Benjamin~H. Sigelman, Luiz~Andr{\'e} Barroso, Mike Burrows, Pat Stephenson,
   Manoj Plakal, Donald Beaver, Saul Jaspan, and Chandan Shanbhag.
 \newblock Dapper, a large-scale distributed systems tracing infrastructure.
 \newblock Technical Report dapper-2010-1, Google, Inc., 2010.
+\newblock URL
+  \url{https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/}.
 
 \bibitem[Wang et~al.(2026)Wang, Zhang, Cai, Liu, Sun, Sun, Wu, Zhang, and
   Zhu]{wang2026survey}

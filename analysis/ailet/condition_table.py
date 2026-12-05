@@ -74,6 +74,27 @@ out = {a: {g: dict(complete=cells[(a, g)][0], cases=cells[(a, g)][1],
 out["_cases_per_group"] = {g: cells[(surfaces[0], g)][1] for g in GROUPS}
 out["_pooled_pct"] = {g: round(100 * sum(cells[(a, g)][0] for a in surfaces) / sum(cells[(a, g)][1] for a in surfaces), 1)
                       for g in GROUPS}
+# scenario-clustered bootstrap 95% intervals for the pooled (all-surfaces) row, and scenarios per group
+import numpy as np  # noqa: E402
+per_scn = defaultdict(lambda: [0, 0])  # (group, scenario) -> [complete, cases] over all surfaces and modes
+for p in ("results/results.json", "results/generated/results.json"):
+    d = json.loads((ROOT / p).read_text())
+    tiers = tiers_for(d)
+    for r in d["results"]:
+        if tiers[r["scenario"]] == "stable":
+            k = (group(scn[r["scenario"]]), r["scenario"])
+            per_scn[k][0] += r["complete"]
+            per_scn[k][1] += 1
+rng = np.random.default_rng(11)
+out["_pooled_ci95"], out["_scenarios_per_group"] = {}, {}
+for g in GROUPS:
+    arr = np.array([v for (gg, _), v in per_scn.items() if gg == g])
+    out["_scenarios_per_group"][g] = len(arr)
+    boots = []
+    for _ in range(4000):
+        pick = arr[rng.integers(0, len(arr), len(arr))]
+        boots.append(100 * pick[:, 0].sum() / pick[:, 1].sum())
+    out["_pooled_ci95"][g] = [round(float(np.percentile(boots, 2.5)), 1), round(float(np.percentile(boots, 97.5)), 1)]
 Path("condition_table.json").write_text(json.dumps(out, indent=1))
 print(json.dumps({k: v for k, v in out.items() if k.startswith("_")}))
 for a in surfaces:

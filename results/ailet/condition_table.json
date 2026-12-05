@@ -340,5 +340,29 @@
   "rejected": 63.6,
   "cancelled": 59.2,
   "err_limit": 74.3
+ },
+ "_pooled_ci95": {
+  "accepted": [
+   94.2,
+   99.0
+  ],
+  "rejected": [
+   56.0,
+   70.8
+  ],
+  "cancelled": [
+   51.1,
+   67.9
+  ],
+  "err_limit": [
+   64.6,
+   82.8
+  ]
+ },
+ "_scenarios_per_group": {
+  "accepted": 32,
+  "rejected": 25,
+  "cancelled": 28,
+  "err_limit": 18
  }
 }

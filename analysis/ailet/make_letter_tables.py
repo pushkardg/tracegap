@@ -68,7 +68,7 @@ for k in t["order"]:
     cells = [f"{100 * c / n:.1f} [{lo:.0f}, {hi:.0f}]"]
     cells += [f1(cond[k][g]["pct"]) for g in ("accepted", "rejected", "cancelled", "err_limit")]
     cells += [f1(100 * sc / sn)]
-    name = f"\\texttt{{{k}}}" + ("$^\\ddagger$" if k in NOSTATUS else "")
+    name = f"\\texttt{{{k}}}" + ("$^\\ddagger$" if k in NOSTATUS else "") + ("$^\\dagger$" if k in NOARGS else "")
     rows.append(name + " & " + " & ".join(cells) + " \\\\")
 tab_main = "\n".join(rows) + "\n"
 
@@ -100,6 +100,11 @@ M("recallNoCThree", f1(cs["no_C3"]["recall_only_pass_pct"]))
 # conditions
 for g, name in (("accepted", "Accepted"), ("rejected", "Rejected"), ("cancelled", "Cancelled"), ("err_limit", "ErrLimit")):
     M(f"cond{name}", f1(cond["_pooled_pct"][g]))
+for g, name in (("accepted", "Accepted"), ("rejected", "Rejected"), ("cancelled", "Cancelled"), ("err_limit", "ErrLimit")):
+    M(f"cond{name}CI", "{:.1f}, {:.1f}".format(*cond["_pooled_ci95"][g]))
+sp = cond["_scenarios_per_group"].values()
+M("condScenMin", str(min(sp)))
+M("condScenMax", str(max(sp)))
 surf = [k for k in cond if not k.startswith("_")]
 M("condAccFull", WORDS[sum(cond[k]["accepted"]["pct"] == 100.0 for k in surf)])
 # supplementary
@@ -107,6 +112,7 @@ nj = sup["naive_success_judge"]["stable"]
 M("naiveAll", f1(nj["false_success_pct_of_all"]))
 M("naiveOfFailed", f1(nj["false_success_pct_of_those"]))
 M("naiveFailedCases", num(nj["cases_with_a_failed_or_unrun_call"]))
+M("naiveAllStress", f1(sup["naive_success_judge"]["stress"]["false_success_pct_of_all"]))
 M("naiveAllRan", f1(nj["false_success_pct_all_ran"]))
 M("naiveAllRanCases", num(nj["all_ran_cases_with_a_failed_call"]))
 M("macroFull", f1(sup["framework_macro_stable"]["full"]))
@@ -141,6 +147,11 @@ M("auditCurFwMin", pc(au["per_framework_budget_range"][0]))
 M("auditCurFwMax", pc(au["per_framework_budget_range"][1]))
 M("auditCurFwGapMin", pc(au["per_framework_gap_to_minimum_range"][0]))
 M("auditCurFwGapMax", pc(au["per_framework_gap_to_minimum_range"][1]))
+pf = J("audit.json")["per_framework"]
+M("auditPoolPyd", pc(pf["pydantic-ai"]["budget_for_90pct_recall"]))
+M("auditPoolPydMin", pc(pf["pydantic-ai"]["minimum_budget_for_90pct_recall"]))
+M("auditPoolAdk", pc(pf["google-adk"]["budget_for_90pct_recall"]))
+M("auditPoolAdkMin", pc(pf["google-adk"]["minimum_budget_for_90pct_recall"]))
 M("auditCurCalls", pc(au["gbt_calls_for_90pct"]))
 M("auditCurCallsMin", pc(au["minimum_calls_for_90pct"]))
 # paired comparison (T1)
@@ -186,6 +197,12 @@ M("etRaFlipsUnfaithful", num(rs_["flips_on_complete_unfaithful"]))
 M("etRaPassFailed", f1(rs_["pass_although_a_call_failed_pct"]))
 M("etDeCases", num(et["deepeval"]["stable"]["cases"]))
 M("etRaCases", num(rs_["cases"]))
+dx, dxs = et["deepeval"]["stable"]["vs_executed"], et["deepeval"]["stress"]["vs_executed"]
+M("etDeExecStable", f1(dx["fail_pct"]))
+M("etDeExecStress", f1(dxs["fail_pct"]))
+M("etDeDistortion", num(dx["flips_distortion"]))
+M("etDeDefinitional", num(dx["flips_definitional"]))
+M("etDeFlips", num(dx["flips_distortion"] + dx["flips_definitional"]))
 M("etDePassFailed", f1(et["deepeval"]["stable"]["pass_although_a_call_failed_pct"]))
 # replay
 rs = J("real_model/replay_synthetic.json")

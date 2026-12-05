@@ -1,0 +1,22 @@
+stable 3090 0.7456310679611651 stress 3570 0.5680672268907563
+mean of per-surface stable 0.7456310679611651 n per surface [('autogen/messages', 206), ('autogen/otel', 206)]
+
+surface  | C1 C2 C3 C4 C5 | complete&faithful% | faithful% | stable fail->ok
+autogen/messages              24.8   0.0  14.6   0.0   0.0   74.3  100.0 0
+autogen/otel                  11.7   0.0  14.6   0.0   0.0   77.7  100.0 0
+crewai/events                  0.0   0.0   0.0   0.0   0.0  100.0  100.0 0
+google-adk/events              0.0  22.3   0.0   0.0   0.0   66.0   66.0 0
+google-adk/otel                0.0   7.8   0.0   0.0   0.0   92.2  100.0 16
+langgraph/callbacks            0.0   0.0  22.3   0.0   0.0   77.7  100.0 0
+llamaindex/events              0.0   0.0   8.7   0.0   0.0   91.3  100.0 0
+llamaindex/openinference      11.7   0.0  22.3   0.0   0.0   69.9  100.0 0
+openai-agents/tracing          0.0   7.8  15.5   0.0   0.0   67.0   90.3 16
+pydantic-ai/history            7.8   0.0   4.9   0.0   0.0   83.0   90.3 0
+pydantic-ai/otel               0.0   0.0  19.4   0.0   0.0   80.6  100.0 0
+semantic-kernel/filters        0.0   0.0  33.0   0.0   0.0   67.0  100.0 0
+semantic-kernel/otel           0.0  11.7  33.0   0.0   0.0   60.2  100.0 24
+smolagents/memory             52.4   0.0  50.5   0.0   0.0   38.8  100.0 0
+smolagents/openinference      11.7   0.0  50.5   0.0   0.0   44.7  100.0 0
+
+fail->ok all: {'google-adk/otel': 20, 'openai-agents/tracing': 36, 'semantic-kernel/otel': 52}
+stable cases with no fidelity field checked: 461 [('autogen/otel', 206), ('autogen/messages', 45), ('openai-agents/tracing', 34), ('smolagents/memory', 34), ('langgraph/callbacks', 22)]

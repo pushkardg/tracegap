@@ -5,42 +5,42 @@ The style file: ACM-Reference-Format.bst
 Database file #1: refs.bib
 You've used 21 entries,
             2773 wiz_defined-function locations,
-            701 strings with 8393 characters,
-and the built_in function-call counts, 9613 in all, are:
-= -- 810
-> -- 667
+            702 strings with 8330 characters,
+and the built_in function-call counts, 9258 in all, are:
+= -- 780
+> -- 638
 < -- 15
-+ -- 229
-- -- 207
-* -- 741
-:= -- 1528
-add.period$ -- 66
++ -- 220
+- -- 198
+* -- 704
+:= -- 1486
+add.period$ -- 68
 call.type$ -- 21
-change.case$ -- 126
+change.case$ -- 123
 chr.to.int$ -- 20
 cite$ -- 42
-duplicate$ -- 419
-empty$ -- 744
-format.name$ -- 237
-if$ -- 1986
+duplicate$ -- 401
+empty$ -- 722
+format.name$ -- 228
+if$ -- 1905
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 17
-newline$ -- 116
+missing$ -- 16
+newline$ -- 118
 num.names$ -- 84
-pop$ -- 281
+pop$ -- 275
 preamble$ -- 1
-purify$ -- 106
+purify$ -- 103
 quote$ -- 0
-skip$ -- 336
+skip$ -- 319
 stack$ -- 0
-substring$ -- 199
-swap$ -- 36
-text.length$ -- 2
+substring$ -- 167
+swap$ -- 26
+text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 226
 warning$ -- 0
-while$ -- 76
+while$ -- 73
 width$ -- 0
-write$ -- 272
+write$ -- 275

@@ -28,6 +28,9 @@
   "accuracy_ceiling": 0.9956600361663652
  },
  "blind_T1_examples": [],
+ "full_T4_conflict_surfaces": [
+  "smolagents/memory"
+ ],
  "full_T4_examples": [
   {
    "ids": [

@@ -79,6 +79,7 @@ out["blind_T1_examples"] = [{"ids": df.iloc[bidx[k]].id.tolist(), "label_complet
 t4idx = defaultdict(list)
 for i, k in enumerate(fkeys):
     t4idx[k].append(i)
+out["full_T4_conflict_surfaces"] = sorted({"/".join(df.iloc[i].id.split("/")[2:4]) for k in c4 for i in t4idx[k]})
 out["full_T4_examples"] = [{"ids": df.iloc[t4idx[k]].id.tolist(), "call_status": [list(v) for v in df.iloc[t4idx[k]].label_call_status]} for k in c4]
 
 # Show what the conflicts are: which ids collide, with which labels

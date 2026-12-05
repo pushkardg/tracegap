@@ -27,3 +27,16 @@ The common cause of the cancellation spans: OpenTelemetry's `use_span` records o
 ## Before filing upstream
 
 Quick searches on 3–4 October 2026 found no existing report of these defects. One related decision exists: openai-agents-python #4073/#4191 deliberately keep `CancelledError` from marking the *agent* span. The OpenAI issue and PR texts address that directly. Search each project's issue tracker for "cancel" and "span" (or "CancellationToken") before filing, and link any existing issue instead of opening a duplicate. When filing, include the script, the version, and a link to the TraceGap scenario that found it (S17).
+
+## Found on current releases (5 December 2026)
+
+Each script runs on its own against the release named. TraceGap's Stable suite was rerun on the latest release of each framework the same day.
+
+| Script | Framework | Behaviour |
+|---|---|---|
+| `google_adk_failed_tool_span_no_call_id.py` | Google ADK 2.16.0 | The `execute_tool` span of a tool that raises has `gen_ai.tool.call.id = '<not specified>'`; a successful call carries the real id. `trace_tool_call` takes the id only from the response event, which is absent on error. |
+| `openai_agents_reused_call_id_no_span_error.py` | OpenAI Agents SDK 0.26.2 | A response that reuses a call id fails the run with `ModelBehaviorError`, but no span records an error. An unknown tool name is recorded on the turn span. |
+| `langgraph_unknown_tool_no_callbacks.py` | LangGraph 1.2.25 | `ToolNode` answers a call to an unknown tool with an error `ToolMessage` but fires no tool callback; a bad-argument call fires `on_tool_start` and `on_tool_error`. |
+| `pydantic_ai_unknown_tool_no_span.py` | Pydantic AI 2.54.0 and 2.79.0 | An unknown tool name produces no `execute_tool` span; a bad-argument call does. |
+| `otel_cancelled_span_status.py` | OpenTelemetry Python 1.46 | A span closed by `asyncio.CancelledError` ends with status UNSET and no event (by design: `use_span` handles only `Exception`). |
+| `deepeval_tool_correctness_needs_key.py` | DeepEval 4.3.7 | `ToolCorrectnessMetric()` fails without an OpenAI key, although its tool-call score is deterministic. |

@@ -1,0 +1,77 @@
+diff --git a/deepeval/metrics/tool_correctness/tool_correctness.py b/deepeval/metrics/tool_correctness/tool_correctness.py
+index bde7684..e9b1a93 100644
+--- a/deepeval/metrics/tool_correctness/tool_correctness.py
++++ b/deepeval/metrics/tool_correctness/tool_correctness.py
+@@ -103,15 +103,27 @@ class ToolCorrectnessMetric(BaseMetric):
+         self.available_tools = available_tools
+         self.threshold = 1 if strict_mode else threshold
+         self.eval_mode = resolve_eval_mode(eval_mode)
+-        self.model, self.using_native_model = initialize_model(
+-            model, self.eval_mode
+-        )
+-        self.system_one_model = initialize_system_one_model(
+-            system_one_model, self.eval_mode
+-        )
+-        self.evaluation_model = (
+-            self.model or self.system_one_model
+-        ).get_model_name()
++        if (
++            available_tools is None
++            and model is None
++            and system_one_model is None
++        ):
++            # Without available_tools the score is computed in code only (as in
++            # ConversationToolCorrectnessMetric), so don't require model credentials.
++            self.model = None
++            self.using_native_model = None
++            self.system_one_model = None
++            self.evaluation_model = None
++        else:
++            self.model, self.using_native_model = initialize_model(
++                model, self.eval_mode
++            )
++            self.system_one_model = initialize_system_one_model(
++                system_one_model, self.eval_mode
++            )
++            self.evaluation_model = (
++                self.model or self.system_one_model
++            ).get_model_name()
+         self.async_mode = async_mode
+         self.include_reason = include_reason
+         self.strict_mode = strict_mode
+diff --git a/tests/test_metrics/test_tool_correctness_without_key.py b/tests/test_metrics/test_tool_correctness_without_key.py
+new file mode 100644
+index 0000000..04fe0dc
+--- /dev/null
++++ b/tests/test_metrics/test_tool_correctness_without_key.py
+@@ -0,0 +1,30 @@
++import pytest
++
++from deepeval.metrics import ToolCorrectnessMetric
++from deepeval.test_case import LLMTestCase, ToolCall
++
++
++@pytest.fixture
++def no_openai_key(monkeypatch):
++    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
++
++
++def test_scores_without_model_credentials(no_openai_key):
++    metric = ToolCorrectnessMetric(async_mode=False)
++    assert metric.model is None
++    metric.measure(
++        LLMTestCase(
++            input="x",
++            actual_output="y",
++            tools_called=[ToolCall(name="search")],
++            expected_tools=[ToolCall(name="search"), ToolCall(name="fetch")],
++        ),
++        _show_indicator=False,
++    )
++    assert metric.score == 0.5
++    assert metric.success is True
++
++
++def test_available_tools_still_needs_a_model(no_openai_key):
++    with pytest.raises(Exception):
++        ToolCorrectnessMetric(available_tools=[ToolCall(name="search")])

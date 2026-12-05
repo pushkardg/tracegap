@@ -1,0 +1,105 @@
+diff --git a/src/agents/run_internal/turn_resolution.py b/src/agents/run_internal/turn_resolution.py
+index 4cd4ce7..9241804 100644
+--- a/src/agents/run_internal/turn_resolution.py
++++ b/src/agents/run_internal/turn_resolution.py
+@@ -125,7 +125,7 @@ from ..tool import (
+     get_function_tool_origin,
+ )
+ from ..tool_guardrails import ToolInputGuardrailResult, ToolOutputGuardrailResult
+-from ..tracing import AgentSpanData, Span, SpanError, handoff_span
++from ..tracing import AgentSpanData, Span, SpanError, get_current_span, handoff_span
+ from ..util import _coro, _error_tracing
+ from ..util._approvals import evaluate_needs_approval_setting
+ from ..util._asyncio_tasks import gather_with_cancel
+@@ -4044,6 +4044,19 @@ def _preflight_response_invocations_after_processing_error(
+             )
+ 
+ 
++def _record_invalid_tool_call_on_current_span(error: ModelBehaviorError) -> None:
++    """Record a rejected model response on the current span.
++
++    Some rejections (for example an unknown tool name) already attach a more specific
++    error before raising; those are kept.
++    """
++    span = get_current_span()
++    if span is not None and span.error is None:
++        _error_tracing.attach_error_to_current_span(
++            SpanError(message="Invalid tool call", data={"error": str(error)})
++        )
++
++
+ async def get_single_step_result_from_response(
+     *,
+     bindings: AgentBindings[TContext],
+@@ -4083,7 +4096,8 @@ async def get_single_step_result_from_response(
+                 else None
+             ),
+         )
+-    except ModelBehaviorError:
++    except ModelBehaviorError as error:
++        _record_invalid_tool_call_on_current_span(error)
+         _preflight_response_invocations_after_processing_error(
+             response=new_response,
+             all_tools=all_tools,
+@@ -4099,11 +4113,15 @@ async def get_single_step_result_from_response(
+         pre_step_items,
+         validate_invocations=False,
+     )
+-    skipped_raw_item_ids = _dedupe_processed_response_invocations(
+-        processed_response,
+-        context_wrapper=context_wrapper,
+-        existing_items=pre_step_items,
+-    )
++    try:
++        skipped_raw_item_ids = _dedupe_processed_response_invocations(
++            processed_response,
++            context_wrapper=context_wrapper,
++            existing_items=pre_step_items,
++        )
++    except ModelBehaviorError as error:
++        _record_invalid_tool_call_on_current_span(error)
++        raise
+ 
+     if after_invocation_validation is not None:
+         await after_invocation_validation(processed_response)
+diff --git a/tests/test_tracing_errors.py b/tests/test_tracing_errors.py
+index ef336e7..74396a3 100644
+--- a/tests/test_tracing_errors.py
++++ b/tests/test_tracing_errors.py
+@@ -769,3 +769,36 @@ def test_redacted_tracing_never_stringifies_the_exception():
+         "message": "Error in agent run",
+         "data": {"error": "Error details are redacted."},
+     }
++
++
++@pytest.mark.asyncio
++async def test_reused_tool_call_id_is_recorded_on_a_span():
++    model = ScriptedModel(emit_traces=True)
++    agent = Agent(
++        name="test_agent",
++        model=model,
++        tools=[get_function_tool("foo", "tool_result")],
++    )
++    model.extend(
++        [
++            [
++                get_function_tool_call("foo", json.dumps({"a": 1}), call_id="dup"),
++                get_function_tool_call("foo", json.dumps({"a": 2}), call_id="dup"),
++            ],
++            [get_text_message("done")],
++        ]
++    )
++
++    with pytest.raises(ModelBehaviorError, match="reused a tool call ID"):
++        await Runner.run(agent, input="first_test")
++
++    errors = [
++        exported["error"]
++        for span in SPAN_PROCESSOR_TESTING.get_ordered_spans(including_empty=True)
++        if (exported := span.export()) and exported.get("error")
++    ]
++    assert any(
++        error["message"] == "Invalid tool call"
++        and "reused a tool call ID" in error["data"]["error"]
++        for error in errors
++    ), errors

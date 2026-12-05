@@ -1,5 +1,5 @@
 diff --git a/python/semantic_kernel/functions/kernel_function.py b/python/semantic_kernel/functions/kernel_function.py
-index 15f2ab3..5c28f7d 100644
+index ac79b34..cb0a369 100644
 --- a/python/semantic_kernel/functions/kernel_function.py
 +++ b/python/semantic_kernel/functions/kernel_function.py
 @@ -1,5 +1,6 @@
@@ -9,7 +9,7 @@ index 15f2ab3..5c28f7d 100644
  import json
  import logging
  import time
-@@ -288,6 +289,11 @@ class KernelFunction(KernelBaseModel):
+@@ -289,6 +290,11 @@ class KernelFunction(KernelBaseModel):
                      current_span.set_attribute(TOOL_CALL_RESULT, result)
  
                  return function_context.result
@@ -21,7 +21,7 @@ index 15f2ab3..5c28f7d 100644
              except Exception as e:
                  self._handle_exception(current_span, e, attributes)
                  raise e
-@@ -370,6 +376,11 @@ class KernelFunction(KernelBaseModel):
+@@ -373,6 +379,11 @@ class KernelFunction(KernelBaseModel):
                      except Exception as e:
                          results.append(str(e))
                      current_span.set_attribute(TOOL_CALL_RESULT, json.dumps(results))
@@ -33,7 +33,7 @@ index 15f2ab3..5c28f7d 100644
              except Exception as e:
                  self._handle_exception(current_span, e, attributes)
                  raise e
-@@ -393,12 +404,12 @@ class KernelFunction(KernelBaseModel):
+@@ -396,12 +407,12 @@ class KernelFunction(KernelBaseModel):
              cop.metadata.plugin_name = plugin_name
          return cop
  
@@ -47,7 +47,7 @@ index 15f2ab3..5c28f7d 100644
 +            exception (BaseException): The exception, including asyncio.CancelledError.
              attributes (Attributes): The attributes to be modified.
          """
-         attributes[ERROR_TYPE] = type(exception).__name__
+         error_type = type(exception).__name__
 diff --git a/python/tests/unit/functions/test_kernel_function_cancellation_tracing.py b/python/tests/unit/functions/test_kernel_function_cancellation_tracing.py
 new file mode 100644
 index 0000000..cb69910

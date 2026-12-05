@@ -1,0 +1,124 @@
+diff --git a/src/google/adk/flows/llm_flows/tools/_caller.py b/src/google/adk/flows/llm_flows/tools/_caller.py
+index 08ebf5f..d47b695 100644
+--- a/src/google/adk/flows/llm_flows/tools/_caller.py
++++ b/src/google/adk/flows/llm_flows/tools/_caller.py
+@@ -668,7 +668,11 @@ async def _execute_single_prepared_call(
+     )
+ 
+   async with _instrumentation.record_tool_execution(
+-      tool, agent, function_args, invocation_context=invocation_context
++      tool,
++      agent,
++      function_args,
++      invocation_context=invocation_context,
++      function_call_id=tool_context.function_call_id,
+   ) as tel_ctx:
+     tel_ctx.function_response_event = await _run_with_trace()
+     tel_ctx.error_type = detected_error_type
+diff --git a/src/google/adk/telemetry/_instrumentation.py b/src/google/adk/telemetry/_instrumentation.py
+index 7b4654a..a800d0e 100644
+--- a/src/google/adk/telemetry/_instrumentation.py
++++ b/src/google/adk/telemetry/_instrumentation.py
+@@ -1017,6 +1017,7 @@ async def record_tool_execution(
+     agent: BaseAgent,
+     function_args: dict[str, object],
+     invocation_context: InvocationContext,
++    function_call_id: str | None = None,
+ ) -> AsyncIterator[ToolScope]:
+   """Unified context manager for consolidated tool execution telemetry."""
+   start_time = time.monotonic()
+@@ -1054,6 +1055,7 @@ async def record_tool_execution(
+             error=caught_error,
+             invocation_context=invocation_context,
+             error_type=tel_ctx.error_type,
++            function_call_id=function_call_id,
+         )
+         if response_event is not None and tel_ctx.response_source is not None:
+           record_response_source(
+diff --git a/src/google/adk/telemetry/tracing.py b/src/google/adk/telemetry/tracing.py
+index 85e27cd..9b05249 100644
+--- a/src/google/adk/telemetry/tracing.py
++++ b/src/google/adk/telemetry/tracing.py
+@@ -316,6 +316,7 @@ def trace_tool_call(
+     span: Span | None = None,
+     error_type: str | None = None,
+     invocation_context: InvocationContext | None = None,
++    function_call_id: str | None = None,
+ ) -> None:
+   """Traces tool call.
+ 
+@@ -331,6 +332,9 @@ def trace_tool_call(
+       also set (exception takes precedence).
+     invocation_context: Optional invocation context. Forwarded so its
+       ``run_config.telemetry`` overrides the env-var content toggle.
++    function_call_id: The id of the function call being executed. Used for
++      ``gen_ai.tool.call.id`` when there is no response event, for example
++      when the tool raised.
+   """
+   span = span or trace.get_current_span()
+   if not span.is_recording():
+@@ -392,7 +396,7 @@ def trace_tool_call(
+       span.set_attribute("gcp.vertex.agent.tool_call_args", "{}")
+ 
+   # Tracing tool response
+-  tool_call_id = "<not specified>"
++  tool_call_id = function_call_id or "<not specified>"
+   tool_response: str | dict[str, object] = "<not specified>"
+   has_response = False
+   if (
+diff --git a/tests/unittests/telemetry/test_spans.py b/tests/unittests/telemetry/test_spans.py
+index 8ae2694..0baabfe 100644
+--- a/tests/unittests/telemetry/test_spans.py
++++ b/tests/unittests/telemetry/test_spans.py
+@@ -83,6 +83,7 @@ from opentelemetry.semconv._incubating.attributes.gen_ai_attributes import GEN_A
+ from opentelemetry.semconv._incubating.attributes.gen_ai_attributes import GEN_AI_RESPONSE_MODEL
+ from opentelemetry.semconv._incubating.attributes.gen_ai_attributes import GEN_AI_SYSTEM
+ from opentelemetry.semconv._incubating.attributes.gen_ai_attributes import GEN_AI_SYSTEM_INSTRUCTIONS
++from opentelemetry.semconv._incubating.attributes.gen_ai_attributes import GEN_AI_TOOL_CALL_ID
+ from opentelemetry.semconv._incubating.attributes.gen_ai_attributes import GEN_AI_USAGE_INPUT_TOKENS
+ from opentelemetry.semconv._incubating.attributes.gen_ai_attributes import GEN_AI_USAGE_OUTPUT_TOKENS
+ from opentelemetry.semconv._incubating.attributes.user_attributes import USER_ID
+@@ -4183,3 +4184,43 @@ def test_trace_generate_content_result_sets_response_model(
+   mock_span_fixture.set_attribute.assert_any_call(
+       GEN_AI_RESPONSE_MODEL, 'gemini-2.5-flash-001'
+   )
++
++
++def test_trace_tool_call_uses_function_call_id_when_tool_raised(
++    monkeypatch, mock_span_fixture, mock_tool_fixture
++):
++  """A tool that raised has no response event; the call id must still be set."""
++  monkeypatch.setattr(
++      'opentelemetry.trace.get_current_span', lambda: mock_span_fixture
++  )
++
++  trace_tool_call(
++      tool=mock_tool_fixture,
++      args={},
++      function_response_event=None,
++      error=RuntimeError('boom'),
++      function_call_id='call-123',
++  )
++
++  mock_span_fixture.set_attribute.assert_any_call(
++      GEN_AI_TOOL_CALL_ID, 'call-123'
++  )
++
++
++def test_trace_tool_call_without_function_call_id_keeps_placeholder(
++    monkeypatch, mock_span_fixture, mock_tool_fixture
++):
++  monkeypatch.setattr(
++      'opentelemetry.trace.get_current_span', lambda: mock_span_fixture
++  )
++
++  trace_tool_call(
++      tool=mock_tool_fixture,
++      args={},
++      function_response_event=None,
++      error=RuntimeError('boom'),
++  )
++
++  mock_span_fixture.set_attribute.assert_any_call(
++      GEN_AI_TOOL_CALL_ID, '<not specified>'
++  )

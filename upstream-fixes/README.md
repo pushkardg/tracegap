@@ -1,6 +1,6 @@
 # Upstream fixes
 
-Five patches for defects TraceGap found. Each was checked in two ways:
+Patches for defects TraceGap found. The first five are described just below; six more were added on 5 December 2026 (see the end of this file). Each was checked in two ways:
 
 1. **The project's own tests.** The new regression test fails on current `main` and passes with the fix, and the surrounding suite shows no new failures.
 2. **TraceGap.** The affected scenarios fail with the released version and pass with the patched version.
@@ -11,7 +11,7 @@ All five were prepared on 3–4 October 2026 against each project's `main`.
 |---|---|---|---|
 | `openai-agents-cancelled-tool-span.patch` | openai-agents-python `81f0ccf` (0.23.1) | A cancelled function tool closes its span with no error | S17 |
 | `autogen-assistant-agent-tool-cancellation.patch` | autogen `027ecf0` (0.7.5) | (a) `run()` hangs after a `CancellationToken` cancel during a tool; (b) an in-flight tool keeps running after the run task is cancelled; (c) `trace_tool_span` leaves a cancelled tool span unset (successful-looking) | S17 (OTel); the orphaned tool no longer runs |
-| `semantic-kernel-cancelled-function-span.patch` | semantic-kernel `9974625` (1.44.1) | `KernelFunction.invoke` / `invoke_stream` leave a cancelled function's span unset | S17 |
+| `semantic-kernel-cancelled-function-span.patch` | semantic-kernel `36dae39` (rebased 5 Dec 2026; first written for `9974625`, 1.44.1) | `KernelFunction.invoke` / `invoke_stream` leave a cancelled function's span unset | S17 |
 | `google-adk-cancelled-tool-span.patch` | adk-python `51dbf89` (2.11.0) | `record_tool_execution` leaves a cancelled tool's span unset, including siblings cancelled when one parallel call fails | S07, S17 |
 | `smolagents-memory-failed-step-tool-calls.patch` | smolagents `c30b115` (1.27.0.dev0) | A step whose tool calls include one failure records no tool calls in memory, so successful calls vanish too | S05, S06, S07 |
 
@@ -30,6 +30,21 @@ Four of the five leave a cancelled tool's span without an error. In Semantic Ker
 
 Linting: ruff (OpenAI, AutoGen, Semantic Kernel, smolagents) and pyink with isort (ADK) are clean on the changed lines. Formatting issues that already exist elsewhere in those files were left alone. Not run: each project's full CI wrapper, and type checkers (pyright, mypy). Run those before ticking the checkboxes.
 
+## Added 5 December 2026
+
+Each patch below was written against the project's `main` on 5 December 2026. Its new test fails without the fix and passes with it, and the surrounding suite shows the same results with and without the patch apart from the new tests.
+
+| Patch | Project (base) | Fixes | Check |
+|---|---|---|---|
+| `google-adk-failed-tool-span-call-id.patch` | adk-python `b454d28` (2.16.0) | The `execute_tool` span of a tool that raises gets `gen_ai.tool.call.id = "<not specified>"`. The id now comes from `tool_context.function_call_id` when there is no response event. | `tests/unittests/telemetry` and `tests/unittests/flows`: all pass. `findings/google_adk_failed_tool_span_no_call_id.py` prints the real id. |
+| `openai-agents-reused-call-id-span-error.patch` | openai-agents-python `f5b9a6e` (0.26.2) | A response that reuses a tool call ID fails the run, but no span records an error. The turn span now gets `SpanError("Invalid tool call")`, unless a more specific error (such as "Tool not found") is already there. | Full suite: 10,317 passed with the patch, 10,316 without; the same 65 failures and 135 errors (optional extras not installed) either way. |
+| `langgraph-unknown-tool-callbacks.patch` | langgraph `1947e3b` (prebuilt) | `ToolNode` fires no tool callbacks for a call to an unknown tool. It now fires `on_tool_start` and `on_tool_error` (with `tool_call_id`), sync and async. | `libs/prebuilt/tests`: 248 passed with the patch, 246 without; the same 19 failures either way (installed langchain-core differs from the lockfile). |
+| `semantic-kernel-rejected-function-call-span.patch` | semantic-kernel `36dae39` (1.47.0) | Calls to an unknown function, or with missing or malformed arguments, leave no span. They now get an error `execute_tool` span with `error.type` `function_not_found` or `invalid_arguments`. Applies together with the cancellation patch above. | `tests/unit/kernel`, `functions`, `telemetry`: 352 passed. `agents`, `processes`, `connectors/ai`: identical with and without (17 failed, 77 errors from optional connectors). TraceGap S08 and S10 now pass on `semantic-kernel/otel`. |
+| `deepeval-tool-correctness-without-model.patch` | deepeval `65ccce3` (4.3.7) | `ToolCorrectnessMetric()` needs an OpenAI key although, without `available_tools`, its score is computed in code. It now skips model setup in that case, as `ConversationToolCorrectnessMetric` already does. | Tool-correctness, eval-mode and system-one tests: 263 passed. The new test passes with no key set. |
+| `opentelemetry-python-use-span-cancellation-docs.patch` | opentelemetry-python `8a41740` | Documentation only: notes in `use_span` that `BaseException`s such as `asyncio.CancelledError` are not recorded, so a cancelled span ends `UNSET`. Related to the open issue #4484. | Docstring change; module parses. |
+
+The earlier `smolagents-memory-failed-step-tool-calls.patch` still applies to smolagents `main` (`c2398dd`). With it, TraceGap S05, S06, S08, S09 and S10 pass on `smolagents/memory`: recording the calls before running them also keeps calls to unknown tools and calls with bad arguments in memory.
+
 ## Applying a patch
 
-From the root of a checkout of the project at the base commit listed above, run `git apply <patch>`, then the project's own tests. These patches are offered as-is for anyone who wants to apply them; no issues or pull requests have been opened upstream.
+From the root of a checkout of the project at the base commit listed above, run `git apply <patch>`, then the project's own tests. These patches are offered as-is for anyone who wants to apply them. They are linked from issue reports; no pull requests have been opened.

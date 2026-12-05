@@ -1,0 +1,150 @@
+diff --git a/libs/prebuilt/langgraph/prebuilt/tool_node.py b/libs/prebuilt/langgraph/prebuilt/tool_node.py
+index ddc5a22..cabbd2d 100644
+--- a/libs/prebuilt/langgraph/prebuilt/tool_node.py
++++ b/libs/prebuilt/langgraph/prebuilt/tool_node.py
+@@ -70,6 +70,8 @@ from langchain_core.messages import (
+ )
+ from langchain_core.runnables.config import (
+     RunnableConfig,
++    get_async_callback_manager_for_config,
++    get_callback_manager_for_config,
+     get_config_list,
+     get_executor_for_config,
+ )
+@@ -966,6 +968,7 @@ class ToolNode(RunnableCallable):
+         # Validate tool exists when we actually need to execute it
+         if tool is None:
+             if invalid_tool_message := self._validate_tool_call(call):
++                self._report_invalid_tool_call(call, invalid_tool_message, config)
+                 return invalid_tool_message
+             # This should never happen if validation works correctly
+             msg = f"Tool {call['name']} is not registered with ToolNode"
+@@ -1126,6 +1129,9 @@ class ToolNode(RunnableCallable):
+         # Validate tool exists when we actually need to execute it
+         if tool is None:
+             if invalid_tool_message := self._validate_tool_call(call):
++                await self._areport_invalid_tool_call(
++                    call, invalid_tool_message, config
++                )
+                 return invalid_tool_message
+             # This should never happen if validation works correctly
+             msg = f"Tool {call['name']} is not registered with ToolNode"
+@@ -1313,6 +1319,44 @@ class ToolNode(RunnableCallable):
+         tool_calls = list(latest_ai_message.tool_calls)
+         return tool_calls, input_type
+ 
++    @staticmethod
++    def _report_invalid_tool_call(
++        call: ToolCall, message: ToolMessage, config: RunnableConfig
++    ) -> None:
++        """Report a call to an unknown tool to callback handlers.
++
++        No tool runs, so `BaseTool` never fires its callbacks. Firing
++        `on_tool_start` and `on_tool_error` here lets tracers see the rejected
++        call the same way they see a call that failed validation.
++        """
++        run_manager = get_callback_manager_for_config(config).on_tool_start(
++            {"name": call["name"], "description": ""},
++            str(call["args"]),
++            name=call["name"],
++            inputs=call["args"],
++            tool_call_id=call["id"],
++        )
++        run_manager.on_tool_error(
++            ToolException(message.content), tool_call_id=call["id"]
++        )
++
++    @staticmethod
++    async def _areport_invalid_tool_call(
++        call: ToolCall, message: ToolMessage, config: RunnableConfig
++    ) -> None:
++        """Async version of `_report_invalid_tool_call`."""
++        callback_manager = get_async_callback_manager_for_config(config)
++        run_manager = await callback_manager.on_tool_start(
++            {"name": call["name"], "description": ""},
++            str(call["args"]),
++            name=call["name"],
++            inputs=call["args"],
++            tool_call_id=call["id"],
++        )
++        await run_manager.on_tool_error(
++            ToolException(message.content), tool_call_id=call["id"]
++        )
++
+     def _validate_tool_call(self, call: ToolCall) -> ToolMessage | None:
+         requested_tool = call["name"]
+         if requested_tool not in self.tools_by_name:
+diff --git a/libs/prebuilt/tests/test_tool_node.py b/libs/prebuilt/tests/test_tool_node.py
+index 8be5282..3ee6235 100644
+--- a/libs/prebuilt/tests/test_tool_node.py
++++ b/libs/prebuilt/tests/test_tool_node.py
+@@ -14,6 +14,7 @@ from typing import (
+ from unittest.mock import Mock
+ 
+ import pytest
++from langchain_core.callbacks import BaseCallbackHandler
+ from langchain_core.messages import (
+     AIMessage,
+     AnyMessage,
+@@ -596,6 +597,61 @@ def test_tool_node_incorrect_tool_name() -> None:
+     assert tool_message.tool_call_id == "some 0"
+ 
+ 
++class _ToolEventLog(BaseCallbackHandler):
++    def __init__(self) -> None:
++        self.events: list[tuple] = []
++
++    def on_tool_start(self, serialized, input_str, **kwargs) -> None:
++        self.events.append(("start", serialized["name"], kwargs.get("tool_call_id")))
++
++    def on_tool_end(self, output, **kwargs) -> None:
++        self.events.append(("end",))
++
++    def on_tool_error(self, error, **kwargs) -> None:
++        self.events.append(("error", type(error).__name__, kwargs.get("tool_call_id")))
++
++
++def _incorrect_tool_call_input() -> dict:
++    return {
++        "messages": [
++            AIMessage(
++                "hi?",
++                tool_calls=[{"name": "tool3", "args": {"x": 1}, "id": "some 0"}],
++            )
++        ]
++    }
++
++
++def test_tool_node_incorrect_tool_name_fires_tool_callbacks() -> None:
++    log = _ToolEventLog()
++    config = _create_config_with_runtime()
++    config["callbacks"] = [log]
++    result = ToolNode([tool1, tool2]).invoke(
++        _incorrect_tool_call_input(), config=config
++    )
++
++    assert result["messages"][-1].status == "error"
++    assert log.events == [
++        ("start", "tool3", "some 0"),
++        ("error", "ToolException", "some 0"),
++    ]
++
++
++async def test_tool_node_incorrect_tool_name_fires_tool_callbacks_async() -> None:
++    log = _ToolEventLog()
++    config = _create_config_with_runtime()
++    config["callbacks"] = [log]
++    result = await ToolNode([tool1, tool2]).ainvoke(
++        _incorrect_tool_call_input(), config=config
++    )
++
++    assert result["messages"][-1].status == "error"
++    assert log.events == [
++        ("start", "tool3", "some 0"),
++        ("error", "ToolException", "some 0"),
++    ]
++
++
+ def test_tool_node_node_interrupt() -> None:
+     def tool_interrupt(some_val: int) -> None:
+         """Tool docstring."""

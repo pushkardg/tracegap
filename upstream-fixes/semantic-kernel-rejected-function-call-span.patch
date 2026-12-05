@@ -1,0 +1,166 @@
+diff --git a/python/semantic_kernel/kernel.py b/python/semantic_kernel/kernel.py
+index 359cceb..13a45f8 100644
+--- a/python/semantic_kernel/kernel.py
++++ b/python/semantic_kernel/kernel.py
+@@ -324,6 +324,14 @@ class Kernel(KernelFilterExtension, KernelFunctionExtension, KernelServicesExten
+                         output_function_result[choice.choice_index] += choice
+             yield FunctionResult(function=function.metadata, value=output_function_result)
+ 
++    @staticmethod
++    def _record_rejected_function_call(function_call: FunctionCallContent, reason: str, error_type: str) -> None:
++        """Emit an error `execute_tool` span for a function call that was rejected before it ran."""
++        from semantic_kernel.functions.kernel_function import tracer
++        from semantic_kernel.utils.telemetry.model_diagnostics.function_tracer import record_rejected_function_call
++
++        record_rejected_function_call(tracer, function_call.name, function_call.id, reason, error_type)
++
+     async def invoke_function_call(
+         self,
+         function_call: FunctionCallContent,
+@@ -366,6 +374,7 @@ class Kernel(KernelFilterExtension, KernelFunctionExtension, KernelServicesExten
+                 ),
+             )
+             chat_history.add_message(message=frc.to_chat_message_content())
++            self._record_rejected_function_call(function_call, str(exc), "function_not_found")
+             return None
+ 
+         args_cloned = copy(arguments) if arguments else KernelArguments()
+@@ -399,6 +408,7 @@ class Kernel(KernelFilterExtension, KernelFunctionExtension, KernelServicesExten
+                     result=msg,
+                 )
+                 chat_history.add_message(message=frc.to_chat_message_content())
++                self._record_rejected_function_call(function_call, msg, "invalid_arguments")
+                 return None
+ 
+             if parsed_args:
+@@ -410,6 +420,7 @@ class Kernel(KernelFilterExtension, KernelFunctionExtension, KernelServicesExten
+                 result="The tool call arguments are malformed. Arguments must be in JSON format. Please try again.",
+             )
+             chat_history.add_message(message=frc.to_chat_message_content())
++            self._record_rejected_function_call(function_call, str(exc), "invalid_arguments")
+             return None
+ 
+         num_required_func_params = len([param for param in function_to_call.parameters if param.is_required])
+@@ -426,6 +437,7 @@ class Kernel(KernelFilterExtension, KernelFunctionExtension, KernelServicesExten
+                 result=msg,
+             )
+             chat_history.add_message(message=frc.to_chat_message_content())
++            self._record_rejected_function_call(function_call, msg, "invalid_arguments")
+             return None
+ 
+         logger.info("Calling %s function.", function_call.name)
+diff --git a/python/semantic_kernel/utils/telemetry/model_diagnostics/function_tracer.py b/python/semantic_kernel/utils/telemetry/model_diagnostics/function_tracer.py
+index abe7fb7..09f9a08 100644
+--- a/python/semantic_kernel/utils/telemetry/model_diagnostics/function_tracer.py
++++ b/python/semantic_kernel/utils/telemetry/model_diagnostics/function_tracer.py
+@@ -3,9 +3,11 @@
+ from typing import TYPE_CHECKING, Any
+ 
+ from opentelemetry import trace
++from opentelemetry.trace import StatusCode
+ 
+ from semantic_kernel.utils.feature_stage_decorator import experimental
+ from semantic_kernel.utils.telemetry.model_diagnostics.gen_ai_attributes import (
++    ERROR_TYPE,
+     OPERATION,
+     TOOL_CALL_ID,
+     TOOL_DESCRIPTION,
+@@ -68,3 +70,39 @@ def start_as_current_span(
+         record_exception=False,
+         set_status_on_exception=False,
+     )
++
++
++def record_rejected_function_call(
++    tracer: trace.Tracer,
++    function_name: str | None,
++    tool_call_id: str | None,
++    reason: str,
++    error_type: str,
++) -> None:
++    """Record a function call that was rejected before the function ran.
++
++    The call never reaches `KernelFunction.invoke`, so no `execute_tool` span would exist for it.
++    This emits a zero-length span with an error status so the attempt is visible in traces.
++
++    Args:
++        tracer (trace.Tracer): The OpenTelemetry tracer to use.
++        function_name (str | None): The function name the model asked for.
++        tool_call_id (str | None): The id of the tool call, if any.
++        reason (str): Why the call was rejected.
++        error_type (str): A short, low-cardinality error type, e.g. "function_not_found".
++    """
++    name = function_name or "unknown"
++    attributes: dict[str, Any] = {
++        OPERATION: OPERATION_NAME,
++        TOOL_NAME: name,
++        ERROR_TYPE: error_type,
++    }
++    if tool_call_id:
++        attributes[TOOL_CALL_ID] = tool_call_id
++    with tracer.start_as_current_span(
++        f"{OPERATION_NAME} {name}",
++        attributes=attributes,
++        record_exception=False,
++        set_status_on_exception=False,
++    ) as span:
++        span.set_status(StatusCode.ERROR, reason)
+diff --git a/python/tests/unit/kernel/test_kernel.py b/python/tests/unit/kernel/test_kernel.py
+index 77df780..e22fc9c 100644
+--- a/python/tests/unit/kernel/test_kernel.py
++++ b/python/tests/unit/kernel/test_kernel.py
+@@ -1328,3 +1328,54 @@ def test_kernel_clone(
+ 
+ 
+ # endregion
++
++
++@pytest.fixture
++def tool_span_exporter():
++    from opentelemetry.sdk.trace import TracerProvider
++    from opentelemetry.sdk.trace.export import SimpleSpanProcessor
++    from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
++
++    exporter = InMemorySpanExporter()
++    provider = TracerProvider()
++    provider.add_span_processor(SimpleSpanProcessor(exporter))
++    with patch("semantic_kernel.functions.kernel_function.tracer", provider.get_tracer("test")):
++        yield exporter
++
++
++@pytest.mark.parametrize(
++    ("name", "arguments", "error_type"),
++    [
++        ("math-add", '{"a": 1, "b": 2}', None),
++        ("math-no_such_function", "{}", "function_not_found"),
++        ("math-add", '{"a": 1}', "invalid_arguments"),
++    ],
++    ids=["executed", "unknown_function", "missing_argument"],
++)
++async def test_invoke_function_call_emits_execute_tool_span(
++    kernel: Kernel, tool_span_exporter, name, arguments, error_type
++):
++    class MathPlugin:
++        @kernel_function
++        def add(self, a: int, b: int) -> int:
++            return a + b
++
++    kernel.add_plugin(MathPlugin(), "math")
++    call = FunctionCallContent(id="call-1", name=name, arguments=arguments)
++
++    await kernel.invoke_function_call(
++        function_call=call,
++        chat_history=ChatHistory(),
++        function_behavior=FunctionChoiceBehavior.Auto(),
++    )
++
++    spans = [s for s in tool_span_exporter.get_finished_spans() if s.name.startswith("execute_tool")]
++    assert len(spans) == 1
++    span = spans[0]
++    assert span.attributes["gen_ai.tool.call.id"] == "call-1"
++    if error_type is None:
++        assert span.status.status_code.name != "ERROR"
++    else:
++        assert span.status.status_code.name == "ERROR"
++        assert span.attributes["error.type"] == error_type
++        assert span.attributes["gen_ai.tool.name"] == name

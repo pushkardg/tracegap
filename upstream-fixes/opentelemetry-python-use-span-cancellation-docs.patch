@@ -1,0 +1,22 @@
+diff --git a/opentelemetry-api/src/opentelemetry/trace/__init__.py b/opentelemetry-api/src/opentelemetry/trace/__init__.py
+index 989bc73..fe666b4 100644
+--- a/opentelemetry-api/src/opentelemetry/trace/__init__.py
++++ b/opentelemetry-api/src/opentelemetry/trace/__init__.py
+@@ -627,6 +627,17 @@ def use_span(
+             be automatically set to ERROR when an uncaught exception is
+             raised in the span with block. The span status won't be set by
+             this mechanism if it was previously set manually.
++
++    Note:
++        Only exceptions that inherit from ``Exception`` are recorded and set
++        the status. Exceptions that inherit only from ``BaseException`` are
++        neither recorded nor reflected in the status. This includes
++        ``asyncio.CancelledError``, so a span whose work is cancelled ends
++        with status ``UNSET`` and no event, which looks the same as a span
++        that completed. Code that needs to tell the two apart should catch
++        the cancellation inside the ``with`` block and record it, for example
++        with ``span.record_exception(exc)`` or a span attribute, before
++        re-raising.
+     """
+     try:
+         token = context_api.attach(context_api.set_value(_SPAN_KEY, span))

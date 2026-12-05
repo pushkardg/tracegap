@@ -100,7 +100,7 @@ body = body[body.index("\\maketitle") + len("\\maketitle"):]
 body = body.replace("\\bibliographystyle{ACM-Reference-Format}\n\\bibliography{refs}", "")
 
 # ---- figure
-body = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", r"\\includegraphics[width=4.8in]{fig1.png}", body, flags=re.S)
+body = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", r"\\includegraphics[width=3.7in]{fig1.png}", body, flags=re.S)
 
 # ---- numbering of sections, tables, figures; resolve \ref
 labels, sec = {}, 0

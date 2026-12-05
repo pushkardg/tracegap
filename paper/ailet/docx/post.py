@@ -10,6 +10,21 @@ files = {n: z.read(n) for n in z.namelist()}
 st = files["word/styles.xml"].decode()
 st = re.sub(r'<w:color [^>]*/>', '<w:color w:val="000000"/>', st)
 st = re.sub(r'(<w:rFonts )[^>]*/>', r'\1w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/>', st)
+def restyle(st, sid, before, after, size):
+    m = re.search(r'<w:style [^>]*w:styleId="%s".*?</w:style>' % sid, st, re.S)
+    blk = m.group(0)
+    blk = re.sub(r'<w:spacing [^>]*/>', f'<w:spacing w:before="{before}" w:after="{after}" />', blk, count=1)
+    blk = re.sub(r'<w:sz w:val="\d+" ?/>', f'<w:sz w:val="{size}"/>', blk)
+    blk = re.sub(r'<w:szCs w:val="\d+" ?/>', f'<w:szCs w:val="{size}"/>', blk)
+    if "<w:sz " not in blk:
+        blk = blk.replace("</w:rPr>", f'<w:sz w:val="{size}"/><w:szCs w:val="{size}"/></w:rPr>', 1)
+    return st.replace(m.group(0), blk)
+
+
+st = restyle(st, "Heading1", 220, 60, 26)   # 13 pt section headings
+st = restyle(st, "Title", 0, 120, 32)       # 16 pt title
+st = restyle(st, "AbstractTitle", 120, 0, 20)
+st = restyle(st, "Abstract", 60, 160, 20)
 files["word/styles.xml"] = st.encode()
 
 doc = files["word/document.xml"].decode()

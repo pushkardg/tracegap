@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: tracegap_ailet.aux
 The style file: ACM-Reference-Format.bst
 Database file #1: refs.bib
-You've used 21 entries,
+You've used 19 entries,
             2773 wiz_defined-function locations,
-            702 strings with 8330 characters,
-and the built_in function-call counts, 9258 in all, are:
-= -- 780
-> -- 638
-< -- 15
-+ -- 220
-- -- 198
-* -- 704
-:= -- 1486
-add.period$ -- 68
-call.type$ -- 21
-change.case$ -- 123
-chr.to.int$ -- 20
-cite$ -- 42
-duplicate$ -- 401
-empty$ -- 722
-format.name$ -- 228
-if$ -- 1905
+            687 strings with 7788 characters,
+and the built_in function-call counts, 8127 in all, are:
+= -- 680
+> -- 542
+< -- 13
++ -- 188
+- -- 168
+* -- 598
+:= -- 1299
+add.period$ -- 60
+call.type$ -- 19
+change.case$ -- 107
+chr.to.int$ -- 18
+cite$ -- 38
+duplicate$ -- 364
+empty$ -- 658
+format.name$ -- 194
+if$ -- 1680
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 16
-newline$ -- 118
-num.names$ -- 84
-pop$ -- 275
+missing$ -- 15
+newline$ -- 106
+num.names$ -- 76
+pop$ -- 250
 preamble$ -- 1
-purify$ -- 103
+purify$ -- 89
 quote$ -- 0
-skip$ -- 319
+skip$ -- 285
 stack$ -- 0
-substring$ -- 167
-swap$ -- 26
-text.length$ -- 1
+substring$ -- 138
+swap$ -- 24
+text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 226
+type$ -- 204
 warning$ -- 0
-while$ -- 73
+while$ -- 65
 width$ -- 0
-write$ -- 275
+write$ -- 245

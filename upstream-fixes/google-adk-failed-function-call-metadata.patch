@@ -1,0 +1,212 @@
+diff --git a/src/google/adk/events/event.py b/src/google/adk/events/event.py
+index 2b44af2..9ad905e 100644
+--- a/src/google/adk/events/event.py
++++ b/src/google/adk/events/event.py
+@@ -42,6 +42,15 @@ declare a non-empty ``BaseTool.title``. Its value is a ``dict[str, str]`` of
+ string literal.
+ """
+ 
++FAILED_FUNCTION_CALL_METADATA_KEY = 'adk:failed_function_call'
++"""``Event.custom_metadata`` key identifying the function call that failed.
++
++Populated on the error event emitted when a tool raises and no
++``on_tool_error_callback`` handles the error. Its value is a ``dict`` with
++``function_call_id`` and ``tool_name``, so the error can be matched to the
++function call that caused it, e.g. when a response contains several calls.
++"""
++
+ 
+ ### BEGIN_GENERATED_CODE: NodeInfo
+ ### Do not edit, code generation overwrites it.
+diff --git a/src/google/adk/flows/llm_flows/tools/_caller.py b/src/google/adk/flows/llm_flows/tools/_caller.py
+index d47b695..359453a 100644
+--- a/src/google/adk/flows/llm_flows/tools/_caller.py
++++ b/src/google/adk/flows/llm_flows/tools/_caller.py
+@@ -610,6 +610,11 @@ async def _execute_single_prepared_call(
+           function_response = error_response
+           response_source = 'on_tool_error_callback'
+         else:
++          _tool_error_handler.mark_failed_function_call(
++              tool_error,
++              function_call_id=tool_context.function_call_id,
++              tool_name=tool.name,
++          )
+           raise tool_error
+ 
+     # Step 4: Check if plugin after_tool_callback overrides the function
+diff --git a/src/google/adk/flows/llm_flows/tools/_error_handler.py b/src/google/adk/flows/llm_flows/tools/_error_handler.py
+index 44f327f..41d2f17 100644
+--- a/src/google/adk/flows/llm_flows/tools/_error_handler.py
++++ b/src/google/adk/flows/llm_flows/tools/_error_handler.py
+@@ -37,6 +37,37 @@ if TYPE_CHECKING:
+ logger = logging.getLogger('google_adk.' + __name__)
+ 
+ 
++_FAILED_FUNCTION_CALL_ATTR = '_adk_failed_function_call'
++
++
++def mark_failed_function_call(
++    error: BaseException, *, function_call_id: str | None, tool_name: str
++) -> None:
++  """Records on ``error`` which function call raised it.
++
++  The error event is built later, where the call is no longer known. The
++  innermost call wins, so an error raised inside a nested agent tool keeps the
++  call that actually failed.
++  """
++  if getattr(error, _FAILED_FUNCTION_CALL_ATTR, None) is not None:
++    return
++  try:
++    setattr(
++        error,
++        _FAILED_FUNCTION_CALL_ATTR,
++        {'function_call_id': function_call_id, 'tool_name': tool_name},
++    )
++  except (AttributeError, TypeError):
++    # Some exception types do not accept new attributes.
++    pass
++
++
++def failed_function_call(error: BaseException) -> dict[str, Any] | None:
++  """Returns the function call recorded by ``mark_failed_function_call``."""
++  value = getattr(error, _FAILED_FUNCTION_CALL_ATTR, None)
++  return dict(value) if isinstance(value, dict) else None
++
++
+ def detect_error_type_for_telemetry(
+     tool: BaseTool,
+     tool_context: ToolContext,
+diff --git a/src/google/adk/workflow/_node_runner.py b/src/google/adk/workflow/_node_runner.py
+index c84b645..5fa1378 100644
+--- a/src/google/adk/workflow/_node_runner.py
++++ b/src/google/adk/workflow/_node_runner.py
+@@ -200,6 +200,8 @@ class NodeRunner:
+           self._reset_dynamic_children_for_retry(ctx, counters_at_start)
+         else:
+           from ..events.event import Event
++          from ..events.event import FAILED_FUNCTION_CALL_METADATA_KEY
++          from ..flows.llm_flows.tools import _error_handler
+ 
+           logger.exception("Node execution failed with exception")
+           # Prefer the API's own canonical status (e.g. "PERMISSION_DENIED") over
+@@ -213,6 +215,12 @@ class NodeRunner:
+               else type(e).__name__,
+               error_message=str(e),
+           )
++          if (
++              failed_call := _error_handler.failed_function_call(e)
++          ) is not None:
++            error_event.custom_metadata = {
++                FAILED_FUNCTION_CALL_METADATA_KEY: failed_call
++            }
+           await self._enqueue_event(error_event, ctx)
+ 
+           if not await self._attempt_retry(e, attempt_count):
+diff --git a/tests/unittests/flows/llm_flows/test_failed_function_call_metadata.py b/tests/unittests/flows/llm_flows/test_failed_function_call_metadata.py
+new file mode 100644
+index 0000000..b36f59e
+--- /dev/null
++++ b/tests/unittests/flows/llm_flows/test_failed_function_call_metadata.py
+@@ -0,0 +1,102 @@
++# Copyright 2026 Google LLC
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++
++"""The error event for a failed tool identifies the function call that failed."""
++
++from google.adk.agents.llm_agent import Agent
++from google.adk.events.event import FAILED_FUNCTION_CALL_METADATA_KEY
++from google.adk.flows.llm_flows.tools._error_handler import failed_function_call
++from google.adk.flows.llm_flows.tools._error_handler import mark_failed_function_call
++from google.adk.runners import InMemoryRunner
++from google.genai import types
++import pytest
++
++from ... import testing_utils
++
++
++def lookup(city: str) -> str:
++  """Looks up a city."""
++  if city == 'nowhere':
++    raise RuntimeError('unknown city')
++  return f'found {city}'
++
++
++async def _run_and_collect_error_events(calls: list[types.Part]):
++  model = testing_utils.MockModel.create(responses=[calls, 'done'])
++  agent = Agent(name='agent', model=model, tools=[lookup])
++  runner = InMemoryRunner(agent=agent, app_name='app')
++  session = await runner.session_service.create_session(
++      app_name='app', user_id='user'
++  )
++  with pytest.raises(RuntimeError, match='unknown city'):
++    async for _ in runner.run_async(
++        user_id='user',
++        session_id=session.id,
++        new_message=types.UserContent('go'),
++    ):
++      pass
++  session = await runner.session_service.get_session(
++      app_name='app', user_id='user', session_id=session.id
++  )
++  return [event for event in session.events if event.error_code]
++
++
++def _call(call_id: str, city: str) -> types.Part:
++  return types.Part(
++      function_call=types.FunctionCall(
++          id=call_id, name='lookup', args={'city': city}
++      )
++  )
++
++
++@pytest.mark.asyncio
++async def test_error_event_identifies_failed_function_call():
++  error_events = await _run_and_collect_error_events(
++      [_call('call-1', 'nowhere')]
++  )
++
++  assert len(error_events) == 1
++  assert error_events[0].error_code == 'RuntimeError'
++  assert error_events[0].custom_metadata == {
++      FAILED_FUNCTION_CALL_METADATA_KEY: {
++          'function_call_id': 'call-1',
++          'tool_name': 'lookup',
++      }
++  }
++
++
++@pytest.mark.asyncio
++async def test_error_event_identifies_which_of_several_calls_failed():
++  error_events = await _run_and_collect_error_events(
++      [_call('call-1', 'paris'), _call('call-2', 'nowhere')]
++  )
++
++  assert len(error_events) == 1
++  failed = error_events[0].custom_metadata[FAILED_FUNCTION_CALL_METADATA_KEY]
++  assert failed['function_call_id'] == 'call-2'
++
++
++def test_innermost_failed_call_is_kept():
++  error = RuntimeError('boom')
++  mark_failed_function_call(error, function_call_id='inner', tool_name='a')
++  mark_failed_function_call(error, function_call_id='outer', tool_name='b')
++
++  assert failed_function_call(error) == {
++      'function_call_id': 'inner',
++      'tool_name': 'a',
++  }
++
++
++def test_unmarked_error_has_no_failed_call():
++  assert failed_function_call(RuntimeError('boom')) is None

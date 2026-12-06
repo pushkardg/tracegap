@@ -40,3 +40,5 @@ Each script runs on its own against the release named. TraceGap's Stable suite w
 | `pydantic_ai_unknown_tool_no_span.py` | Pydantic AI 2.54.0 and 2.79.0 | An unknown tool name produces no `execute_tool` span; a bad-argument call does. |
 | `otel_cancelled_span_status.py` | OpenTelemetry Python 1.46 | A span closed by `asyncio.CancelledError` ends with status UNSET and no event (by design: `use_span` handles only `Exception`). |
 | `deepeval_tool_correctness_needs_key.py` | DeepEval 4.3.7 | `ToolCorrectnessMetric()` fails without an OpenAI key, although its tool-call score is deterministic. |
+| `semantic_kernel_cancelled_function_span.py` | Semantic Kernel 1.47.0 | A kernel function cancelled mid-call leaves an `execute_tool` span with status UNSET and no event, the same as a call that succeeded. |
+| `smolagents_memory_drops_tool_calls.py` | smolagents 1.26.0 | A step's `tool_calls` is `None` in memory when any call in the step fails, names an unknown tool or misses an argument; two calls that share an id in one response leave only one call, run and recorded, with no error. |

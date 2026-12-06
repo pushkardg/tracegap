@@ -1,0 +1,923 @@
+diff --git a/docs/ref/tool_execution_record.md b/docs/ref/tool_execution_record.md
+new file mode 100644
+index 0000000..24bd84c
+--- /dev/null
++++ b/docs/ref/tool_execution_record.md
+@@ -0,0 +1,3 @@
++# `Tool Execution Records`
++
++::: agents.tool_execution_record
+diff --git a/docs/results.md b/docs/results.md
+index cb64b32..2b1e71a 100644
+--- a/docs/results.md
++++ b/docs/results.md
+@@ -23,6 +23,7 @@ Most applications only need a few result properties or helpers:
+ | Pending approvals and a resumable snapshot | `interruptions` and `to_state()` |
+ | Metadata about the current nested `Agent.as_tool()` invocation | `agent_tool_invocation` |
+ | Raw model calls or guardrail diagnostics | `raw_responses` and the guardrail result arrays |
++| What happened to each function tool call (succeeded, failed, rejected, cancelled) | `tool_executions` |
+ 
+ ## Final output
+ 
+@@ -221,6 +222,21 @@ These arrays accumulate across the run, so they are useful for logging decisions
+ 
+ One redaction rule applies when an agent-level output guardrail blocks final output produced directly by a terminal function tool. For the blocked current response, `output_guardrail_results` replaces the rejected agent output and clears payload-bearing output metadata, while `tool_output_guardrail_results` replaces payload-bearing tool metadata. Earlier accepted results remain unchanged. The sanitized output-guardrail result is exposed as `guardrail_result` on [`OutputGuardrailTripwireTriggered`][agents.exceptions.OutputGuardrailTripwireTriggered]. Sanitized output-guardrail and tool-output-guardrail results are also exposed through streamed result state and `RunState`; see [Output guardrails](guardrails.md#output-guardrails).
+ 
++### Tool execution records
++
++[`tool_executions`][agents.result.RunResultBase.tool_executions] lists a [`ToolExecutionRecord`][agents.tool_execution_record.ToolExecutionRecord] for each function tool call outcome, in the order outcomes were reached. Each record has the call's `call_id`, `tool_name`, `status` (`succeeded`, `failed`, `cancelled`, `rejected` or `awaiting_approval`), the `rejection_reason` for rejected calls (`unknown_tool`, `input_guardrail` or `approval`) and the exception type name for failed or cancelled calls.
++
++`tool_body_started` says whether the tool's own code began running. It is `False` when a call ended before that, for example when its arguments failed validation, so a failed call with `tool_body_started=False` had no side effects. It is `None` when the SDK can't tell, which is the case for `FunctionTool` objects with a custom `on_invoke_tool` and for agents used as tools.
++
++```python
++result = await Runner.run(agent, "Refund order 1042")
++for record in result.tool_executions:
++    if record.status != "succeeded":
++        print(record.call_id, record.tool_name, record.status, record.tool_body_started)
++```
++
++A call can have more than one record: an approval-gated call is first recorded as `awaiting_approval` and, after you resume the run from its `RunState`, again with its outcome. The last record for a `call_id` is its current outcome. Records are kept for runs resumed in the same process but are not serialized with `RunState`. When a run fails, the records collected so far are on the exception's `run_data.tool_executions`. Records never include tool arguments, outputs or error messages.
++
+ ### Context and usage
+ 
+ [`context_wrapper`][agents.result.RunResultBase.context_wrapper] exposes your app context together with SDK-managed runtime metadata such as approvals, usage, and nested `tool_input`.
+diff --git a/mkdocs.yml b/mkdocs.yml
+index 53bb21f..c201d64 100644
+--- a/mkdocs.yml
++++ b/mkdocs.yml
+@@ -139,6 +139,7 @@ plugins:
+                     - Model settings: ref/model_settings.md
+                     - Strict schema: ref/strict_schema.md
+                     - Tool guardrails: ref/tool_guardrails.md
++                    - Tool execution records: ref/tool_execution_record.md
+                     - Computer: ref/computer.md
+                     - Agent output: ref/agent_output.md
+                     - Function schema: ref/function_schema.md
+diff --git a/src/agents/__init__.py b/src/agents/__init__.py
+index 1201788..38f203a 100644
+--- a/src/agents/__init__.py
++++ b/src/agents/__init__.py
+@@ -205,6 +205,11 @@ from .tool import (
+     resolve_computer,
+     tool_namespace,
+ )
++from .tool_execution_record import (
++    ToolExecutionRecord,
++    ToolExecutionStatus,
++    ToolRejectionReason,
++)
+ from .tool_guardrails import (
+     ToolGuardrailFunctionOutput,
+     ToolInputGuardrail,
+@@ -473,6 +478,9 @@ __all__ = [
+     "CompactionItem",
+     "AgentHookContext",
+     "RunContextWrapper",
++    "ToolExecutionRecord",
++    "ToolExecutionStatus",
++    "ToolRejectionReason",
+     "TContext",
+     "RunErrorDetails",
+     "RunErrorData",
+diff --git a/src/agents/exceptions.py b/src/agents/exceptions.py
+index 893da6b..62a4e0e 100644
+--- a/src/agents/exceptions.py
++++ b/src/agents/exceptions.py
+@@ -19,6 +19,7 @@ if TYPE_CHECKING:
+     from .guardrail import InputGuardrailResult, OutputGuardrailResult
+     from .items import ModelResponse, RunItem, TResponseInputItem
+     from .run_context import RunContextWrapper
++    from .tool_execution_record import ToolExecutionRecord
+     from .tool_guardrails import (
+         ToolGuardrailFunctionOutput,
+         ToolInputGuardrail,
+@@ -338,6 +339,14 @@ class RunErrorDetails:
+     tool_output_guardrail_results: list[ToolOutputGuardrailResult] = field(default_factory=list)
+     """Tool output guardrail results accumulated from completed turns before the run failed."""
+ 
++    @property
++    def tool_executions(self) -> list[ToolExecutionRecord]:
++        """What happened to each function tool call before the run failed.
++
++        See ``RunResultBase.tool_executions``.
++        """
++        return list(self.context_wrapper._tool_execution_records)
++
+     def __str__(self) -> str:
+         return pretty_print_run_error_details(self)
+ 
+diff --git a/src/agents/result.py b/src/agents/result.py
+index 5363659..c8e59a2 100644
+--- a/src/agents/result.py
++++ b/src/agents/result.py
+@@ -51,6 +51,7 @@ from .run_internal.run_steps import (
+ )
+ from .run_state import RunState, _PendingSessionWrite, _validate_nested_checkpoint
+ from .stream_events import StreamEvent
++from .tool_execution_record import ToolExecutionRecord
+ from .tool_guardrails import ToolInputGuardrailResult, ToolOutputGuardrailResult
+ from .tracing import Trace
+ from .tracing.traces import TraceState
+@@ -454,6 +455,18 @@ class RunResultBase(abc.ABC):
+     def last_agent(self) -> Agent[Any]:
+         """The last agent that was run."""
+ 
++    @property
++    def tool_executions(self) -> list[ToolExecutionRecord]:
++        """What happened to each function tool call in the run, in the order outcomes were reached.
++
++        Each record says whether the call succeeded, failed, was cancelled, was rejected (by an
++        unknown tool name, an input guardrail or an approval decision) or is awaiting approval,
++        and whether the tool's own code started running. Records carry no tool arguments, outputs
++        or error messages. For a run resumed from a ``RunState`` in the same process, records from
++        before the interruption are included; records are not serialized with ``RunState``.
++        """
++        return list(self.context_wrapper._tool_execution_records)
++
+     def release_agents(self, *, release_new_items: bool = True) -> None:
+         """
+         Release strong references to agents held by this result. After calling this method,
+diff --git a/src/agents/run_context.py b/src/agents/run_context.py
+index f1d8a9d..83b870f 100644
+--- a/src/agents/run_context.py
++++ b/src/agents/run_context.py
+@@ -39,6 +39,7 @@ from ._tool_invocation import (
+     tool_output_identity,
+ )
+ from .exceptions import ModelBehaviorError, UserError
++from .tool_execution_record import ToolExecutionRecord
+ from .usage import Usage
+ 
+ if TYPE_CHECKING:
+@@ -229,6 +230,11 @@ class RunContextWrapper(Generic[TContext]):
+         init=False,
+         repr=False,
+     )
++    _tool_execution_records: list[ToolExecutionRecord] = field(
++        default_factory=list,
++        init=False,
++        repr=False,
++    )
+ 
+     @model_validator(mode="wrap")
+     @classmethod
+@@ -296,6 +302,7 @@ class RunContextWrapper(Generic[TContext]):
+             self._allow_legacy_approval_binding_reconstruction
+         )
+         target._restored_unbound_approval_call_ids = self._restored_unbound_approval_call_ids
++        target._tool_execution_records = self._tool_execution_records
+ 
+     def _copy_for_run_state(self) -> RunContextWrapper[TContext]:
+         """Copy SDK-owned tool state for an independently resumable checkpoint."""
+@@ -308,11 +315,16 @@ class RunContextWrapper(Generic[TContext]):
+         copied._approvals = copy.deepcopy(self._approvals)
+         copied._tool_invocations = copy.deepcopy(self._tool_invocations)
+         copied._restored_unbound_approval_call_ids = set(self._restored_unbound_approval_call_ids)
++        copied._tool_execution_records = list(self._tool_execution_records)
+         from .agent_tool_state import set_agent_tool_state_scope
+ 
+         set_agent_tool_state_scope(copied, uuid4().hex)
+         return copied
+ 
++    def _record_tool_execution(self, record: ToolExecutionRecord) -> None:
++        """Append the outcome of one tool call to this run's execution records."""
++        self._tool_execution_records.append(record)
++
+     @staticmethod
+     def _to_str_or_none(value: Any) -> str | None:
+         if isinstance(value, str):
+diff --git a/src/agents/run_internal/tool_execution.py b/src/agents/run_internal/tool_execution.py
+index 2f53280..6d55692 100644
+--- a/src/agents/run_internal/tool_execution.py
++++ b/src/agents/run_internal/tool_execution.py
+@@ -83,7 +83,9 @@ from ..tool import (
+     Tool,
+     ToolOrigin,
+     _computer_tool_uses_run_scoped_initializer,
++    _consume_function_tool_body_started,
+     _consume_function_tool_default_failure,
++    _consume_function_tool_handled_error_type,
+     _invoke_function_tool_with_metadata,
+     _is_programmatic_tool_call,
+     default_tool_error_function,
+@@ -93,6 +95,11 @@ from ..tool import (
+     resolve_function_tool_failure_error_function,
+ )
+ from ..tool_context import ToolContext
++from ..tool_execution_record import (
++    ToolExecutionRecord,
++    ToolExecutionStatus,
++    ToolRejectionReason,
++)
+ from ..tool_guardrails import (
+     ToolInputGuardrailData,
+     ToolInputGuardrailResult,
+@@ -1908,6 +1915,28 @@ class _FunctionToolBatchExecutor:
+                 )
+             return result
+ 
++    def _record_tool_execution(
++        self,
++        *,
++        tool_call: ResponseFunctionToolCall,
++        func_tool: FunctionTool,
++        status: ToolExecutionStatus,
++        tool_body_started: bool | None,
++        rejection_reason: ToolRejectionReason | None = None,
++        error_type: str | None = None,
++    ) -> None:
++        self.context_wrapper._record_tool_execution(
++            ToolExecutionRecord(
++                call_id=tool_call.call_id,
++                tool_name=func_tool.name,
++                status=status,
++                tool_body_started=tool_body_started,
++                agent_name=self.public_agent.name,
++                rejection_reason=rejection_reason,
++                error_type=error_type,
++            )
++        )
++
+     async def _maybe_execute_tool_approval(
+         self,
+         *,
+@@ -1990,6 +2019,13 @@ class _FunctionToolBatchExecutor:
+                     current_invocation=current_approval_item,
+                 )
+                 if approval_status is None and rejected_message is not None:
++                    self._record_tool_execution(
++                        tool_call=tool_call,
++                        func_tool=func_tool,
++                        status="rejected",
++                        tool_body_started=False,
++                        rejection_reason="input_guardrail",
++                    )
+                     return FunctionToolResult(
+                         tool=func_tool,
+                         output=rejected_message,
+@@ -2004,6 +2040,12 @@ class _FunctionToolBatchExecutor:
+                     )
+ 
+         if approval_status is None:
++            self._record_tool_execution(
++                tool_call=tool_call,
++                func_tool=func_tool,
++                status="awaiting_approval",
++                tool_body_started=False,
++            )
+             return FunctionToolResult(
+                 tool=func_tool,
+                 output=None,
+@@ -2013,6 +2055,13 @@ class _FunctionToolBatchExecutor:
+         if approval_status is not False:
+             return None
+ 
++        self._record_tool_execution(
++            tool_call=tool_call,
++            func_tool=func_tool,
++            status="rejected",
++            tool_body_started=False,
++            rejection_reason="approval",
++        )
+         rejection_message = await resolve_approval_rejection_message(
+             context_wrapper=self.context_wrapper,
+             run_config=self.config,
+@@ -2081,6 +2130,13 @@ class _FunctionToolBatchExecutor:
+                 tool_input_guardrail_results=self.tool_input_guardrail_results,
+             )
+             if rejected_message is not None:
++                self._record_tool_execution(
++                    tool_call=tool_call,
++                    func_tool=func_tool,
++                    status="rejected",
++                    tool_body_started=False,
++                    rejection_reason="input_guardrail",
++                )
+                 self.schema_bypassed_tool_runs.add(id(task_state.tool_run))
+                 return rejected_message
+ 
+@@ -2134,7 +2190,15 @@ class _FunctionToolBatchExecutor:
+             real_result = invocation_result.output
+             bypass_output_schema = invocation_result.is_sdk_generated_error
+         except asyncio.CancelledError as e:
++            body_started = _consume_function_tool_body_started(tool_context)
+             if outer_task in self.teardown_cancelled_tasks:
++                self._record_tool_execution(
++                    tool_call=tool_call,
++                    func_tool=func_tool,
++                    status="cancelled",
++                    tool_body_started=body_started,
++                    error_type=type(e).__name__,
++                )
+                 raise
+ 
+             result = await maybe_invoke_function_tool_failure_error_function(
+@@ -2142,6 +2206,14 @@ class _FunctionToolBatchExecutor:
+                 context=tool_context,
+                 error=e,
+             )
++            _consume_function_tool_handled_error_type(tool_context)
++            self._record_tool_execution(
++                tool_call=tool_call,
++                func_tool=func_tool,
++                status="cancelled",
++                tool_body_started=body_started,
++                error_type=type(e).__name__,
++            )
+             if result is None:
+                 raise
+ 
+@@ -2165,6 +2237,34 @@ class _FunctionToolBatchExecutor:
+                 )
+             )
+             real_result = result
++        except BaseException as e:
++            self._record_tool_execution(
++                tool_call=tool_call,
++                func_tool=func_tool,
++                status="failed",
++                tool_body_started=_consume_function_tool_body_started(tool_context),
++                error_type=type(e).__name__,
++            )
++            _consume_function_tool_handled_error_type(tool_context)
++            raise
++        else:
++            handled_error_type = _consume_function_tool_handled_error_type(tool_context)
++            body_started = _consume_function_tool_body_started(tool_context)
++            if handled_error_type is None:
++                self._record_tool_execution(
++                    tool_call=tool_call,
++                    func_tool=func_tool,
++                    status="succeeded",
++                    tool_body_started=body_started,
++                )
++            else:
++                self._record_tool_execution(
++                    tool_call=tool_call,
++                    func_tool=func_tool,
++                    status=("cancelled" if handled_error_type == "CancelledError" else "failed"),
++                    tool_body_started=body_started,
++                    error_type=handled_error_type,
++                )
+ 
+         nested_run_result = peek_agent_tool_run_result(
+             task_state.tool_run.tool_call,
+diff --git a/src/agents/run_internal/turn_resolution.py b/src/agents/run_internal/turn_resolution.py
+index 4cd4ce7..aa0b801 100644
+--- a/src/agents/run_internal/turn_resolution.py
++++ b/src/agents/run_internal/turn_resolution.py
+@@ -124,6 +124,7 @@ from ..tool import (
+     ToolOutputText,
+     get_function_tool_origin,
+ )
++from ..tool_execution_record import ToolExecutionRecord
+ from ..tool_guardrails import ToolInputGuardrailResult, ToolOutputGuardrailResult
+ from ..tracing import AgentSpanData, Span, SpanError, handoff_span
+ from ..util import _coro, _error_tracing
+@@ -332,6 +333,16 @@ async def _build_tool_not_found_output_items(
+ ) -> list[RunItem]:
+     items: list[RunItem] = []
+     for call in calls:
++        context_wrapper._record_tool_execution(
++            ToolExecutionRecord(
++                call_id=call.tool_call.call_id,
++                tool_name=call.tool_name,
++                status="rejected",
++                tool_body_started=False,
++                agent_name=agent.name,
++                rejection_reason="unknown_tool",
++            )
++        )
+         message = await _resolve_tool_not_found_message(
+             context_wrapper=context_wrapper,
+             run_config=run_config,
+@@ -1542,6 +1553,17 @@ async def resolve_interrupted_turn(
+                     tool_lookup_key=get_function_tool_lookup_key_for_tool(function_tool),
+                 ),
+             )
++        if isinstance(call_id, str):
++            context_wrapper._record_tool_execution(
++                ToolExecutionRecord(
++                    call_id=call_id,
++                    tool_name=function_tool.name,
++                    status="rejected",
++                    tool_body_started=False,
++                    agent_name=public_agent.name,
++                    rejection_reason="approval",
++                )
++            )
+         rejected_function_outputs.append(
+             function_rejection_item(
+                 public_agent,
+@@ -2620,6 +2642,16 @@ async def resolve_interrupted_turn(
+                     tool_lookup_key=approval_record.tool_lookup_key,
+                     existing_pending=approval_record,
+                 )
++                context_wrapper._record_tool_execution(
++                    ToolExecutionRecord(
++                        call_id=call_id,
++                        tool_name=approval_record.tool_name or rejection_call.name,
++                        status="rejected",
++                        tool_body_started=False,
++                        agent_name=public_agent.name,
++                        rejection_reason="approval",
++                    )
++                )
+                 rejected_function_outputs.append(
+                     function_rejection_item(
+                         public_agent,
+@@ -3198,6 +3230,7 @@ def process_model_response(
+     server_manages_conversation: bool = False,
+     server_managed_input_items: Sequence[Any] | None = None,
+     allow_apply_patch_function_fallback: bool = True,
++    context_wrapper: RunContextWrapper[Any] | None = None,
+ ) -> ProcessedResponse:
+     items: list[RunItem] = []
+ 
+@@ -3898,6 +3931,17 @@ def process_model_response(
+                         ToolRunFunctionNotFound(tool_call=output, tool_name=tool_name)
+                     )
+                     continue
++                if context_wrapper is not None:
++                    context_wrapper._record_tool_execution(
++                        ToolExecutionRecord(
++                            call_id=output.call_id,
++                            tool_name=qualified_output_name or output.name,
++                            status="rejected",
++                            tool_body_started=False,
++                            agent_name=agent.name,
++                            rejection_reason="unknown_tool",
++                        )
++                    )
+                 error = (
+                     f"Tool {qualified_output_name or output.name} not found in agent {agent.name}"
+                 )
+@@ -4076,6 +4120,7 @@ async def get_single_step_result_from_response(
+             handoffs=handoffs,
+             existing_items=pre_step_items,
+             run_config=run_config,
++            context_wrapper=context_wrapper,
+             server_manages_conversation=server_manages_conversation,
+             server_managed_input_items=(
+                 ItemHelpers.input_to_new_input_list(original_input)
+diff --git a/src/agents/tool.py b/src/agents/tool.py
+index 3be6463..9612cb6 100644
+--- a/src/agents/tool.py
++++ b/src/agents/tool.py
+@@ -2083,6 +2083,35 @@ def _is_programmatic_tool_call(tool_call: Any) -> bool:
+     return caller_type == "program"
+ 
+ 
++_BODY_STARTED_ATTR = "_function_tool_body_started"
++_HANDLED_ERROR_TYPE_ATTR = "_function_tool_handled_error_type"
++
++
++def _mark_function_tool_body_started(context: ToolContext[Any], started: bool) -> None:
++    """Record whether a decorated function tool reached its own code."""
++    setattr(context, _BODY_STARTED_ATTR, started)
++
++
++def _consume_function_tool_body_started(context: ToolContext[Any]) -> bool | None:
++    """Consume whether the tool's code started; ``None`` if the invoker doesn't report it."""
++    started = getattr(context, _BODY_STARTED_ATTR, None)
++    setattr(context, _BODY_STARTED_ATTR, None)
++    return started
++
++
++def _consume_function_tool_handled_error_type(context: ToolContext[Any]) -> str | None:
++    """Consume the exception type of an error turned into tool output, if there was one."""
++    error_type = getattr(context, _HANDLED_ERROR_TYPE_ATTR, None)
++    setattr(context, _HANDLED_ERROR_TYPE_ATTR, None)
++    return error_type
++
++
++def _handled_error_type_name(error: BaseException) -> str:
++    if isinstance(error, _FunctionToolCancelledError):
++        return type(error.cancelled_error).__name__
++    return type(error).__name__
++
++
+ def _consume_function_tool_default_failure(context: ToolContext[Any]) -> bool:
+     """Consume whether the default formatter produced the latest invocation result."""
+     was_handled = bool(getattr(context, _DEFAULT_FAILURE_HANDLED_ATTR, False))
+@@ -2125,6 +2154,8 @@ async def maybe_invoke_function_tool_failure_error_function(
+     result = failure_error_function(context, formatter_error)
+     if inspect.isawaitable(result):
+         result = await result
++    if isinstance(context, ToolContext):
++        setattr(context, _HANDLED_ERROR_TYPE_ATTR, _handled_error_type_name(error))
+     if function_tool._use_default_failure_error_function and isinstance(context, ToolContext):
+         setattr(context, _DEFAULT_FAILURE_HANDLED_ATTR, True)
+         if (
+@@ -2302,6 +2333,8 @@ async def _invoke_function_tool_with_metadata(
+ ) -> _FunctionToolInvocationResult:
+     """Invoke a function tool and identify default SDK-generated timeout outputs."""
+     _consume_function_tool_default_failure(context)
++    _consume_function_tool_handled_error_type(context)
++    _consume_function_tool_body_started(context)
+     invoke_context = _get_function_tool_invoke_context(function_tool, context)
+     timeout_seconds = function_tool.timeout_seconds
+     if timeout_seconds is None:
+@@ -2337,6 +2370,8 @@ async def _invoke_function_tool_with_metadata(
+         if function_tool.timeout_behavior == "raise_exception":
+             raise timeout_error from exc
+ 
++        setattr(context, _HANDLED_ERROR_TYPE_ATTR, type(timeout_error).__name__)
++
+         timeout_error_function = function_tool.timeout_error_function
+         if timeout_error_function is None:
+             return _FunctionToolInvocationResult(
+@@ -2831,6 +2866,7 @@ def function_tool(
+             )
+ 
+         async def _on_invoke_tool_impl(ctx: ToolContext[Any], input: str) -> Any:
++            _mark_function_tool_body_started(ctx, False)
+             tool_name = ctx.tool_name
+             prepared = ctx._function_tool_arguments
+             ctx._function_tool_arguments = None
+@@ -2844,6 +2880,7 @@ def function_tool(
+             if not _debug.DONT_LOG_TOOL_DATA:
+                 logger.debug("Tool call args: %s, kwargs: %s", args, kwargs_dict)
+ 
++            _mark_function_tool_body_started(ctx, True)
+             if not is_sync_function_tool:
+                 if schema.takes_context:
+                     result = await the_func(ctx, *args, **kwargs_dict)
+diff --git a/src/agents/tool_execution_record.py b/src/agents/tool_execution_record.py
+new file mode 100644
+index 0000000..9ecdf26
+--- /dev/null
++++ b/src/agents/tool_execution_record.py
+@@ -0,0 +1,67 @@
++"""Per-call records of what happened to each function tool call in a run."""
++
++from __future__ import annotations
++
++from dataclasses import dataclass
++from typing import Literal
++
++ToolExecutionStatus = Literal[
++    "succeeded",
++    "failed",
++    "cancelled",
++    "rejected",
++    "awaiting_approval",
++]
++"""What happened to a tool call.
++
++- ``succeeded``: the tool ran and returned.
++- ``failed``: the tool was invoked and raised or timed out. The error may have been turned into
++  model-visible output by the tool's failure error function.
++- ``cancelled``: the tool was interrupted by cancellation before it returned.
++- ``rejected``: the call was refused before the tool was invoked (see ``rejection_reason``).
++- ``awaiting_approval``: the call is waiting for a human approval decision. A later record for
++  the same ``call_id`` reports the outcome once the run is resumed.
++"""
++
++ToolRejectionReason = Literal["unknown_tool", "input_guardrail", "approval"]
++"""Why a call was rejected before the tool was invoked."""
++
++
++@dataclass(frozen=True)
++class ToolExecutionRecord:
++    """The outcome of one function tool call, as observed by the runner.
++
++    Records are appended in the order outcomes are reached. A call can have more than one record,
++    for example ``awaiting_approval`` followed by ``succeeded`` after the run is resumed; the last
++    record for a ``call_id`` is its current outcome.
++
++    Records never contain tool arguments, outputs or error messages, only the error type name, so
++    they are safe to log regardless of ``trace_include_sensitive_data``.
++    """
++
++    call_id: str
++    """The ID of the tool call the model made."""
++
++    tool_name: str
++    """The name of the tool the model asked for."""
++
++    status: ToolExecutionStatus
++    """What happened to the call."""
++
++    tool_body_started: bool | None
++    """Whether the tool's own code started running.
++
++    ``False`` means the call ended before the tool's code ran, for example because its arguments
++    failed validation or it was rejected. ``True`` means the tool's code started, so any side
++    effects may have happened. ``None`` means the runner can't tell, which is the case for
++    ``FunctionTool`` objects with a custom ``on_invoke_tool``.
++    """
++
++    agent_name: str | None = None
++    """The name of the agent whose turn requested the call."""
++
++    rejection_reason: ToolRejectionReason | None = None
++    """Set when ``status`` is ``rejected``."""
++
++    error_type: str | None = None
++    """The exception type name when ``status`` is ``failed`` or ``cancelled``."""
+diff --git a/tests/test_tool_execution_records.py b/tests/test_tool_execution_records.py
+new file mode 100644
+index 0000000..70c540d
+--- /dev/null
++++ b/tests/test_tool_execution_records.py
+@@ -0,0 +1,299 @@
++from __future__ import annotations
++
++import asyncio
++import json
++from typing import Any
++
++import pytest
++
++from agents import (
++    Agent,
++    FunctionTool,
++    ModelBehaviorError,
++    RunConfig,
++    Runner,
++    ToolExecutionRecord,
++    function_tool,
++)
++from agents.testing import ScriptedModel
++from agents.tool_context import ToolContext
++from agents.tool_guardrails import (
++    ToolGuardrailFunctionOutput,
++    ToolInputGuardrailData,
++    tool_input_guardrail,
++)
++
++from .test_responses import get_function_tool_call, get_text_message
++
++
++def _model(*turns: list[Any]) -> ScriptedModel:
++    model = ScriptedModel()
++    model.extend([*turns, [get_text_message("done")]])
++    return model
++
++
++def _only(records: list[ToolExecutionRecord]) -> ToolExecutionRecord:
++    assert len(records) == 1, records
++    return records[0]
++
++
++@pytest.mark.asyncio
++async def test_successful_call_is_recorded():
++    @function_tool
++    def add(a: int, b: int) -> int:
++        return a + b
++
++    model = _model([get_function_tool_call("add", json.dumps({"a": 1, "b": 2}), call_id="c1")])
++    result = await Runner.run(Agent(name="calc", model=model, tools=[add]), "go")
++
++    assert _only(result.tool_executions) == ToolExecutionRecord(
++        call_id="c1",
++        tool_name="add",
++        status="succeeded",
++        tool_body_started=True,
++        agent_name="calc",
++    )
++
++
++@pytest.mark.asyncio
++async def test_tool_that_raises_is_failed_with_body_started():
++    @function_tool
++    def charge(amount: int) -> str:
++        raise RuntimeError("card declined")
++
++    model = _model([get_function_tool_call("charge", json.dumps({"amount": 5}), call_id="c1")])
++    result = await Runner.run(Agent(name="a", model=model, tools=[charge]), "go")
++
++    record = _only(result.tool_executions)
++    assert record.status == "failed"
++    assert record.tool_body_started is True
++    assert record.error_type == "RuntimeError"
++
++
++@pytest.mark.asyncio
++async def test_invalid_arguments_fail_before_the_tool_body_runs():
++    calls: list[int] = []
++
++    @function_tool
++    def charge(amount: int) -> str:
++        calls.append(amount)
++        return "ok"
++
++    model = _model([get_function_tool_call("charge", json.dumps({"amount": "x"}), call_id="c1")])
++    result = await Runner.run(Agent(name="a", model=model, tools=[charge]), "go")
++
++    record = _only(result.tool_executions)
++    assert calls == []
++    assert record.status == "failed"
++    assert record.tool_body_started is False
++    assert record.error_type == "ModelBehaviorError"
++
++
++@pytest.mark.asyncio
++async def test_two_calls_to_the_same_tool_get_one_record_each():
++    @function_tool
++    def echo(text: str) -> str:
++        return text
++
++    model = _model(
++        [
++            get_function_tool_call("echo", json.dumps({"text": "a"}), call_id="c1"),
++            get_function_tool_call("echo", json.dumps({"text": "b"}), call_id="c2"),
++        ]
++    )
++    result = await Runner.run(Agent(name="a", model=model, tools=[echo]), "go")
++
++    assert sorted((r.call_id, r.status) for r in result.tool_executions) == [
++        ("c1", "succeeded"),
++        ("c2", "succeeded"),
++    ]
++
++
++@pytest.mark.asyncio
++async def test_unknown_tool_is_rejected_when_returned_to_model():
++    @function_tool
++    def echo(text: str) -> str:
++        return text
++
++    model = _model([get_function_tool_call("no_such_tool", "{}", call_id="c1")])
++    result = await Runner.run(
++        Agent(name="a", model=model, tools=[echo]),
++        "go",
++        run_config=RunConfig(tool_not_found_behavior="return_error_to_model"),
++    )
++
++    assert _only(result.tool_executions) == ToolExecutionRecord(
++        call_id="c1",
++        tool_name="no_such_tool",
++        status="rejected",
++        tool_body_started=False,
++        agent_name="a",
++        rejection_reason="unknown_tool",
++    )
++
++
++@pytest.mark.asyncio
++async def test_unknown_tool_is_recorded_on_the_error_when_the_run_fails():
++    @function_tool
++    def echo(text: str) -> str:
++        return text
++
++    model = _model([get_function_tool_call("no_such_tool", "{}", call_id="c1")])
++    with pytest.raises(ModelBehaviorError) as exc_info:
++        await Runner.run(Agent(name="a", model=model, tools=[echo]), "go")
++
++    assert exc_info.value.run_data is not None
++    record = _only(exc_info.value.run_data.tool_executions)
++    assert (record.call_id, record.status, record.rejection_reason) == (
++        "c1",
++        "rejected",
++        "unknown_tool",
++    )
++
++
++@pytest.mark.asyncio
++async def test_input_guardrail_rejection_is_recorded():
++    calls: list[str] = []
++
++    @tool_input_guardrail
++    def block(data: ToolInputGuardrailData) -> ToolGuardrailFunctionOutput:
++        return ToolGuardrailFunctionOutput.reject_content("blocked")
++
++    @function_tool(tool_input_guardrails=[block])
++    def delete(path: str) -> str:
++        calls.append(path)
++        return "deleted"
++
++    model = _model([get_function_tool_call("delete", json.dumps({"path": "/"}), call_id="c1")])
++    result = await Runner.run(Agent(name="a", model=model, tools=[delete]), "go")
++
++    record = _only(result.tool_executions)
++    assert calls == []
++    assert (record.status, record.rejection_reason, record.tool_body_started) == (
++        "rejected",
++        "input_guardrail",
++        False,
++    )
++
++
++@pytest.mark.asyncio
++async def test_approval_lifecycle_is_recorded_across_resume():
++    @function_tool(needs_approval=True)
++    def send(text: str) -> str:
++        return "sent"
++
++    model = _model([get_function_tool_call("send", json.dumps({"text": "hi"}), call_id="c1")])
++    agent = Agent(name="a", model=model, tools=[send])
++
++    first = await Runner.run(agent, "go")
++    assert [(r.call_id, r.status) for r in first.tool_executions] == [("c1", "awaiting_approval")]
++
++    state = first.to_state()
++    state.approve(first.interruptions[0])
++    second = await Runner.run(agent, state)
++
++    assert [(r.call_id, r.status) for r in second.tool_executions] == [
++        ("c1", "awaiting_approval"),
++        ("c1", "succeeded"),
++    ]
++
++
++@pytest.mark.asyncio
++async def test_approval_rejection_is_recorded():
++    calls: list[str] = []
++
++    @function_tool(needs_approval=True)
++    def send(text: str) -> str:
++        calls.append(text)
++        return "sent"
++
++    model = _model([get_function_tool_call("send", json.dumps({"text": "hi"}), call_id="c1")])
++    agent = Agent(name="a", model=model, tools=[send])
++
++    first = await Runner.run(agent, "go")
++    state = first.to_state()
++    state.reject(first.interruptions[0])
++    second = await Runner.run(agent, state)
++
++    assert calls == []
++    last = second.tool_executions[-1]
++    assert (last.call_id, last.status, last.rejection_reason) == ("c1", "rejected", "approval")
++
++
++@pytest.mark.asyncio
++async def test_timeout_is_recorded_as_failed():
++    @function_tool(timeout=0.05)
++    async def slow() -> str:
++        await asyncio.sleep(5)
++        return "late"
++
++    model = _model([get_function_tool_call("slow", "{}", call_id="c1")])
++    result = await Runner.run(Agent(name="a", model=model, tools=[slow]), "go")
++
++    record = _only(result.tool_executions)
++    assert (record.status, record.error_type, record.tool_body_started) == (
++        "failed",
++        "ToolTimeoutError",
++        True,
++    )
++
++
++@pytest.mark.asyncio
++async def test_custom_function_tool_reports_unknown_body_start():
++    async def invoke(ctx: ToolContext[Any], args: str) -> str:
++        return "ok"
++
++    tool = FunctionTool(
++        name="custom",
++        description="custom tool",
++        params_json_schema={"type": "object", "properties": {}, "additionalProperties": False},
++        on_invoke_tool=invoke,
++    )
++    model = _model([get_function_tool_call("custom", "{}", call_id="c1")])
++    result = await Runner.run(Agent(name="a", model=model, tools=[tool]), "go")
++
++    record = _only(result.tool_executions)
++    assert (record.status, record.tool_body_started) == ("succeeded", None)
++
++
++@pytest.mark.asyncio
++async def test_cancelled_run_records_the_interrupted_call():
++    started = asyncio.Event()
++
++    @function_tool
++    async def slow() -> str:
++        started.set()
++        await asyncio.sleep(5)
++        return "late"
++
++    model = _model([get_function_tool_call("slow", "{}", call_id="c1")])
++    result = Runner.run_streamed(Agent(name="a", model=model, tools=[slow]), "go")
++
++    async def consume() -> None:
++        async for _ in result.stream_events():
++            pass
++
++    consumer = asyncio.create_task(consume())
++    await asyncio.wait_for(started.wait(), timeout=2)
++    result.cancel()
++    await asyncio.wait_for(consumer, timeout=5)
++
++    record = _only(result.tool_executions)
++    assert (record.call_id, record.status, record.tool_body_started) == (
++        "c1",
++        "cancelled",
++        True,
++    )
++
++
++def test_records_carry_no_arguments_or_outputs():
++    fields = set(ToolExecutionRecord.__dataclass_fields__)
++    assert fields == {
++        "call_id",
++        "tool_name",
++        "status",
++        "tool_body_started",
++        "agent_name",
++        "rejection_reason",
++        "error_type",
++    }

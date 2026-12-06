@@ -1,0 +1,420 @@
+diff --git a/src/agents/run_internal/tool_actions.py b/src/agents/run_internal/tool_actions.py
+index 18ae37b..012e9dc 100644
+--- a/src/agents/run_internal/tool_actions.py
++++ b/src/agents/run_internal/tool_actions.py
+@@ -219,6 +219,7 @@ class ComputerAction:
+         return await with_tool_function_span(
+             config=config,
+             tool_name=trace_tool_name,
++            call_id=action.tool_call.call_id,
+             fn=_run_action,
+         )
+ 
+@@ -683,6 +684,7 @@ class ShellAction:
+         return await with_tool_function_span(
+             config=config,
+             tool_name=shell_tool.name,
++            call_id=shell_call.call_id,
+             fn=_run_call,
+         )
+ 
+@@ -862,6 +864,7 @@ class CustomToolAction:
+         return await with_tool_function_span(
+             config=config,
+             tool_name=custom_tool.name,
++            call_id=call_id,
+             fn=_run_call,
+         )
+ 
+@@ -1109,6 +1112,7 @@ class ApplyPatchAction:
+         return await with_tool_function_span(
+             config=config,
+             tool_name=apply_patch_tool.name,
++            call_id=call_id,
+             fn=_run_call,
+         )
+ 
+diff --git a/src/agents/run_internal/tool_execution.py b/src/agents/run_internal/tool_execution.py
+index 2f53280..dfa3cbf 100644
+--- a/src/agents/run_internal/tool_execution.py
++++ b/src/agents/run_internal/tool_execution.py
+@@ -1138,6 +1138,7 @@ async def with_tool_function_span(
+     config: RunConfig,
+     tool_name: str,
+     fn: Callable[[Span[Any] | None], MaybeAwaitable[TToolSpanResult]],
++    call_id: str | None = None,
+ ) -> TToolSpanResult:
+     """Execute a tool callback in a function span when tracing is active."""
+     if config.tracing_disabled or get_current_trace() is None:
+@@ -1147,7 +1148,7 @@ async def with_tool_function_span(
+         direct_result: object = result
+         return cast(TToolSpanResult, direct_result)
+ 
+-    with function_span(tool_name) as span:
++    with function_span(tool_name, call_id=call_id) as span:
+         result = fn(span)
+         if inspect.isawaitable(result):
+             return await result
+@@ -1845,7 +1846,7 @@ class _FunctionToolBatchExecutor:
+             or get_function_tool_trace_name(func_tool)
+             or func_tool.name
+         )
+-        with function_span(trace_tool_name) as span_fn:
++        with function_span(trace_tool_name, call_id=tool_call.call_id) as span_fn:
+             tool_context_namespace = get_tool_call_namespace(raw_tool_call)
+             if tool_context_namespace is None:
+                 tool_context_namespace = get_tool_call_namespace(tool_call)
+diff --git a/src/agents/tracing/create.py b/src/agents/tracing/create.py
+index 5ab4665..a4feccb 100644
+--- a/src/agents/tracing/create.py
++++ b/src/agents/tracing/create.py
+@@ -159,6 +159,7 @@ def function_span(
+     span_id: str | None = None,
+     parent: Trace | Span[Any] | None = None,
+     disabled: bool = False,
++    call_id: str | None = None,
+ ) -> Span[FunctionSpanData]:
+     """Create a new function span. The span will not be started automatically, you should either do
+     `with function_span() ...` or call `span.start()` + `span.finish()` manually.
+@@ -173,12 +174,15 @@ def function_span(
+         parent: The parent span or trace. If not provided, we will automatically use the current
+             trace/span as the parent.
+         disabled: If True, we will return a Span but the Span will not be recorded.
++        call_id: The ID of the tool call the model made, if any. Lets trace processors match
++            the span to the model's function call and its output, e.g. when the same tool is
++            called more than once in a turn.
+ 
+     Returns:
+         The newly created function span.
+     """
+     return get_trace_provider().create_span(
+-        span_data=FunctionSpanData(name=name, input=input, output=output),
++        span_data=FunctionSpanData(name=name, input=input, output=output, call_id=call_id),
+         span_id=span_id,
+         parent=parent,
+         disabled=disabled,
+diff --git a/src/agents/tracing/processors.py b/src/agents/tracing/processors.py
+index 82723bd..bc19cff 100644
+--- a/src/agents/tracing/processors.py
++++ b/src/agents/tracing/processors.py
+@@ -358,6 +358,11 @@ class BackendSpanExporter(TracingExporter):
+             sanitized_span_data = dict(span_data)
+             del sanitized_span_data["tools"]
+             did_mutate = True
++        if span_data.get("type") == "function" and "call_id" in span_data:
++            if not did_mutate:
++                sanitized_span_data = dict(span_data)
++                did_mutate = True
++            del sanitized_span_data["call_id"]
+ 
+         for field_name in ("input", "output"):
+             if field_name not in span_data:
+diff --git a/src/agents/tracing/span_data.py b/src/agents/tracing/span_data.py
+index 6cf3893..7239a9c 100644
+--- a/src/agents/tracing/span_data.py
++++ b/src/agents/tracing/span_data.py
+@@ -135,10 +135,11 @@ class TurnSpanData(SpanData):
+ class FunctionSpanData(SpanData):
+     """
+     Represents a Function Span in the trace.
+-    Includes input, output and MCP data (if applicable).
++    Includes input, output, MCP data (if applicable) and the ID of the tool call that the
++    model made, when known.
+     """
+ 
+-    __slots__ = ("name", "input", "output", "mcp_data")
++    __slots__ = ("name", "input", "output", "mcp_data", "call_id")
+ 
+     def __init__(
+         self,
+@@ -146,24 +147,29 @@ class FunctionSpanData(SpanData):
+         input: str | None,
+         output: Any | None,
+         mcp_data: dict[str, Any] | None = None,
++        call_id: str | None = None,
+     ):
+         self.name = name
+         self.input = input
+         self.output = output
+         self.mcp_data = mcp_data
++        self.call_id = call_id
+ 
+     @property
+     def type(self) -> str:
+         return "function"
+ 
+     def export(self) -> dict[str, Any]:
+-        return {
++        data: dict[str, Any] = {
+             "type": self.type,
+             "name": self.name,
+             "input": self.input,
+             "output": str(self.output) if self.output is not None else None,
+             "mcp_data": self.mcp_data,
+         }
++        if self.call_id is not None:
++            data["call_id"] = self.call_id
++        return data
+ 
+ 
+ class GenerationSpanData(SpanData):
+diff --git a/tests/mcp/test_mcp_tracing.py b/tests/mcp/test_mcp_tracing.py
+index cf63c2a..cf93786 100644
+--- a/tests/mcp/test_mcp_tracing.py
++++ b/tests/mcp/test_mcp_tracing.py
+@@ -69,6 +69,7 @@ async def test_mcp_tracing():
+                                     "input": "",
+                                     "output": "{'type': 'text', 'text': 'result_test_tool_1_{}'}",  # noqa: E501
+                                     "mcp_data": {"server": "fake_mcp_server"},
++                                    "call_id": "mcp_call_1",
+                                 },
+                             },
+                             {
+@@ -131,6 +132,7 @@ async def test_mcp_tracing():
+                                     "name": "non_mcp_tool",
+                                     "input": "",
+                                     "output": "tool_result",
++                                    "call_id": "function_call_1",
+                                 },
+                             },
+                             {
+@@ -140,6 +142,7 @@ async def test_mcp_tracing():
+                                     "input": "",
+                                     "output": "{'type': 'text', 'text': 'result_test_tool_2_{}'}",  # noqa: E501
+                                     "mcp_data": {"server": "fake_mcp_server"},
++                                    "call_id": "mcp_call_2",
+                                 },
+                             },
+                             {
+@@ -204,6 +207,7 @@ async def test_mcp_tracing():
+                                     "input": "",
+                                     "output": "{'type': 'text', 'text': 'result_test_tool_3_{}'}",  # noqa: E501
+                                     "mcp_data": {"server": "fake_mcp_server"},
++                                    "call_id": "2",
+                                 },
+                             },
+                             {
+@@ -265,6 +269,7 @@ async def test_mcp_tracing_redacts_output_when_sensitive_data_disabled():
+                                 "data": {
+                                     "name": "test_tool_1",
+                                     "mcp_data": {"server": "fake_mcp_server"},
++                                    "call_id": "2",
+                                 },
+                             },
+                             {
+diff --git a/tests/test_function_span_call_id.py b/tests/test_function_span_call_id.py
+new file mode 100644
+index 0000000..b18fc8d
+--- /dev/null
++++ b/tests/test_function_span_call_id.py
+@@ -0,0 +1,72 @@
++from __future__ import annotations
++
++import json
++
++import pytest
++
++from agents import Agent, Runner
++from agents.testing import ScriptedModel
++from agents.tracing import function_span, trace
++from agents.tracing.processors import BackendSpanExporter
++from agents.tracing.span_data import FunctionSpanData
++
++from .test_responses import get_function_tool, get_function_tool_call, get_text_message
++from .testing_processor import SPAN_PROCESSOR_TESTING
++
++
++def test_function_span_data_exports_call_id_only_when_set():
++    assert "call_id" not in FunctionSpanData(name="f", input=None, output=None).export()
++    assert (
++        FunctionSpanData(name="f", input=None, output=None, call_id="c1").export()["call_id"]
++        == "c1"
++    )
++
++
++def test_function_span_accepts_call_id():
++    with trace("t"):
++        with function_span("f", call_id="c1") as span:
++            pass
++    assert span.span_data.call_id == "c1"
++
++
++@pytest.mark.asyncio
++async def test_same_tool_twice_in_one_turn_gets_distinct_call_ids():
++    model = ScriptedModel(emit_traces=True)
++    agent = Agent(name="test_agent", model=model, tools=[get_function_tool("foo", "result")])
++    model.extend(
++        [
++            [
++                get_function_tool_call("foo", json.dumps({"a": 1}), call_id="call_a"),
++                get_function_tool_call("foo", json.dumps({"a": 2}), call_id="call_b"),
++            ],
++            [get_text_message("done")],
++        ]
++    )
++
++    await Runner.run(agent, input="go")
++
++    function_spans = [
++        span.export()
++        for span in SPAN_PROCESSOR_TESTING.get_ordered_spans(including_empty=True)
++        if isinstance(span.span_data, FunctionSpanData)
++    ]
++    by_call_id = {
++        exported["span_data"]["call_id"]: exported["span_data"]["input"]
++        for exported in function_spans
++        if exported
++    }
++    assert by_call_id == {"call_a": json.dumps({"a": 1}), "call_b": json.dumps({"a": 2})}
++
++
++def test_hosted_ingest_payload_omits_call_id():
++    exporter = BackendSpanExporter(api_key="test_key")
++    payload = {
++        "object": "trace.span",
++        "span_data": {"type": "function", "name": "f", "input": "", "call_id": "c1"},
++    }
++
++    sanitized = exporter._sanitize_for_openai_tracing_api(payload)
++
++    assert "call_id" not in sanitized["span_data"]
++    assert payload["span_data"]["call_id"] == "c1"
++    exporter.close()
+diff --git a/tests/test_tracing_errors.py b/tests/test_tracing_errors.py
+index ef336e7..feb28cc 100644
+--- a/tests/test_tracing_errors.py
++++ b/tests/test_tracing_errors.py
+@@ -122,6 +122,7 @@ async def test_multi_turn_no_handoffs():
+                                     "name": "foo",
+                                     "input": '{"a": "b"}',
+                                     "output": "tool_result",
++                                    "call_id": "2",
+                                 },
+                             },
+                             {
+@@ -195,6 +196,7 @@ async def test_tool_call_error(monkeypatch: pytest.MonkeyPatch):
+                                     "name": "foo",
+                                     "input": "bad_json",
+                                     "output": ("An error occurred while running the tool."),
++                                    "call_id": "2",
+                                 },
+                             },
+                             {"type": "generation"},
+@@ -263,6 +265,7 @@ async def test_multiple_handoff_doesnt_error():
+                                     "name": "some_function",
+                                     "input": '{"a": "b"}',
+                                     "output": "result",
++                                    "call_id": "2",
+                                 },
+                             },
+                             {"type": "generation"},
+@@ -401,6 +404,7 @@ async def test_handoffs_lead_to_correct_agent_spans():
+                                     "name": "some_function",
+                                     "input": '{"a": "b"}',
+                                     "output": "result",
++                                    "call_id": "tool_1",
+                                 },
+                             },
+                             {"type": "generation"},
+@@ -435,6 +439,7 @@ async def test_handoffs_lead_to_correct_agent_spans():
+                                     "name": "some_function",
+                                     "input": '{"a": "b"}',
+                                     "output": "result",
++                                    "call_id": "tool_2",
+                                 },
+                             },
+                             {"type": "generation"},
+@@ -502,12 +507,22 @@ async def test_max_turns_exceeded():
+                             {"type": "generation"},
+                             {
+                                 "type": "function",
+-                                "data": {"name": "foo", "input": "", "output": "result"},
++                                "data": {
++                                    "name": "foo",
++                                    "input": "",
++                                    "output": "result",
++                                    "call_id": "tool_1",
++                                },
+                             },
+                             {"type": "generation"},
+                             {
+                                 "type": "function",
+-                                "data": {"name": "foo", "input": "", "output": "result"},
++                                "data": {
++                                    "name": "foo",
++                                    "input": "",
++                                    "output": "result",
++                                    "call_id": "tool_2",
++                                },
+                             },
+                         ],
+                     }
+diff --git a/tests/test_tracing_errors_streamed.py b/tests/test_tracing_errors_streamed.py
+index 703ddc4..b435671 100644
+--- a/tests/test_tracing_errors_streamed.py
++++ b/tests/test_tracing_errors_streamed.py
+@@ -176,6 +176,7 @@ async def test_multi_turn_no_handoffs():
+                                     "name": "foo",
+                                     "input": '{"a": "b"}',
+                                     "output": "tool_result",
++                                    "call_id": "2",
+                                 },
+                             },
+                             {
+@@ -251,6 +252,7 @@ async def test_tool_call_error(monkeypatch: pytest.MonkeyPatch):
+                                     "name": "foo",
+                                     "input": "bad_json",
+                                     "output": ("An error occurred while running the tool."),
++                                    "call_id": "2",
+                                 },
+                             },
+                             {"type": "generation"},
+@@ -322,6 +324,7 @@ async def test_multiple_handoff_doesnt_error():
+                                     "name": "some_function",
+                                     "input": '{"a": "b"}',
+                                     "output": "result",
++                                    "call_id": "2",
+                                 },
+                             },
+                             {"type": "generation"},
+@@ -461,6 +464,7 @@ async def test_handoffs_lead_to_correct_agent_spans():
+                                     "name": "some_function",
+                                     "input": '{"a": "b"}',
+                                     "output": "result",
++                                    "call_id": "tool_1",
+                                 },
+                             },
+                             {"type": "generation"},
+@@ -490,6 +494,7 @@ async def test_handoffs_lead_to_correct_agent_spans():
+                                     "name": "some_function",
+                                     "input": '{"a": "b"}',
+                                     "output": "result",
++                                    "call_id": "tool_2",
+                                 },
+                             },
+                             {"type": "generation"},
+@@ -559,12 +564,22 @@ async def test_max_turns_exceeded():
+                             {"type": "generation"},
+                             {
+                                 "type": "function",
+-                                "data": {"name": "foo", "input": "", "output": "result"},
++                                "data": {
++                                    "name": "foo",
++                                    "input": "",
++                                    "output": "result",
++                                    "call_id": "tool_1",
++                                },
+                             },
+                             {"type": "generation"},
+                             {
+                                 "type": "function",
+-                                "data": {"name": "foo", "input": "", "output": "result"},
++                                "data": {
++                                    "name": "foo",
++                                    "input": "",
++                                    "output": "result",
++                                    "call_id": "tool_2",
++                                },
+                             },
+                         ],
+                     }

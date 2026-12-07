@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import fnmatch
 import sys
 from pathlib import Path
 
@@ -26,10 +27,11 @@ def _index(data: dict) -> dict:
 
 
 def _matches(key, patterns) -> bool:
-    """A pattern is ADAPTER:SCENARIO:MODE; '*' matches anything in a field."""
+    """A pattern is ADAPTER:SCENARIO:MODE. Each field is a shell-style glob, so '*' matches
+    anything and 'crewai/*' matches every CrewAI surface. Missing fields match anything."""
     for p in patterns:
         parts = (p.split(":") + ["*", "*", "*"])[:3]
-        if all(q == "*" or q == k for q, k in zip(parts, key)):
+        if all(fnmatch.fnmatchcase(k, q) for q, k in zip(parts, key)):
             return True
     return False
 

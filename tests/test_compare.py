@@ -40,3 +40,18 @@ def test_harness_error_fails_in_strict_mode():
 
 def test_unchanged_run_passes():
     assert not failed(compare(OLD, OLD))
+
+
+def test_exclude_globs_match_every_surface_of_a_framework():
+    old = res(("crewai/events", "S01", "invoke", True, "completed"),
+              ("crewai/otel", "S01", "stream", True, "completed"),
+              ("x/y", "S01", "invoke", True, "completed"))
+    new = res(("x/y", "S01", "invoke", True, "completed"))
+    d = compare(old, new, exclude=["crewai/*"])
+    assert d["removed_cases"] == [] and len(d["excluded_cases"]) == 2 and not failed(d)
+
+
+def test_exclude_glob_does_not_hide_other_frameworks():
+    new = res(("x/y", "S01", "invoke", True, "completed"), ("x/y", "S02", "invoke", True, "completed"))
+    d = compare(OLD, new, exclude=["crewai/*"])
+    assert d["removed_cases"] == [("x/y", "S03", "invoke")] and failed(d)

@@ -1,6 +1,30 @@
+From bfa250e75bd92c386ae7339f394c6d1fe67b76a2 Mon Sep 17 00:00:00 2001
+From: Pushkar Devanahalli Gopalakrishna
+ <92011244+pushkardg@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 15:14:53 -0800
+Subject: [PATCH] Add tool execution records to run results (phase 1)
+
+---
+ docs/ref/tool_execution_record.md          |   3 +
+ docs/results.md                            |  16 ++
+ mkdocs.yml                                 |   1 +
+ src/agents/__init__.py                     |   8 +
+ src/agents/exceptions.py                   |   9 +
+ src/agents/result.py                       |  13 +
+ src/agents/run_context.py                  |  12 +
+ src/agents/run_internal/tool_execution.py  | 100 +++++++
+ src/agents/run_internal/turn_resolution.py |  45 ++++
+ src/agents/tool.py                         |  37 +++
+ src/agents/tool_execution_record.py        |  67 +++++
+ tests/test_tool_execution_records.py       | 299 +++++++++++++++++++++
+ 12 files changed, 610 insertions(+)
+ create mode 100644 docs/ref/tool_execution_record.md
+ create mode 100644 src/agents/tool_execution_record.py
+ create mode 100644 tests/test_tool_execution_records.py
+
 diff --git a/docs/ref/tool_execution_record.md b/docs/ref/tool_execution_record.md
 new file mode 100644
-index 0000000..24bd84c
+index 00000000..24bd84c0
 --- /dev/null
 +++ b/docs/ref/tool_execution_record.md
 @@ -0,0 +1,3 @@
@@ -8,7 +32,7 @@ index 0000000..24bd84c
 +
 +::: agents.tool_execution_record
 diff --git a/docs/results.md b/docs/results.md
-index cb64b32..2b1e71a 100644
+index cb64b324..2b1e71a0 100644
 --- a/docs/results.md
 +++ b/docs/results.md
 @@ -23,6 +23,7 @@ Most applications only need a few result properties or helpers:
@@ -42,7 +66,7 @@ index cb64b32..2b1e71a 100644
  
  [`context_wrapper`][agents.result.RunResultBase.context_wrapper] exposes your app context together with SDK-managed runtime metadata such as approvals, usage, and nested `tool_input`.
 diff --git a/mkdocs.yml b/mkdocs.yml
-index 53bb21f..c201d64 100644
+index 53bb21fe..c201d64b 100644
 --- a/mkdocs.yml
 +++ b/mkdocs.yml
 @@ -139,6 +139,7 @@ plugins:
@@ -54,7 +78,7 @@ index 53bb21f..c201d64 100644
                      - Agent output: ref/agent_output.md
                      - Function schema: ref/function_schema.md
 diff --git a/src/agents/__init__.py b/src/agents/__init__.py
-index 1201788..38f203a 100644
+index 12017885..38f203a4 100644
 --- a/src/agents/__init__.py
 +++ b/src/agents/__init__.py
 @@ -205,6 +205,11 @@ from .tool import (
@@ -80,7 +104,7 @@ index 1201788..38f203a 100644
      "RunErrorDetails",
      "RunErrorData",
 diff --git a/src/agents/exceptions.py b/src/agents/exceptions.py
-index 893da6b..62a4e0e 100644
+index 893da6b6..62a4e0e4 100644
 --- a/src/agents/exceptions.py
 +++ b/src/agents/exceptions.py
 @@ -19,6 +19,7 @@ if TYPE_CHECKING:
@@ -107,7 +131,7 @@ index 893da6b..62a4e0e 100644
          return pretty_print_run_error_details(self)
  
 diff --git a/src/agents/result.py b/src/agents/result.py
-index 5363659..c8e59a2 100644
+index 5363659e..c8e59a28 100644
 --- a/src/agents/result.py
 +++ b/src/agents/result.py
 @@ -51,6 +51,7 @@ from .run_internal.run_steps import (
@@ -138,7 +162,7 @@ index 5363659..c8e59a2 100644
          """
          Release strong references to agents held by this result. After calling this method,
 diff --git a/src/agents/run_context.py b/src/agents/run_context.py
-index f1d8a9d..83b870f 100644
+index f1d8a9d8..83b870f9 100644
 --- a/src/agents/run_context.py
 +++ b/src/agents/run_context.py
 @@ -39,6 +39,7 @@ from ._tool_invocation import (
@@ -187,7 +211,7 @@ index f1d8a9d..83b870f 100644
      def _to_str_or_none(value: Any) -> str | None:
          if isinstance(value, str):
 diff --git a/src/agents/run_internal/tool_execution.py b/src/agents/run_internal/tool_execution.py
-index 2f53280..6d55692 100644
+index f24999f5..fbb01b64 100644
 --- a/src/agents/run_internal/tool_execution.py
 +++ b/src/agents/run_internal/tool_execution.py
 @@ -83,7 +83,9 @@ from ..tool import (
@@ -212,7 +236,7 @@ index 2f53280..6d55692 100644
  from ..tool_guardrails import (
      ToolInputGuardrailData,
      ToolInputGuardrailResult,
-@@ -1908,6 +1915,28 @@ class _FunctionToolBatchExecutor:
+@@ -1930,6 +1937,28 @@ class _FunctionToolBatchExecutor:
                  )
              return result
  
@@ -241,7 +265,7 @@ index 2f53280..6d55692 100644
      async def _maybe_execute_tool_approval(
          self,
          *,
-@@ -1990,6 +2019,13 @@ class _FunctionToolBatchExecutor:
+@@ -2012,6 +2041,13 @@ class _FunctionToolBatchExecutor:
                      current_invocation=current_approval_item,
                  )
                  if approval_status is None and rejected_message is not None:
@@ -255,7 +279,7 @@ index 2f53280..6d55692 100644
                      return FunctionToolResult(
                          tool=func_tool,
                          output=rejected_message,
-@@ -2004,6 +2040,12 @@ class _FunctionToolBatchExecutor:
+@@ -2026,6 +2062,12 @@ class _FunctionToolBatchExecutor:
                      )
  
          if approval_status is None:
@@ -268,7 +292,7 @@ index 2f53280..6d55692 100644
              return FunctionToolResult(
                  tool=func_tool,
                  output=None,
-@@ -2013,6 +2055,13 @@ class _FunctionToolBatchExecutor:
+@@ -2035,6 +2077,13 @@ class _FunctionToolBatchExecutor:
          if approval_status is not False:
              return None
  
@@ -282,7 +306,7 @@ index 2f53280..6d55692 100644
          rejection_message = await resolve_approval_rejection_message(
              context_wrapper=self.context_wrapper,
              run_config=self.config,
-@@ -2081,6 +2130,13 @@ class _FunctionToolBatchExecutor:
+@@ -2103,6 +2152,13 @@ class _FunctionToolBatchExecutor:
                  tool_input_guardrail_results=self.tool_input_guardrail_results,
              )
              if rejected_message is not None:
@@ -296,7 +320,7 @@ index 2f53280..6d55692 100644
                  self.schema_bypassed_tool_runs.add(id(task_state.tool_run))
                  return rejected_message
  
-@@ -2134,7 +2190,15 @@ class _FunctionToolBatchExecutor:
+@@ -2156,7 +2212,15 @@ class _FunctionToolBatchExecutor:
              real_result = invocation_result.output
              bypass_output_schema = invocation_result.is_sdk_generated_error
          except asyncio.CancelledError as e:
@@ -312,7 +336,7 @@ index 2f53280..6d55692 100644
                  raise
  
              result = await maybe_invoke_function_tool_failure_error_function(
-@@ -2142,6 +2206,14 @@ class _FunctionToolBatchExecutor:
+@@ -2164,6 +2228,14 @@ class _FunctionToolBatchExecutor:
                  context=tool_context,
                  error=e,
              )
@@ -327,7 +351,7 @@ index 2f53280..6d55692 100644
              if result is None:
                  raise
  
-@@ -2165,6 +2237,34 @@ class _FunctionToolBatchExecutor:
+@@ -2187,6 +2259,34 @@ class _FunctionToolBatchExecutor:
                  )
              )
              real_result = result
@@ -363,7 +387,7 @@ index 2f53280..6d55692 100644
          nested_run_result = peek_agent_tool_run_result(
              task_state.tool_run.tool_call,
 diff --git a/src/agents/run_internal/turn_resolution.py b/src/agents/run_internal/turn_resolution.py
-index 4cd4ce7..aa0b801 100644
+index a77cac0a..311a1686 100644
 --- a/src/agents/run_internal/turn_resolution.py
 +++ b/src/agents/run_internal/turn_resolution.py
 @@ -124,6 +124,7 @@ from ..tool import (
@@ -372,7 +396,7 @@ index 4cd4ce7..aa0b801 100644
  )
 +from ..tool_execution_record import ToolExecutionRecord
  from ..tool_guardrails import ToolInputGuardrailResult, ToolOutputGuardrailResult
- from ..tracing import AgentSpanData, Span, SpanError, handoff_span
+ from ..tracing import AgentSpanData, Span, SpanError, TurnSpanData, get_current_span, handoff_span
  from ..util import _coro, _error_tracing
 @@ -332,6 +333,16 @@ async def _build_tool_not_found_output_items(
  ) -> list[RunItem]:
@@ -409,7 +433,7 @@ index 4cd4ce7..aa0b801 100644
          rejected_function_outputs.append(
              function_rejection_item(
                  public_agent,
-@@ -2620,6 +2642,16 @@ async def resolve_interrupted_turn(
+@@ -2623,6 +2645,16 @@ async def resolve_interrupted_turn(
                      tool_lookup_key=approval_record.tool_lookup_key,
                      existing_pending=approval_record,
                  )
@@ -426,7 +450,7 @@ index 4cd4ce7..aa0b801 100644
                  rejected_function_outputs.append(
                      function_rejection_item(
                          public_agent,
-@@ -3198,6 +3230,7 @@ def process_model_response(
+@@ -3230,6 +3262,7 @@ def process_model_response(
      server_manages_conversation: bool = False,
      server_managed_input_items: Sequence[Any] | None = None,
      allow_apply_patch_function_fallback: bool = True,
@@ -434,7 +458,7 @@ index 4cd4ce7..aa0b801 100644
  ) -> ProcessedResponse:
      items: list[RunItem] = []
  
-@@ -3898,6 +3931,17 @@ def process_model_response(
+@@ -3930,6 +3963,17 @@ def process_model_response(
                          ToolRunFunctionNotFound(tool_call=output, tool_name=tool_name)
                      )
                      continue
@@ -452,7 +476,7 @@ index 4cd4ce7..aa0b801 100644
                  error = (
                      f"Tool {qualified_output_name or output.name} not found in agent {agent.name}"
                  )
-@@ -4076,6 +4120,7 @@ async def get_single_step_result_from_response(
+@@ -4108,6 +4152,7 @@ async def get_single_step_result_from_response(
              handoffs=handoffs,
              existing_items=pre_step_items,
              run_config=run_config,
@@ -461,10 +485,10 @@ index 4cd4ce7..aa0b801 100644
              server_managed_input_items=(
                  ItemHelpers.input_to_new_input_list(original_input)
 diff --git a/src/agents/tool.py b/src/agents/tool.py
-index 3be6463..9612cb6 100644
+index c659b896..74632887 100644
 --- a/src/agents/tool.py
 +++ b/src/agents/tool.py
-@@ -2083,6 +2083,35 @@ def _is_programmatic_tool_call(tool_call: Any) -> bool:
+@@ -2087,6 +2087,35 @@ def _is_programmatic_tool_call(tool_call: Any) -> bool:
      return caller_type == "program"
  
  
@@ -500,7 +524,7 @@ index 3be6463..9612cb6 100644
  def _consume_function_tool_default_failure(context: ToolContext[Any]) -> bool:
      """Consume whether the default formatter produced the latest invocation result."""
      was_handled = bool(getattr(context, _DEFAULT_FAILURE_HANDLED_ATTR, False))
-@@ -2125,6 +2154,8 @@ async def maybe_invoke_function_tool_failure_error_function(
+@@ -2129,6 +2158,8 @@ async def maybe_invoke_function_tool_failure_error_function(
      result = failure_error_function(context, formatter_error)
      if inspect.isawaitable(result):
          result = await result
@@ -509,7 +533,7 @@ index 3be6463..9612cb6 100644
      if function_tool._use_default_failure_error_function and isinstance(context, ToolContext):
          setattr(context, _DEFAULT_FAILURE_HANDLED_ATTR, True)
          if (
-@@ -2302,6 +2333,8 @@ async def _invoke_function_tool_with_metadata(
+@@ -2306,6 +2337,8 @@ async def _invoke_function_tool_with_metadata(
  ) -> _FunctionToolInvocationResult:
      """Invoke a function tool and identify default SDK-generated timeout outputs."""
      _consume_function_tool_default_failure(context)
@@ -518,7 +542,7 @@ index 3be6463..9612cb6 100644
      invoke_context = _get_function_tool_invoke_context(function_tool, context)
      timeout_seconds = function_tool.timeout_seconds
      if timeout_seconds is None:
-@@ -2337,6 +2370,8 @@ async def _invoke_function_tool_with_metadata(
+@@ -2341,6 +2374,8 @@ async def _invoke_function_tool_with_metadata(
          if function_tool.timeout_behavior == "raise_exception":
              raise timeout_error from exc
  
@@ -527,7 +551,7 @@ index 3be6463..9612cb6 100644
          timeout_error_function = function_tool.timeout_error_function
          if timeout_error_function is None:
              return _FunctionToolInvocationResult(
-@@ -2831,6 +2866,7 @@ def function_tool(
+@@ -2835,6 +2870,7 @@ def function_tool(
              )
  
          async def _on_invoke_tool_impl(ctx: ToolContext[Any], input: str) -> Any:
@@ -535,7 +559,7 @@ index 3be6463..9612cb6 100644
              tool_name = ctx.tool_name
              prepared = ctx._function_tool_arguments
              ctx._function_tool_arguments = None
-@@ -2844,6 +2880,7 @@ def function_tool(
+@@ -2848,6 +2884,7 @@ def function_tool(
              if not _debug.DONT_LOG_TOOL_DATA:
                  logger.debug("Tool call args: %s, kwargs: %s", args, kwargs_dict)
  
@@ -545,7 +569,7 @@ index 3be6463..9612cb6 100644
                      result = await the_func(ctx, *args, **kwargs_dict)
 diff --git a/src/agents/tool_execution_record.py b/src/agents/tool_execution_record.py
 new file mode 100644
-index 0000000..9ecdf26
+index 00000000..9ecdf269
 --- /dev/null
 +++ b/src/agents/tool_execution_record.py
 @@ -0,0 +1,67 @@
@@ -618,7 +642,7 @@ index 0000000..9ecdf26
 +    """The exception type name when ``status`` is ``failed`` or ``cancelled``."""
 diff --git a/tests/test_tool_execution_records.py b/tests/test_tool_execution_records.py
 new file mode 100644
-index 0000000..70c540d
+index 00000000..70c540db
 --- /dev/null
 +++ b/tests/test_tool_execution_records.py
 @@ -0,0 +1,299 @@
@@ -921,3 +945,6 @@ index 0000000..70c540d
 +        "rejection_reason",
 +        "error_type",
 +    }
+-- 
+2.43.0
+

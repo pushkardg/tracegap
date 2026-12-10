@@ -1,0 +1,130 @@
+From f666c7cd8011c6452f79876d18f0bf484f22590e Mon Sep 17 00:00:00 2001
+From: Pushkar Devanahalli Gopalakrishna
+ <92011244+pushkardg@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 13:28:55 -0800
+Subject: [PATCH] fix(openai-agents): set gen_ai.tool.call.id on tool spans
+
+openai-agents 0.27.0 passes each function span's tool call ID to
+TracingProcessor.on_function_tool_call_id. Implement it so execute_tool
+spans carry gen_ai.tool.call.id and can be joined to the tool_call parts
+of the model response. Older SDK versions never call it.
+---
+ .../instrumentation/openai_agents/_hooks.py   | 13 +++++++
+ .../tests/test_parallel_tool_calls.py         | 17 +++++++++
+ .../tests/test_tracing_processor.py           | 37 +++++++++++++++++++
+ 3 files changed, 67 insertions(+)
+
+diff --git a/packages/opentelemetry-instrumentation-openai-agents/opentelemetry/instrumentation/openai_agents/_hooks.py b/packages/opentelemetry-instrumentation-openai-agents/opentelemetry/instrumentation/openai_agents/_hooks.py
+index 43fa16d..c85c2b7 100644
+--- a/packages/opentelemetry-instrumentation-openai-agents/opentelemetry/instrumentation/openai_agents/_hooks.py
++++ b/packages/opentelemetry-instrumentation-openai-agents/opentelemetry/instrumentation/openai_agents/_hooks.py
+@@ -977,6 +977,19 @@ class OpenTelemetryTracingProcessor(TracingProcessor):
+             # detach the name now to avoid stranding it on the context.
+             _safe_detach(name_token)
+ 
++    @dont_throw
++    def on_function_tool_call_id(self, span, call_id):
++        """Record the model's tool call ID on a function tool span.
++
++        openai-agents 0.27.0 and later call this right after a function span
++        starts, so spans for two calls to the same tool can be told apart and
++        joined to the tool_call parts of the model response.  Older versions
++        never call it.
++        """
++        otel_span = self._otel_spans.get(span)
++        if otel_span is not None and call_id:
++            otel_span.set_attribute(GenAIAttributes.GEN_AI_TOOL_CALL_ID, call_id)
++
+     @dont_throw
+     def on_span_end(self, span):
+         """Called when a span ends - finish OpenTelemetry span."""
+diff --git a/packages/opentelemetry-instrumentation-openai-agents/tests/test_parallel_tool_calls.py b/packages/opentelemetry-instrumentation-openai-agents/tests/test_parallel_tool_calls.py
+index c8ffc34..77da5cf 100644
+--- a/packages/opentelemetry-instrumentation-openai-agents/tests/test_parallel_tool_calls.py
++++ b/packages/opentelemetry-instrumentation-openai-agents/tests/test_parallel_tool_calls.py
+@@ -10,10 +10,14 @@ import json
+ 
+ import pytest
+ from agents import Agent, ModelSettings, Runner, function_tool
++from agents.tracing import TracingProcessor
+ from opentelemetry.semconv._incubating.attributes import (
+     gen_ai_attributes as GenAIAttributes,
+ )
+ 
++# openai-agents >= 0.27.0 passes each function span's tool call ID to processors.
++SDK_REPORTS_TOOL_CALL_IDS = hasattr(TracingProcessor, "on_function_tool_call_id")
++
+ QUERY = "What is the weather and the local time in London? Call both tools at once."
+ 
+ 
+@@ -67,6 +71,19 @@ def _assert_parallel_calls_in_one_message(exporter):
+     assert [p["type"] for p in answer[0]["parts"]] == ["text"]
+     assert answer_turn.attributes[GenAIAttributes.GEN_AI_RESPONSE_FINISH_REASONS] == ("stop",)
+ 
++    # Each tool span carries the ID of the tool_call part it executed.
++    if not SDK_REPORTS_TOOL_CALL_IDS:
++        return
++    calls = {p["id"]: p["name"] for p in message["parts"]}
++    tool_spans = [
++        s for s in exporter.get_finished_spans()
++        if s.attributes.get(GenAIAttributes.GEN_AI_OPERATION_NAME) == "execute_tool"
++    ]
++    assert {
++        s.attributes[GenAIAttributes.GEN_AI_TOOL_CALL_ID]: s.attributes[GenAIAttributes.GEN_AI_TOOL_NAME]
++        for s in tool_spans
++    } == calls
++
+ 
+ @pytest.mark.vcr
+ def test_parallel_tool_calls_sync(exporter, parallel_tools_agent):
+diff --git a/packages/opentelemetry-instrumentation-openai-agents/tests/test_tracing_processor.py b/packages/opentelemetry-instrumentation-openai-agents/tests/test_tracing_processor.py
+index 4fb91c0..d7b073b 100644
+--- a/packages/opentelemetry-instrumentation-openai-agents/tests/test_tracing_processor.py
++++ b/packages/opentelemetry-instrumentation-openai-agents/tests/test_tracing_processor.py
+@@ -1190,6 +1190,43 @@ class TestOnSpanStartEndToEnd:
+         assert tool_span.status.status_code.name == "ERROR"
+ 
+ 
++class TestFunctionToolCallId:
++    """on_function_tool_call_id (openai-agents >= 0.27.0) sets gen_ai.tool.call.id."""
++
++    def _start(self, processor, trace_id="call-id-trace"):
++        from agents import FunctionSpanData
++        mock_trace = MagicMock()
++        mock_trace.trace_id = trace_id
++        processor.on_trace_start(mock_trace)
++        span = MockAgentSpan(FunctionSpanData(name="lookup", input="", output=""), trace_id=trace_id)
++        processor.on_span_start(span)
++        return mock_trace, span
++
++    def test_sets_call_id_on_tool_span(self, tracer_and_exporter, processor):
++        _, exporter = tracer_and_exporter
++        mock_trace, span = self._start(processor)
++        processor.on_function_tool_call_id(span, "call_123")
++        processor.on_span_end(span)
++        processor.on_trace_end(mock_trace)
++
++        tool_span = next(s for s in exporter.get_finished_spans() if s.name == "lookup.tool")
++        assert tool_span.attributes[GenAIAttributes.GEN_AI_TOOL_CALL_ID] == "call_123"
++
++    def test_no_call_id_without_callback(self, tracer_and_exporter, processor):
++        _, exporter = tracer_and_exporter
++        mock_trace, span = self._start(processor)
++        processor.on_span_end(span)
++        processor.on_trace_end(mock_trace)
++
++        tool_span = next(s for s in exporter.get_finished_spans() if s.name == "lookup.tool")
++        assert GenAIAttributes.GEN_AI_TOOL_CALL_ID not in tool_span.attributes
++
++    def test_unknown_span_is_ignored(self, processor):
++        from agents import FunctionSpanData
++        stray = MockAgentSpan(FunctionSpanData(name="lookup", input="", output=""))
++        processor.on_function_tool_call_id(stray, "call_123")  # must not raise
++
++
+ # ---------------------------------------------------------------------------
+ # Regression: agent_name must not leak across sibling agents (context scoping)
+ # ---------------------------------------------------------------------------
+-- 
+2.43.0
+

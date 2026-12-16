@@ -148,24 +148,41 @@ async def main():
                       ("c3", "wire", "rejected", "input_guardrail")],
                      [("charge", "returned"), ("send_email", "started")])
 
-        # Unknown tool: the run fails; records come from RunErrorDetails.
+        # Unknown tool: the run fails. Streamed runs expose records on the result object after the
+        # error; non-streamed runs expose them on RunErrorDetails if the SDK provides that.
         RAN.clear()
         agent = Agent(name="a", model=model([function_call("charge", {"amount": 1}, call_id="c1"),
                                              function_call("ghost", {}, call_id="c2")]), tools=[charge])
-        try:
-            await run(agent, streamed)
-            results.append((f"unknown tool ({mode})", ["run did not raise"]))
-        except ModelBehaviorError as e:
-            recs = e.run_data.tool_executions if e.run_data else ()
-            got = {r.call_id: (r.status, r.rejection_reason) for r in recs}
-            probs = []
+        recs = None
+        raised = False
+        if streamed:
+            r = Runner.run_streamed(agent, "go")
+            try:
+                async for _ in r.stream_events():
+                    pass
+            except ModelBehaviorError:
+                raised = True
+            recs = r.tool_executions
+            where = "result after error"
+        else:
+            try:
+                await Runner.run(agent, "go")
+            except ModelBehaviorError as e:
+                raised = True
+                recs = getattr(e.run_data, "tool_executions", None) if e.run_data else None
+            where = "RunErrorDetails"
+        probs = [] if raised else ["run did not raise"]
+        if recs is None:
+            probs.append(f"no records available from {where}")
+        else:
+            got = {x.call_id: (x.status, x.rejection_reason) for x in recs}
             if got.get("c2") != ("rejected", "unknown_tool"):
                 probs.append(f"ghost call record {got.get('c2')}")
-            if ("charge", "returned") in RAN:
-                probs.append("charge ran although the batch aborted")
             if got.get("c1") is not None and got["c1"][0] == "succeeded":
                 probs.append("charge recorded succeeded although it did not run")
-            results.append((f"unknown tool ({mode})", probs))
+        if ("charge", "returned") in RAN:
+            probs.append("charge ran although the batch aborted")
+        results.append((f"unknown tool, records from {where} ({mode})", probs))
 
         # Approval: waiting, then approve or reject after a JSON round trip.
         for decision in ("approve", "reject"):

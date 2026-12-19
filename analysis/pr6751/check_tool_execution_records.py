@@ -1,7 +1,7 @@
 """TraceGap check for openai/openai-agents-python#6751 (issue #6735): tool execution records.
 
 For every scenario, each tool writes its own log of what actually ran (the ground truth).
-The check compares RunResult.tool_executions (or RunErrorDetails.tool_executions) with
+The check compares the run's tool execution records (get_tool_executions(result) in later revisions) with
 the model's tool calls and that log:
 
   C1  every function call ID the model sent appears exactly once
@@ -30,6 +30,16 @@ from agents import (
     tool_input_guardrail,
 )
 from agents.testing.model import ModelStep, ScriptedModel, assistant_message, function_call
+
+try:  # later revisions expose records through a helper instead of a result attribute
+    from agents import get_tool_executions as _get
+except ImportError:  # pragma: no cover
+    def _get(result):
+        return result.tool_executions
+
+
+def records(result):
+    return _get(result)
 
 SECRET = "secret-arg-7f3a"
 RAN: list[tuple[str, str]] = []  # (tool, event) written by the tools themselves
@@ -123,7 +133,7 @@ async def main():
         async def simple(name, turns, tools, expected, ran):
             RAN.clear()
             r = await run(Agent(name="a", model=model(*turns), tools=tools), streamed)
-            check(f"{name} ({mode})", r.tool_executions, expected, ran, results)
+            check(f"{name} ({mode})", records(r), expected, ran, results)
 
         await simple("success", [[function_call("charge", {"amount": 5, "note": SECRET}, call_id="c1")]],
                      [charge], [("c1", "charge", "succeeded", None)], [("charge", "returned")])
@@ -162,7 +172,7 @@ async def main():
                     pass
             except ModelBehaviorError:
                 raised = True
-            recs = r.tool_executions
+            recs = records(r)
             where = "result after error"
         else:
             try:
@@ -191,7 +201,7 @@ async def main():
                                                  function_call("refund", {"amount": 2}, call_id="c2")]),
                           tools=[charge, refund])
             first = await run(agent, streamed)
-            check(f"approval waiting ({mode})", first.tool_executions,
+            check(f"approval waiting ({mode})", records(first),
                   [("c1", "charge", "succeeded", None), ("c2", "refund", "awaiting_approval", None)],
                   [("charge", "returned")], results)
             state = await RunState.from_json(agent, first.to_state().to_json())
@@ -200,10 +210,10 @@ async def main():
             RAN.clear()
             resumed = await run(agent, streamed, state)
             if decision == "approve":
-                check(f"approval approved after restore ({mode})", resumed.tool_executions,
+                check(f"approval approved after restore ({mode})", records(resumed),
                       [("c2", "refund", "succeeded", None)], [("refund", "returned")], results)
             else:
-                check(f"approval rejected after restore ({mode})", resumed.tool_executions,
+                check(f"approval rejected after restore ({mode})", records(resumed),
                       [("c2", "refund", "rejected", "approval")], [], results)
 
         # Nested agent tool whose child needs approval (the case the original patch got wrong).
@@ -221,14 +231,14 @@ async def main():
             parent = Agent(name="parent", tools=[delegate],
                            model=model([function_call("delegate", {"input": "go"}, call_id="p1")]))
             first = await run(parent, streamed)
-            check(f"nested child waiting ({mode})", first.tool_executions,
+            check(f"nested child waiting ({mode})", records(first),
                   [("p1", "delegate", "awaiting_approval", None)], [], results)
             state = first.to_state()
             (state.approve if decision == "approve" else state.reject)(first.interruptions[0])
             resumed = await run(parent, streamed, state)
             ran = ([("refund", "returned")] if decision == "approve" else []) + [("delegate", "returned")]
             label = "approved" if decision == "approve" else "rejected"
-            check(f"nested child {label} ({mode})", resumed.tool_executions,
+            check(f"nested child {label} ({mode})", records(resumed),
                   [("p1", "delegate", "succeeded", None)], ran, results)
 
     # Cancelling a streamed run while a tool is running.
@@ -256,7 +266,7 @@ async def main():
         await task
     except Exception:
         pass
-    recs = r.tool_executions
+    recs = records(r)
     got = [(x.call_id, x.status) for x in recs]
     probs = [] if got == [("c1", "cancelled")] else [f"records {got}, expected [('c1', 'cancelled')]"]
     if ("long_task", "returned") in RAN:

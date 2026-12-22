@@ -1,0 +1,191 @@
+diff --git a/src/agents/run_internal/turn_resolution.py b/src/agents/run_internal/turn_resolution.py
+index 51f9f1d..fb226f0 100644
+--- a/src/agents/run_internal/turn_resolution.py
++++ b/src/agents/run_internal/turn_resolution.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import asyncio
++import contextlib
+ import inspect
+ from collections.abc import Awaitable, Callable, Container, Iterator, Mapping, Sequence
+ from copy import copy, deepcopy
+@@ -572,6 +573,29 @@ def _mark_handoff_guardrails_pending(
+         state._handoff_guardrails_pending = True
+ 
+ 
++def _set_handoff_span_error(span: Span[Any], message: str) -> None:
++    """Record why a handoff span ended without a transfer, keeping any earlier error."""
++    try:
++        if span.error is None:
++            span.set_error(SpanError(message=message, data={}))
++    except Exception:
++        # Tracing must not replace the error being propagated.
++        pass
++
++
++@contextlib.contextmanager
++def _record_handoff_span_failure(span: Span[Any]) -> Iterator[None]:
++    """Mark the handoff span when the handoff raises or is cancelled before it completes."""
++    try:
++        yield
++    except asyncio.CancelledError:
++        _set_handoff_span_error(span, "Handoff cancelled")
++        raise
++    except Exception:
++        _set_handoff_span_error(span, "Handoff failed")
++        raise
++
++
+ async def execute_handoffs(
+     *,
+     public_agent: Agent[TContext],
+@@ -626,7 +650,10 @@ async def execute_handoffs(
+ 
+     _raise_if_stopped()
+     actual_handoff = run_handoffs[0]
+-    with handoff_span(from_agent=public_agent.name) as span_handoff:
++    with (
++        handoff_span(from_agent=public_agent.name) as span_handoff,
++        _record_handoff_span_failure(span_handoff),
++    ):
+         handoff = actual_handoff.handoff
+         if handoff._agent_ref is not None:
+             target_agent = handoff._agent_ref()
+@@ -642,6 +669,7 @@ async def execute_handoffs(
+                 )
+             except Exception as error:
+                 if handoff.failure_error_function is None or _recovery_stopped():
++                    _set_handoff_span_error(span_handoff, "Handoff invocation failed")
+                     raise
+                 # A failed invocation is not a transfer. Do not run transfer hooks or filters.
+                 span_handoff.set_error(SpanError(message="Handoff invocation failed", data={}))
+diff --git a/tests/test_handoff_span_errors.py b/tests/test_handoff_span_errors.py
+new file mode 100644
+index 0000000..666f429
+--- /dev/null
++++ b/tests/test_handoff_span_errors.py
+@@ -0,0 +1,123 @@
++"""Handoff spans must say when a handoff did not complete."""
++
++from __future__ import annotations
++
++import asyncio
++from typing import Any
++
++import pytest
++
++from agents import Agent, RunContextWrapper, Runner, default_tool_error_function, handoff
++from agents.handoffs import HandoffInputData
++from agents.testing import ScriptedModel, assistant_message, function_call
++
++from .testing_processor import fetch_ordered_spans, fetch_span_errors
++
++
++def _handoff_spans() -> list[dict[str, Any]]:
++    spans = []
++    for span in fetch_ordered_spans():
++        exported = span.export()
++        if exported and exported["span_data"].get("type") == "handoff":
++            spans.append(exported)
++    return spans
++
++
++async def _run(agent: Agent[Any], streamed: bool) -> None:
++    if streamed:
++        result = Runner.run_streamed(agent, "go")
++        async for _ in result.stream_events():
++            pass
++    else:
++        await Runner.run(agent, "go")
++
++
++def _caller(transfer: Any) -> Agent[Any]:
++    model = ScriptedModel([[function_call(transfer.tool_name, {}, call_id="h1")]], emit_traces=True)
++    return Agent(name="caller", model=model, handoffs=[transfer])
++
++
++def _target() -> Agent[Any]:
++    return Agent(name="target", model=ScriptedModel([[assistant_message("done")]]))
++
++
++@pytest.mark.parametrize("streamed", [False, True])
++async def test_handoff_span_records_on_handoff_exception(streamed: bool) -> None:
++    def on_handoff(ctx: RunContextWrapper[Any]) -> None:
++        raise RuntimeError("boom")
++
++    transfer = handoff(_target(), on_handoff=on_handoff)
++    with pytest.raises(RuntimeError, match="boom"):
++        await _run(_caller(transfer), streamed)
++
++    assert fetch_span_errors("handoff") == [{"message": "Handoff invocation failed", "data": {}}]
++    [span] = _handoff_spans()
++    assert span["span_data"]["from_agent"] == "caller"
++    assert span["span_data"]["to_agent"] is None
++
++
++@pytest.mark.parametrize("streamed", [False, True])
++async def test_handoff_span_records_input_filter_exception(streamed: bool) -> None:
++    def bad_filter(data: HandoffInputData) -> HandoffInputData:
++        raise ValueError("filter broke")
++
++    transfer = handoff(_target(), input_filter=bad_filter)
++    with pytest.raises(ValueError, match="filter broke"):
++        await _run(_caller(transfer), streamed)
++
++    assert fetch_span_errors("handoff") == [{"message": "Handoff failed", "data": {}}]
++
++
++@pytest.mark.parametrize("streamed", [False, True])
++async def test_handoff_span_records_cancellation(streamed: bool) -> None:
++    async def on_handoff(ctx: RunContextWrapper[Any]) -> None:
++        raise asyncio.CancelledError()
++
++    transfer = handoff(_target(), on_handoff=on_handoff)
++    task = asyncio.ensure_future(_run(_caller(transfer), streamed))
++    if streamed:
++        # The streamed runner treats cancellation as the end of the stream.
++        try:
++            await task
++        except asyncio.CancelledError:
++            pass
++    else:
++        with pytest.raises(asyncio.CancelledError):
++            await task
++
++    assert fetch_span_errors("handoff") == [{"message": "Handoff cancelled", "data": {}}]
++
++
++@pytest.mark.parametrize("streamed", [False, True])
++async def test_completed_handoff_span_has_no_error(streamed: bool) -> None:
++    transfer = handoff(_target())
++    await _run(_caller(transfer), streamed)
++
++    assert fetch_span_errors("handoff") == []
++    [span] = _handoff_spans()
++    assert span["span_data"]["to_agent"] == "target"
++
++
++@pytest.mark.parametrize("streamed", [False, True])
++async def test_recovered_handoff_failure_keeps_existing_message(streamed: bool) -> None:
++    calls = 0
++
++    def on_handoff(ctx: RunContextWrapper[Any]) -> None:
++        nonlocal calls
++        calls += 1
++        if calls == 1:
++            raise RuntimeError("first try fails")
++
++    transfer = handoff(
++        _target(), on_handoff=on_handoff, failure_error_function=default_tool_error_function
++    )
++    model = ScriptedModel(
++        [
++            [function_call(transfer.tool_name, {}, call_id="h1")],
++            [function_call(transfer.tool_name, {}, call_id="h2")],
++        ],
++        emit_traces=True,
++    )
++    await _run(Agent(name="caller", model=model, handoffs=[transfer]), streamed)
++
++    assert fetch_span_errors("handoff") == [{"message": "Handoff invocation failed", "data": {}}]

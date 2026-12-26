@@ -76,7 +76,7 @@ The same docstring notes two more cases where the runner's view and the external
 | **Fingerprint** | A keyed hash of the tool's identity and its canonicalized, validated arguments (see §8). It is used to detect re-issues and to bind receipts. It is never the raw arguments. |
 | **Side-effect class** | Declared per tool: `none` (read-only), `idempotent` (the provider dedups by key), `non_idempotent`. |
 | **Delivery policy** | Declared per tool, or per action by the app: `at_most_once` or `at_least_once`. The record states which policy the action ran under, because `unknown` means different things under each. |
-| **Dispatch boundary** | The point after which the provider may have received the request. Before it, a failure is `not_applied`. After it, anything short of a matching receipt is `unknown`. |
+| **Dispatch boundary** | The point after which the provider may have received the request. Before it, a failure is `not_applied`. After it, the effect stays `unknown` until a matching receipt or confirmed absence (§6.3). |
 | **Receipt** | Provider evidence that the effect happened, such as a charge ID or a message ID. |
 
 ### Effect states
@@ -92,7 +92,7 @@ The same docstring notes two more cases where the runner's view and the external
                         │ timeout / error / cancel / crash / no receipt
                  ┌──────▼──────┐
                  │   unknown   │──(lookup: receipt found & bound)────▶ applied
-                 └─────────────┘──(lookup: complete-coverage absence)─▶ not_applied
+                 └─────────────┘──(lookup: confirmed final absence)──▶ not_applied
                                  ──(lookup unavailable / incomplete)──▶ stays unknown
 ```
 
@@ -259,12 +259,12 @@ async def find_payment(ctx: LookupContext, action: StoredAction) -> LookupResult
 | Result | Meaning | Effect |
 |---|---|---|
 | `Found(receipt)` | The provider has a matching record | `applied` if bound (§6.5), otherwise `binding_failure` |
-| `Absent(covered_until)` | A complete search found nothing, and the provider's data is complete up to `covered_until` | `not_applied` **only if** `covered_until ≥ dispatched_at + skew_margin` |
-| `Incomplete(covered_until)` | The search ran but doesn't yet cover the dispatch time (eventual consistency, indexing lag) | stays `unknown`; retry the lookup later |
+| `Absent(covered_until)` | The provider confirms that no dispatched attempt of this action can still take effect. A complete search through that point found no match. | `not_applied` **only if** `covered_until ≥ dispatched_at + skew_margin` for every attempt. Otherwise `unknown`. |
+| `Incomplete(covered_until)` | A prior attempt could still take effect, or the search does not cover all possible commits yet | stays `unknown`; retry the lookup later |
 | `Unavailable(reason)` | The lookup itself failed (network, auth, rate limit) | stays `unknown`; retry the lookup later |
 
-- Only `Absent` with sufficient coverage proves `not_applied`. An empty list from a failing or lagging API is not evidence.
-- **Clock skew.** `dispatched_at` comes from the worker's clock, while `covered_until` comes from the provider's. The comparison needs a configurable `skew_margin`. Where the provider issues its own timestamps, those should be preferred. Without the margin, a fast worker clock can make a lookup look complete when it isn't.
+- **Ordering matters.** A request can commit after an empty search but before the provider closes the action to further writes. The provider can establish absence and closure together, or a later search can cover the point of closure. Until then, an empty result is `Incomplete`. A read-only lookup observes closure. It never closes or cancels the action.
+- **Clock skew.** `dispatched_at` comes from the worker's clock, while `covered_until` comes from the provider's. The comparison needs a configurable `skew_margin`. Where the provider issues its own timestamps, those should be preferred. If the worker clock lags by 5 s, dispatch at provider time 100 reads as 95 on the worker. Coverage through 97 would pass without the margin. A margin of 5 s rules out that error but cannot rule out a late commit.
 - **Read-only is a contract the SDK cannot enforce.** It is documented as a requirement, and the runner never invokes a lookup with the tool's write path.
 - Lookups get a retry budget with backoff. When the budget is exhausted, the action stays `unknown` and the run surfaces a `reconcile_required` interruption, shaped like an approval interruption, so a human or the app decides.
 
@@ -355,7 +355,7 @@ With a store, the re-issue guard (§5.5) can look up fingerprints within a confi
 | E15 | A worker's lease expires mid-dispatch and it later returns | Its finalize is rejected (stale token); the taking-over worker's lookup decides |
 | E16 | Lookup returns empty because the API is down | `Unavailable`; stays `unknown` |
 | E17 | Lookup returns empty because of indexing lag | `Incomplete`; stays `unknown` |
-| E18 | Lookup says absent, but the worker clock is ahead of the provider's | `skew_margin` prevents a premature `not_applied` |
+| E18 | Worker records dispatch at 95 (provider time 100), lookup covers through 97 | With `skew_margin = 5`, coverage falls short of 100. The effect stays `unknown`. |
 | E19 | Lookup finds a record that doesn't match the fingerprint | `binding_failure`; stays `unknown`; `reconcile_required` |
 | E20 | Lookup budget exhausted | `reconcile_required` interruption |
 | E21 | Deliberate identical repeat | Policy `allow` or a callable; separate actions, both counted |
@@ -400,10 +400,18 @@ The tests extend TraceGap's existing #6751 check, where each tool's own log is t
 |---|---|---|
 | P0 | before claim | No action; the call is re-planned by the model |
 | P1 | after claim, before dispatch | `not_applied`, then one dispatch |
-| P2 | after dispatch, provider did **not** receive | Lookup `Absent` (covered), so `not_applied`; no re-send under at-most-once without a new action |
-| P3 | after dispatch, provider **did** receive | Lookup `Found`, so `applied`; exactly one provider record |
+| P2 | after dispatch, provider rules out late delivery and confirms no effect | Lookup returns `Absent` with sufficient coverage, so `not_applied`. No re-send under at-most-once without a new action. |
+| P3 | after the provider commits, before the worker gets the receipt | `Found` with a bound receipt gives `applied`. Exactly one provider record. |
 | P4 | after receipt, before finalize | `applied`; no lookup needed |
 | P5 | after finalize | No-op |
+
+**Delayed delivery.** Pause the original request before it commits. Let a lookup cover dispatch plus the skew margin and return empty. Assert `Incomplete` and `unknown` before applying the delivery policy in §6.4. Exercise each order independently in the fake provider.
+
+| Provider events after the empty read | Expected lookup and effect |
+|---|---|
+| Close the action, then release the pending request | The provider rejects the late write. A complete read through closure gives `Absent` and `not_applied`. The ledger stays empty. |
+| Commit the request, then close the action | The earlier empty read cannot establish absence. A fresh lookup returns the original bound receipt and `applied`. The ledger has one record. |
+| Close the action, but serve a snapshot taken before closure | An empty snapshot stays `Incomplete` and the effect stays `unknown` until coverage catches up. |
 
 **Further cases:**
 

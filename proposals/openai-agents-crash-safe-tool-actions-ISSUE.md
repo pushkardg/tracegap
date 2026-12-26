@@ -28,7 +28,7 @@ Repro (no API key): https://github.com/pushkardg/tracegap/blob/main/findings/ope
 
 ### Phase 2 (separate PR)
 
-A pluggable `ActionStore` (atomic claim before dispatch; in-memory and SQLite references), read-only lookups with typed results (found / absent with coverage / incomplete / unavailable), receipt binding to the fingerprint, reconciliation on resume ("retry the lookup, not the write"), approvals bound to the action, and nested-agent linking.
+A pluggable `ActionStore` (atomic claim before dispatch; in-memory and SQLite references), read-only lookups with typed results (found / confirmed absence / incomplete / unavailable), receipt binding to the fingerprint, reconciliation on resume ("retry the lookup, not the write"), approvals bound to the action, and nested-agent linking. An empty lookup leaves the outcome unknown unless the provider rules out late effects from all dispatched attempts and the read covers that decision.
 
 Full design with the edge-case table, crash-point test matrix and open questions:
 https://github.com/pushkardg/tracegap/blob/main/proposals/openai-agents-crash-safe-tool-actions.md
